@@ -117,6 +117,8 @@ body.low{background:#171218}
 <label class="line"><input type="checkbox" id="full"><span data-t="Game full screen"></span></label>
 <label class="line"><input type="checkbox" id="music"><span data-t="Music"></span></label>
 <label class="line"><span class="grow" data-t="Volume"></span><input type="range" id="vol" min="0" max="100"></label>
+<label class="line"><input type="checkbox" id="sfx"><span data-t="Sound effects"></span></label>
+<label class="line"><span class="grow" data-t="Effects volume"></span><input type="range" id="sfxvol" min="0" max="100"></label>
 <div class="line"><button id="win" data-t="Full screen (F11)"></button><button id="folder" data-t="Open game folder"></button></div>
 </div></section>
 </main>
@@ -165,7 +167,7 @@ let drawn=0;function frame(t){if(!drawn||(document.body.className!=='low'&&!$('s
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
 
-const AR={'Play the game once to get Steve, Alex and the other skins.':'العب اللعبة مرة وحدة حتى يطلع ستيف وأليكس وباقي السكنات.','Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
+const AR={'Sound effects':'المؤثرات الصوتية','Effects volume':'صوت المؤثرات','Play the game once to get Steve, Alex and the other skins.':'العب اللعبة مرة وحدة حتى يطلع ستيف وأليكس وباقي السكنات.','Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
 'New profile name':'اسم البروفايل الجديد','Create profile':'إنشاء بروفايل','Remove profile':'حذف البروفايل','Search Modrinth':'ابحث في Modrinth','Search':'بحث','Installed':'المثبتة','Install':'تثبيت','Remove':'حذف',
 'Language':'اللغة','Account':'الحساب','App ID (one-time setup)':'رقم App ID (مرة واحدة)','Add Microsoft account':'إضافة حساب مايكروسوفت','Remove this account':'حذف هذا الحساب','Memory':'الذاكرة','Game full screen':'اللعبة بملء الشاشة',
 'Music':'الموسيقى','Volume':'الصوت','Choose music':'اختر موسيقى','Choose title picture':'اختر صورة العنوان','Choose background':'اختر خلفية','Remove music':'حذف الموسيقى','Default title':'العنوان الأصلي','Default background':'الخلفية الأصلية',
@@ -177,7 +179,7 @@ const AR={'Play the game once to get Steve, Alex and the other skins.':'العب
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const api=(p,b)=>fetch('/api/'+p,{method:'POST',headers:{'X-Key':K},body:JSON.stringify(b||{})});
 // the port changes on every start, so preferences are kept by the launcher itself
-let prefs={lang:'en',music:true,vol:40,quality:'high'};
+let prefs={lang:'en',music:true,vol:40,sfx:true,sfxvol:50,quality:'high'};
 const t=s=>prefs.lang==='ar'?(AR[s]||s):s;
 function tStatus(s){if(prefs.lang!=='ar')return s;if(AR[s])return AR[s];if(s.startsWith('Problem: '))return AR.Problem+': '+s.slice(9);
 const m=s.match(/^(.*) (\d+\/\d+)$/);return m&&AR[m[1]]?AR[m[1]]+' '+m[2]:s}
@@ -188,12 +190,12 @@ function savePrefs(){api('prefs',{prefs:JSON.stringify(prefs)})}
 function playMusic(){const s=$('song');s.volume=prefs.vol/100;if(prefs.music&&!(state.status||'').startsWith('Minecraft is running'))s.play().catch(()=>{});else s.pause()}
 let level='high';
 function effects(){const want=state.status&&state.status.startsWith('Minecraft is running')?'low':prefs.quality;if(want===level&&document.body.className===want)return;level=want;document.body.className=want}
-function show(s){state=s;effects();$('status').textContent=$('libstatus').textContent=tStatus(s.status);$('fill').style.width=s.progress*100+'%';$('build').textContent='0.8 BETA';
+let heard='';function show(s){if(s.status!==heard){if(/^Problem/.test(s.status))sfx('bad');else if(/ installed$/.test(s.status))sfx('done');heard=s.status}state=s;effects();$('status').textContent=$('libstatus').textContent=tStatus(s.status);$('fill').style.width=s.progress*100+'%';$('build').textContent='0.8 BETA';
 $('who').textContent=s.name||t('Player');$('play').textContent=t(edition==='bedrock'?'Play Bedrock':s.name?'PLAY':'PLAY DEMO');
 $('client').checked=s.client;$('boost').checked=s.boost;servers(s);
 accounts(s);profiles(s);$('play').disabled=edition==='java'&&(s.busy||(!chosen&&!$('ver').value));$('login').disabled=$('account').disabled=s.busy;$('cid').hidden=!s.needID;$('logout').hidden=!s.account;
 if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen;if(s.prefs){try{Object.assign(prefs,JSON.parse(s.prefs))}catch(e){}}
-$('lang').value=prefs.lang;$('quality').value=prefs.quality;effects();$('music').checked=prefs.music;$('vol').value=prefs.vol;translate()}
+$('lang').value=prefs.lang;$('quality').value=prefs.quality;effects();$('music').checked=prefs.music;$('vol').value=prefs.vol;$('sfx').checked=prefs.sfx;$('sfxvol').value=prefs.sfxvol;translate()}
 if(wasBusy&&!s.busy)installed();wasBusy=s.busy;playMusic()}
 let listed='';
 function servers(s){const sig=JSON.stringify(s.servers);if(sig===listed)return;listed=sig;
@@ -256,6 +258,14 @@ $('vol').oninput=()=>{prefs.vol=+$('vol').value;playMusic()};$('vol').onchange=s
 document.addEventListener('pointerdown',playMusic);$('bstore').onclick=()=>api('bedrock/store');
 $('play').onclick=()=>edition==='bedrock'?api('bedrock'):launch('');
 $('client').onchange=$('boost').onchange=()=>api('client',{client:$('client').checked,boost:$('boost').checked});
+// short blocky sounds made on the spot, no sound files
+const SOUNDS={click:[[520,.05]],page:[[440,.05],[660,.06]],play:[[392,.08],[523,.08],[784,.16]],done:[[660,.08],[880,.14]],bad:[[220,.12],[160,.2]]};let audio=null;
+function sfx(name){if(!prefs.sfx||!prefs.sfxvol)return;audio=audio||new AudioContext();audio.resume();let at=audio.currentTime;
+for(const[f,len] of SOUNDS[name]){const o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(prefs.sfxvol/100*.18,at);g.gain.exponentialRampToValueAtTime(.001,at+len);
+o.connect(g).connect(audio.destination);o.start(at);o.stop(at+len);at+=len*.8}}
+addEventListener('click',e=>{const b=e.target.closest('button,summary,input[type=checkbox]');if(b&&!b.disabled)sfx(b.id==='play'?'play':b.closest('nav,.tabs,.editions')?'page':'click')},true);
+$('sfx').onchange=()=>{prefs.sfx=$('sfx').checked;savePrefs();sfx('done')};
+$('sfxvol').oninput=()=>prefs.sfxvol=+$('sfxvol').value;$('sfxvol').onchange=()=>{savePrefs();sfx('done')};
 $('quality').onchange=()=>{prefs.quality=$('quality').value;savePrefs();effects()};
 $('sadd').onclick=async()=>{const r=await api('server/add',{name:$('sname').value,address:$('saddr').value});if(!r.ok)alert(await r.text());else $('sname').value=$('saddr').value=''};
 $('login').onclick=()=>api('login',{clientID:$('cid').value});$('logout').onclick=()=>api('logout');
