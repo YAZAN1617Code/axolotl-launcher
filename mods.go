@@ -22,7 +22,7 @@ var (
 	fabricMaven = "https://maven.fabricmc.net/"
 )
 
-type Profile struct{ ID, Name, Version string }
+type Profile struct{ ID, Name, Version, Loader string }
 
 // profile returns a copy of a saved profile.
 func profile(id string) (Profile, bool) {
@@ -41,14 +41,19 @@ func addProfile(name, version string) error {
 	if name == "" || version == "" {
 		return errors.New("give the profile a name and a version")
 	}
-	b := make([]byte, 6)
-	rand.Read(b)
+	id := newID()
 	mu.Lock()
-	cfg.Profiles = append(cfg.Profiles, Profile{hex.EncodeToString(b), name, version})
-	cfg.Profile = hex.EncodeToString(b)
+	cfg.Profiles = append(cfg.Profiles, Profile{ID: id, Name: name, Version: version})
+	cfg.Profile = id
 	mu.Unlock()
 	save()
 	return nil
+}
+
+func newID() string {
+	b := make([]byte, 6)
+	rand.Read(b)
+	return hex.EncodeToString(b)
 }
 
 // dropProfile removes a profile from the list. Its folder and worlds stay on disk.
@@ -98,7 +103,7 @@ func smallText(u string) (string, error) {
 }
 
 // fabric looks up the loader for a game version and lists the files it needs.
-func fabric(game, libDir string) (fp fabricProfile, todo []task, classpath []string, err error) {
+func fabric(game, wanted, libDir string) (fp fabricProfile, todo []task, classpath []string, err error) {
 	var loaders []struct {
 		Loader struct {
 			Version string
@@ -115,6 +120,9 @@ func fabric(game, libDir string) (fp fabricProfile, todo []task, classpath []str
 			pick = l.Loader.Version
 			break
 		}
+	}
+	if wanted != "" {
+		pick = wanted
 	}
 	if err = getJSON(fabricMeta+url.PathEscape(game)+"/"+url.PathEscape(pick)+"/profile/json", &fp); err != nil {
 		return
@@ -170,8 +178,12 @@ type hit struct {
 	Description string `json:"description"`
 }
 
-func searchMods(query, game string) ([]hit, error) {
-	facets, _ := json.Marshal([][]string{{"project_type:mod"}, {"categories:fabric"}, {"versions:" + game}})
+func search(kind, query, game string) ([]hit, error) {
+	f := [][]string{{"project_type:" + kind}, {"versions:" + game}}
+	if kind == "mod" || kind == "modpack" {
+		f = append(f, []string{"categories:fabric"})
+	}
+	facets, _ := json.Marshal(f)
 	var r struct{ Hits []hit }
 	err := modrinthJSON("/search", url.Values{"query": {query}, "facets": {string(facets)}, "limit": {"15"}}, &r)
 	return r.Hits, err
@@ -202,10 +214,6 @@ func installed(dir string) map[string]string {
 func saveInstalled(dir string, m map[string]string) error {
 	b, _ := json.Marshal(m)
 	return os.WriteFile(filepath.Join(dir, "mods.json"), b, 0o644)
-}
-
-func jarName(n string) bool {
-	return filepath.IsLocal(n) && !strings.ContainsAny(n, `/\:`) && strings.HasSuffix(n, ".jar")
 }
 
 // installMod downloads a mod and every other mod it requires.
@@ -241,7 +249,7 @@ func installMod(p Profile, project string) error {
 				f = c
 			}
 		}
-		if !jarName(f.Filename) {
+		if !safeName(f.Filename, ".jar") {
 			return errors.New("refused a strange file name from Modrinth")
 		}
 		if err := fetchAll("Downloading mod", []task{{f.URL, filepath.Join(dir, "mods", f.Filename), f.Hashes.SHA1}}); err != nil {
@@ -264,30 +272,4 @@ func installMod(p Profile, project string) error {
 func exists(p string) bool {
 	_, err := os.Stat(p)
 	return err == nil
-}
-
-func modFiles(id string) []string {
-	out := []string{}
-	list, _ := os.ReadDir(filepath.Join(gameDir(id), "mods"))
-	for _, f := range list {
-		if jarName(f.Name()) {
-			out = append(out, f.Name())
-		}
-	}
-	return out
-}
-
-func removeMod(id, name string) {
-	if _, ok := profile(id); !ok || !jarName(name) {
-		return
-	}
-	dir := gameDir(id)
-	os.Remove(filepath.Join(dir, "mods", name))
-	have := installed(dir)
-	for k, v := range have {
-		if v == name {
-			delete(have, k)
-		}
-	}
-	saveInstalled(dir, have)
 }

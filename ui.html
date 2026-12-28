@@ -1,54 +1,77 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Violet Launcher</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Violet Launcher</title><style>
 @font-face{font-family:Violet;src:url(/font.ttf?k=__KEY__)}
-*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;overflow:hidden;background:#1d1d1d;color:#fff;font:16px/1.4 Violet,sans-serif}
-canvas{image-rendering:pixelated}[hidden]{display:none!important}
-nav{width:230px;background:#202020;border-right:1px solid #000;display:flex;flex-direction:column;padding:8px 0}
-nav button{display:flex;align-items:center;gap:10px;background:none;border:0;border-left:3px solid transparent;color:#ddd;font:inherit;padding:10px 12px;cursor:pointer;text-align:left}
-nav button:hover,nav .on{background:#303030}nav .on{border-left-color:#a855f7;color:#fff;font-weight:600}
-#profile{border-bottom:1px solid #383838;margin-bottom:8px;padding-bottom:16px}#gear{margin-top:auto}nav small{color:#999;padding:4px 15px}
-main{flex:1;display:flex;flex-direction:column;min-width:0}
-header{background:#262626;padding:10px 20px 0;text-align:center}header b{display:block;font-size:16px;letter-spacing:1px}
-header span{display:inline-block;padding:8px 4px 6px;border-bottom:3px solid #a855f7}
-.hero{flex:1;position:relative;min-height:0;background:linear-gradient(#0b4f8a,#06233f)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;display:flex;gap:10px;padding:10px;overflow:hidden;background:radial-gradient(circle at 20% 0,#2a1650,#121018 70%);color:#fff;font:16px/1.5 Violet,monospace}
+canvas{image-rendering:pixelated}button,input,select{font:inherit;color:#fff;border-radius:10px}
+button{cursor:pointer;border:0;background:#3a3448;padding:9px 14px;transition:transform .15s,background .2s,box-shadow .2s}
+button:hover:enabled{transform:translateY(-2px);background:#4b4360;box-shadow:0 6px 14px #0007}button:active:enabled{transform:scale(.96)}button:disabled{opacity:.55;cursor:default}
+input,select{background:#121018;border:1px solid #574d6e;padding:8px 10px;min-width:0}
+input[type=range]{accent-color:#a855f7;padding:0}input[type=checkbox]{accent-color:#a855f7}
+nav,.dock,.card{background:#221e2ddd;border:1px solid #ffffff14;border-radius:18px}
+nav{width:200px;display:flex;flex-direction:column;gap:6px;padding:10px}
+nav button{display:flex;align-items:center;gap:10px;background:none;text-align:start}
+nav button.on{background:linear-gradient(90deg,#7c3aed,#5b21b6)}
+#profile{background:#ffffff0d;padding:10px}#gear{margin-top:auto}nav small{color:#999;text-align:center}
+main{flex:1;min-width:0;position:relative}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes glow{50%{box-shadow:0 0 26px #a855f7cc,inset 0 3px #c4a5ff}}
+@keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+.hero{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#0b4f8a,#06233f)}
 #scene,#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-h1{position:absolute;left:0;right:0;top:14px;margin:0;text-align:center;font:64px Violet,monospace;letter-spacing:8px;color:#d9c2ff;text-shadow:0 2px #7c4ac2,0 4px #5a2f96,0 6px #3b1c66,0 10px 14px #000a}
-.dock{position:relative;background:#262626;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px 18px 12px}
-#bar{position:absolute;left:0;right:0;top:-6px;height:6px;background:#0008}#fill{height:100%;width:0;background:#a855f7}
-.ver span{display:block;font-size:16px;color:#aaa}select,input{font:inherit;background:#1a1a1a;color:#fff;border:1px solid #555;padding:7px}
-.ver select{width:100%;max-width:200px}
-#play{width:250px;height:58px;display:flex;align-items:center;justify-content:center;margin-top:-34px;cursor:pointer;background:#7c3aed;border:3px solid #111;color:#fff;box-shadow:inset 0 3px #b48cff,inset 0 -5px #4c1d95}
-#play:hover:enabled{background:#8b5cf6}#play:disabled{filter:grayscale(.6) brightness(.8);cursor:default}
-#status{margin:0;text-align:right;color:#bbb;font-size:16px}
-.sheet{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center}
-.sheet>div{background:#262626;border:1px solid #444;padding:20px;width:520px;max-height:96vh;overflow:auto;display:flex;flex-direction:column;gap:9px}
-.px{padding:8px;background:#3a3a3a;border:1px solid #666;color:#fff;font:inherit;cursor:pointer}.px:hover{background:#4a4a4a}
-.sheet>div>*{flex-shrink:0}.line{display:flex;gap:8px;align-items:center}.line>input,.line>span{flex:1;min-width:0;overflow-wrap:anywhere}.line small{display:block;color:#aaa}#results,#have,#modarea{display:flex;flex-direction:column;gap:8px}.ver select{display:block}
+.bubble{position:absolute;bottom:-20px;border-radius:50%;background:#ffffff33;border:1px solid #ffffff66;animation:rise linear infinite}
+.title{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center;animation:float 4s ease-in-out infinite;pointer-events:none}
+.title img{max-width:62%;max-height:170px;filter:drop-shadow(0 8px 10px #000a)}
+.title h1{margin:0;font-size:64px;letter-spacing:8px;color:#d9c2ff;text-shadow:0 4px #5a2f96,0 10px 14px #000a}
+.dock{position:relative;display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;padding:14px 18px}
+#bar{position:absolute;left:18px;right:18px;top:4px;height:6px;border-radius:6px;background:#0006;overflow:hidden}
+#fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#a855f7,#e9d5ff);transition:width .4s}
+.ver{display:flex;flex-direction:column;gap:4px}.ver span{color:#aaa}.ver select{max-width:220px;padding:5px 8px}
+#play{min-width:260px;height:66px;font-size:32px;border-radius:16px;background:linear-gradient(#8b5cf6,#6d28d9);box-shadow:inset 0 3px #c4a5ff,inset 0 -5px #4c1d95;text-shadow:0 3px #3b1575}
+#play:enabled{animation:glow 2.4s ease-in-out infinite}#play:hover:enabled{background:linear-gradient(#a78bfa,#7c3aed);transform:scale(1.05)}
+#status{margin:0;text-align:end;color:#cbc6d6;overflow-wrap:anywhere}
+.card{flex:1;min-height:0;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}.card>*{flex-shrink:0}
+.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.tabs button.on{background:#7c3aed}
+.item{display:flex;gap:10px;align-items:center;background:#ffffff0a;border-radius:12px;padding:10px 12px;animation:in .3s ease both;transition:background .2s}
+.item:hover{background:#ffffff17}.item small{display:block;color:#aaa}
 </style></head><body>
 <nav><button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who">Player</span></button>
-<button class="on">&#9638; Java Edition</button>
-<button id="modsbtn">&#9874; Mods &amp; profiles</button>
-<button id="gear"><canvas id="cog" width="11" height="11" style="width:22px;height:22px"></canvas>Settings</button><small id="build"></small></nav>
-<main><header><b>MINECRAFT: JAVA EDITION</b><span>Play</span></header>
-<div class="hero"><canvas id="scene" width="224" height="92"></canvas><img id="bg" alt="" hidden><h1>VIOLET</h1></div>
+<button class="on" data-page="home">&#9638; <span data-t="Home"></span></button>
+<button data-page="library">&#9874; <span data-t="Library"></span></button>
+<button id="gear" data-page="settings"><canvas id="cog" width="11" height="11" style="width:22px;height:22px"></canvas><span data-t="Settings"></span></button><small id="build"></small></nav>
+<main>
+<section class="page" id="home">
+<div class="hero"><canvas id="scene" width="224" height="92"></canvas><img id="bg" alt="" hidden><div id="bubbles"></div>
+<div class="title"><img id="logo" alt="" hidden><h1 id="name">VIOLET</h1></div></div>
 <div class="dock"><div id="bar"><div id="fill"></div></div>
-<div class="ver"><span>PROFILE</span><select id="prof"><option value="">Vanilla</option></select><span>VERSION</span><select id="ver"><option value="">Loading...</option></select></div>
-<button id="play" disabled></button><p id="status"></p></div></main>
-<div id="mods" class="sheet" hidden><div>
-<b>New mod profile (Fabric)</b><div class="line"><input id="pname" placeholder="Profile name" maxlength="30"><select id="pver"></select><button id="pnew" class="px">Create</button></div>
-<b id="current"></b>
-<div id="modarea"><div class="line"><input id="q" placeholder="Search Modrinth, for example: sodium"><button id="find" class="px">Search</button></div>
-<div id="results"></div><b>Installed mods</b><div id="have"></div><button id="pdel" class="px">Remove this profile</button></div>
-<p id="modstatus"></p><button id="mclose" class="px">Close</button></div></div>
-<div id="panel" class="sheet" hidden><div>
-<span>Account</span><select id="account"></select><input id="cid" placeholder="App ID (one-time setup)" hidden>
-<button id="login" class="px">Add Microsoft account</button><button id="logout" class="px">Remove this account</button>
-<label>Memory <select id="ram"></select></label><label><input type="checkbox" id="full"> Game full screen</label>
-<button id="pick" class="px">Choose background picture</button><button id="nopic" class="px">Use default background</button>
-<input type="file" id="file" accept="image/png,image/jpeg" hidden>
-<button id="win" class="px">Launcher full screen (F11)</button><button id="folder" class="px">Open game folder</button>
-<button id="close" class="px">Close</button></div></div>
+<div class="ver"><span data-t="Profile"></span><select id="prof"><option value="">Vanilla</option></select><span data-t="Version"></span><select id="ver"></select></div>
+<button id="play" disabled></button><p id="status"></p></div>
+</section>
+<section class="page" id="library" hidden><div class="card">
+<div class="line tabs"><button class="on" data-kind="mod" data-t="Mods"></button><button data-kind="resourcepack" data-t="Resource packs"></button><button data-kind="shader" data-t="Shaders"></button><button data-kind="modpack" data-t="Modpacks"></button></div>
+<div class="line"><input id="pname" class="grow" maxlength="30" data-p="New profile name"><select id="pver"></select><button id="pnew" data-t="Create profile"></button></div>
+<div class="line"><b class="grow" id="current"></b><button id="pdel" data-t="Remove profile"></button></div>
+<div class="line"><input id="q" class="grow" data-p="Search Modrinth"><button id="find" data-t="Search"></button></div>
+<p id="libstatus"></p><div id="results"></div><b id="havetitle" data-t="Installed"></b><div id="have"></div></div></section>
+<section class="page" id="settings" hidden><div class="card">
+<div class="line"><span class="grow" data-t="Language"></span><select id="lang"><option value="en">English</option><option value="ar">&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</option></select></div>
+<div class="line"><span class="grow" data-t="Account"></span><select id="account"></select></div>
+<input id="cid" data-p="App ID (one-time setup)" hidden>
+<div class="line"><button id="login" data-t="Add Microsoft account"></button><button id="logout" data-t="Remove this account"></button></div>
+<div class="line"><span class="grow" data-t="Memory"></span><select id="ram"></select></div>
+<label class="line"><input type="checkbox" id="full"><span data-t="Game full screen"></span></label>
+<label class="line"><input type="checkbox" id="music"><span data-t="Music"></span></label>
+<label class="line"><span class="grow" data-t="Volume"></span><input type="range" id="vol" min="0" max="100"></label>
+<div class="line"><button data-pick="music" data-t="Choose music"></button><button data-pick="logo" data-t="Choose title picture"></button><button data-pick="background" data-t="Choose background"></button></div>
+<div class="line"><button data-clear="music" data-t="Remove music"></button><button data-clear="logo" data-t="Default title"></button><button data-clear="background" data-t="Default background"></button></div>
+<div class="line"><button id="win" data-t="Full screen (F11)"></button><button id="folder" data-t="Open game folder"></button></div>
+<input type="file" id="file" hidden></div></section>
+</main>
+<audio id="song" loop></audio>
 <script>
-const $=id=>document.getElementById(id);let first=true,label='';
+const $=id=>document.getElementById(id),all=s=>document.querySelectorAll(s),K='__KEY__';
 // 5x7 pixel letters, one number per row
 const FONT={V:[17,17,17,17,17,10,4],I:[31,4,4,4,4,4,31],O:[14,17,17,17,17,17,14],L:[16,16,16,16,16,16,31],
 E:[31,16,16,30,16,16,31],T:[31,4,4,4,4,4,4],P:[30,17,17,30,16,16,16],A:[14,17,17,31,17,17,17],Y:[17,17,10,4,4,4,4],
@@ -90,51 +113,79 @@ sc.drawImage(pet,116,18+Math.round(Math.sin(t/600)*2))}
 function frame(t){scene(t);requestAnimationFrame(frame)}requestAnimationFrame(frame);
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
-const api=(p,b)=>fetch('/api/'+p,{method:'POST',headers:{'X-Key':'__KEY__'},body:JSON.stringify(b||{})});
-for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
-function show(s){$('status').textContent=s.status;$('modstatus').textContent=s.status;profiles(s);$('fill').style.width=s.progress*100+'%';$('build').textContent='v'+s.build;
-$('who').textContent=s.name||'Player';accounts(s);
-const l=s.name?'PLAY':'PLAY DEMO';if(l!==label){label=l;$('play').replaceChildren(word(l,s.name?5:3))}
-$('play').disabled=s.busy||(!chosen&&!$('ver').value);if(wasBusy&&!s.busy)mods();wasBusy=s.busy;$('login').disabled=s.busy;
-$('cid').hidden=!s.needID;$('logout').hidden=!s.account;$('account').disabled=s.busy;
-if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen}}
-async function tick(){try{show(await(await api('state')).json())}catch(e){$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,800)}
-async function versions(){const r=await api('versions').catch(()=>null);if(!r||!r.ok){$('status').textContent='No versions yet. Check your internet.';setTimeout(versions,5000);return}
-const list=await r.json();$('ver').length=0;$('pver').length=0;for(const v of list){$('ver').add(new Option(v.ID,v.ID));$('pver').add(new Option(v.ID,v.ID))}
-const s=await(await api('state')).json();if(s.version)$('ver').value=s.version}
-$('play').onclick=()=>api('play',{version:$('ver').value,ram:+$('ram').value,profile:chosen,fullscreen:$('full').checked});
-$('login').onclick=()=>{api('login',{clientID:$('cid').value});$('panel').hidden=true};
-$('logout').onclick=()=>api('logout');$('folder').onclick=()=>api('folder',{profile:chosen});
-$('gear').onclick=$('profile').onclick=()=>$('panel').hidden=false;$('close').onclick=()=>$('panel').hidden=true;
-$('win').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-function background(){const i=$('bg');i.onload=()=>{i.hidden=false;$('scene').hidden=true};
-i.onerror=()=>{i.hidden=true;$('scene').hidden=false};i.src='/bg?k=__KEY__&t='+Date.now()}
-const upload=body=>fetch('/api/background',{method:'POST',headers:{'X-Key':'__KEY__'},body}).then(r=>{if(!r.ok)alert('Choose a PNG or JPG smaller than 10 MB');background()});
-$('pick').onclick=()=>$('file').click();$('nopic').onclick=()=>upload('');
-$('file').onchange=()=>{if($('file').files[0])upload($('file').files[0]);$('file').value=''};
-let people='';
+
+const AR={'Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
+'New profile name':'اسم البروفايل الجديد','Create profile':'إنشاء بروفايل','Remove profile':'حذف البروفايل','Search Modrinth':'ابحث في Modrinth','Search':'بحث','Installed':'المثبتة','Install':'تثبيت','Remove':'حذف',
+'Language':'اللغة','Account':'الحساب','App ID (one-time setup)':'رقم App ID (مرة واحدة)','Add Microsoft account':'إضافة حساب مايكروسوفت','Remove this account':'حذف هذا الحساب','Memory':'الذاكرة','Game full screen':'اللعبة بملء الشاشة',
+'Music':'الموسيقى','Volume':'الصوت','Choose music':'اختر موسيقى','Choose title picture':'اختر صورة العنوان','Choose background':'اختر خلفية','Remove music':'حذف الموسيقى','Default title':'العنوان الأصلي','Default background':'الخلفية الأصلية',
+'Full screen (F11)':'ملء الشاشة (F11)','Open game folder':'فتح مجلد اللعبة','PLAY':'العب','PLAY DEMO':'العب الديمو','Player':'لاعب','No account (free demo)':'بدون حساب (ديمو)',
+'Vanilla folder':'مجلد فانيلا','Choose or create a profile first.':'اختر بروفايل أو أنشئ واحد أولاً','Searching...':'جاري البحث...','Nothing found.':'لا توجد نتائج','Ready':'جاهز','Preparing...':'جاري التجهيز...',
+'Minecraft is running':'ماين كرافت يعمل','Installed':'المثبتة','Mod installed':'تم تثبيت المود','Modpack installed':'تم تثبيت المود باك','Problem':'مشكلة','Getting game files':'تحميل ملفات اللعبة','Getting sounds and textures':'تحميل الأصوات والصور',
+'Getting Java':'تحميل جافا','Downloading':'جاري التحميل','Downloading mod':'تحميل المود','Downloading modpack':'تحميل المود باك','Downloading modpack files':'تحميل ملفات المود باك','Looking for the mod...':'البحث عن المود...',
+'Remove this profile? Its folder stays on your computer.':'حذف البروفايل؟ مجلده يبقى على جهازك','File not accepted.':'الملف غير مقبول'};
+const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const api=(p,b)=>fetch('/api/'+p,{method:'POST',headers:{'X-Key':K},body:JSON.stringify(b||{})});
+// the port changes on every start, so preferences are kept by the launcher itself
+let prefs={lang:'en',music:true,vol:40};
+const t=s=>prefs.lang==='ar'?(AR[s]||s):s;
+function tStatus(s){if(prefs.lang!=='ar')return s;if(AR[s])return AR[s];if(s.startsWith('Problem: '))return AR.Problem+': '+s.slice(9);
+const m=s.match(/^(.*) (\d+\/\d+)$/);return m&&AR[m[1]]?AR[m[1]]+' '+m[2]:s}
+let state={},chosen='',kind='mod',known='',people='',first=true,wasBusy=false;
+function translate(){document.documentElement.dir=prefs.lang==='ar'?'rtl':'ltr';document.documentElement.lang=prefs.lang;
+all('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));all('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));known=people='';if(state.status)show(state)}
+function savePrefs(){api('prefs',{prefs:JSON.stringify(prefs)})}
+function playMusic(){const s=$('song');s.volume=prefs.vol/100;if(prefs.music&&state.status!=='Minecraft is running')s.play().catch(()=>{});else s.pause()}
+function show(s){state=s;$('status').textContent=$('libstatus').textContent=tStatus(s.status);$('fill').style.width=s.progress*100+'%';$('build').textContent='v'+s.build;
+$('who').textContent=s.name||t('Player');$('play').textContent=t(s.name?'PLAY':'PLAY DEMO');
+accounts(s);profiles(s);$('play').disabled=s.busy||(!chosen&&!$('ver').value);$('login').disabled=$('account').disabled=s.busy;$('cid').hidden=!s.needID;$('logout').hidden=!s.account;
+if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen;if(s.prefs){try{Object.assign(prefs,JSON.parse(s.prefs))}catch(e){}}
+$('lang').value=prefs.lang;$('music').checked=prefs.music;$('vol').value=prefs.vol;translate()}
+if(wasBusy&&!s.busy)installed();wasBusy=s.busy;playMusic()}
 function accounts(s){const sig=JSON.stringify([s.accounts,s.account]);if(sig===people)return;people=sig;
-$('account').length=0;$('account').add(new Option('No account (free demo)',''));for(const a of s.accounts)$('account').add(new Option(a.name,a.id));$('account').value=s.account}
-$('account').onchange=()=>api('account/select',{account:$('account').value});
-let chosen='',known='',wasBusy=false;
+$('account').length=0;$('account').add(new Option(t('No account (free demo)'),''));for(const a of s.accounts)$('account').add(new Option(a.name,a.id));$('account').value=s.account}
 function profiles(s){const list=s.profiles||[],sig=JSON.stringify([list,s.profile]);if(sig===known)return;known=sig;
 $('prof').length=1;for(const p of list)$('prof').add(new Option(p.Name+' ('+p.Version+')',p.ID));
 chosen=list.some(p=>p.ID===s.profile)?s.profile:'';$('prof').value=chosen;$('ver').disabled=!!chosen;
 const p=list.find(p=>p.ID===chosen);if(p)$('ver').value=p.Version;
-$('current').textContent=p?'Mods for: '+p.Name+' ('+p.Version+')':'Create or choose a profile to add mods.';
-$('modarea').hidden=!p;$('results').replaceChildren();mods()}
-function row(title,sub,button,click){const d=document.createElement('div');d.className='line';const s=document.createElement('span');s.textContent=title;
-const m=document.createElement('small');m.textContent=sub;s.append(m);const b=document.createElement('button');b.className='px';b.textContent=button;b.onclick=click;d.append(s,b);return d}
-async function mods(){if(!chosen)return;const id=chosen,list=await(await api('mods',{profile:id})).json();if(id!==chosen)return;
-$('have').replaceChildren(...list.map(f=>row(f,'','Remove',async()=>{await api('remove',{profile:id,file:f});mods()})))}
-async function find(){const id=chosen;$('results').textContent='Searching...';const r=await api('search',{profile:id,query:$('q').value});
-if(!r.ok){$('results').textContent=await r.text();return}const hits=await r.json()||[];if(id!==chosen)return;
-$('results').replaceChildren(...hits.map(h=>row(h.title,h.description,'Install',()=>api('install',{profile:id,project:h.project_id}))));
-if(!hits.length)$('results').textContent='Nothing found for this version.'}
-$('find').onclick=find;$('q').onkeydown=e=>{if(e.key==='Enter')find()};
-$('prof').onchange=()=>api('profile/select',{profile:$('prof').value});
+$('current').textContent=p?p.Name+' ('+p.Version+')':t('Vanilla folder');$('pdel').hidden=!p;$('results').replaceChildren();installed()}
+function row(title,sub,button,click){const d=document.createElement('div');d.className='item';const s=document.createElement('span');s.className='grow';s.dir='auto';s.textContent=title;
+const m=document.createElement('small');m.textContent=sub;s.append(m);const b=document.createElement('button');b.textContent=button;b.onclick=click;d.append(s,b);return d}
+const needsProfile=()=>(kind==='mod'||kind==='shader')&&!chosen;
+async function installed(){const k=kind,id=chosen;if(k==='modpack'){$('have').replaceChildren();$('havetitle').hidden=true;return}$('havetitle').hidden=false;
+const list=await(await api('files',{kind:k,profile:id})).json();if(k!==kind||id!==chosen)return;
+$('have').replaceChildren(...list.map(f=>row(f,'',t('Remove'),async()=>{await api('remove',{kind:k,profile:id,file:f});installed()})))}
+async function find(){const k=kind,id=chosen;if(needsProfile()){$('results').textContent=t('Choose or create a profile first.');return}
+const version=k==='modpack'?$('pver').value:$('ver').value;$('results').textContent=t('Searching...');
+const r=await api('search',{kind:k,profile:id,version,query:$('q').value});if(k!==kind)return;
+if(!r.ok){$('results').textContent=await r.text();return}const hits=await r.json()||[];
+$('results').replaceChildren(...hits.map((h,i)=>{const d=row(h.title,h.description,t('Install'),()=>api('install',{kind:k,profile:id,version,project:h.project_id,title:h.title}));d.style.animationDelay=i*40+'ms';return d}));
+if(!hits.length)$('results').textContent=t('Nothing found.')}
+function page(n){all('.page').forEach(p=>p.hidden=p.id!==n);all('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===n))}
+all('nav [data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));$('profile').onclick=()=>page('settings');
+all('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;all('[data-kind]').forEach(x=>x.classList.toggle('on',x===b));$('results').replaceChildren();$('have').replaceChildren();installed()});
+for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
+function picture(name,show){const i=new Image();i.onload=()=>show(i.src);i.onerror=()=>show('');i.src='/asset/'+name+'?k='+K+'&t='+Date.now()}
+function assets(){picture('background',u=>{if(u)$('bg').src=u;$('bg').hidden=!u;$('scene').hidden=!!u});
+picture('logo',u=>{if(u)$('logo').src=u;$('logo').hidden=!u;$('name').hidden=!!u});$('song').src='/asset/music?k='+K+'&t='+Date.now();playMusic()}
+let picking='';const upload=async(name,body)=>{const r=await fetch('/api/asset/'+name,{method:'POST',headers:{'X-Key':K},body});if(!r.ok)alert(t('File not accepted.'));assets()};
+all('[data-pick]').forEach(b=>b.onclick=()=>{picking=b.dataset.pick;$('file').accept=picking==='music'?'audio/mpeg,audio/ogg':'image/png,image/jpeg';$('file').click()});
+all('[data-clear]').forEach(b=>b.onclick=()=>upload(b.dataset.clear,''));
+$('file').onchange=()=>{if($('file').files[0])upload(picking,$('file').files[0]);$('file').value=''};
+$('lang').onchange=()=>{prefs.lang=$('lang').value;savePrefs();translate()};
+$('music').onchange=()=>{prefs.music=$('music').checked;savePrefs();playMusic()};
+$('vol').oninput=()=>{prefs.vol=+$('vol').value;playMusic()};$('vol').onchange=savePrefs;
+document.addEventListener('pointerdown',playMusic,{once:true});
+$('play').onclick=()=>api('play',{version:$('ver').value,ram:+$('ram').value,fullscreen:$('full').checked,profile:chosen});
+$('login').onclick=()=>api('login',{clientID:$('cid').value});$('logout').onclick=()=>api('logout');
+$('account').onchange=()=>api('account/select',{account:$('account').value});$('folder').onclick=()=>api('folder',{profile:chosen});
+$('find').onclick=find;$('q').onkeydown=e=>{if(e.key==='Enter')find()};$('prof').onchange=()=>api('profile/select',{profile:$('prof').value});
 $('pnew').onclick=async()=>{const r=await api('profile/new',{name:$('pname').value,version:$('pver').value});if(!r.ok)alert(await r.text());else $('pname').value=''};
-$('pdel').onclick=()=>{if(confirm('Remove this profile from the list? Its folder and worlds stay on your computer.'))api('profile/delete',{profile:chosen})};
-$('modsbtn').onclick=()=>$('mods').hidden=false;$('mclose').onclick=()=>$('mods').hidden=true;
-background();versions();tick();
+$('pdel').onclick=()=>{if(confirm(t('Remove this profile? Its folder stays on your computer.')))api('profile/delete',{profile:chosen})};
+$('win').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+for(let i=0;i<14;i++){const b=document.createElement('i'),s=4+i*5%11;b.className='bubble';b.style.cssText=`left:${i*37%100}%;width:${s}px;height:${s}px;animation-duration:${7+i%6}s;animation-delay:-${i*1.3}s`;$('bubbles').append(b)}
+async function tick(){try{show(await(await api('state')).json())}catch(e){$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,800)}
+async function versions(){const r=await api('versions').catch(()=>null);if(!r||!r.ok){setTimeout(versions,5000);return}
+const list=await r.json();$('ver').length=0;$('pver').length=0;for(const v of list){$('ver').add(new Option(v.ID,v.ID));$('pver').add(new Option(v.ID,v.ID))}
+const s=await(await api('state')).json();if(s.version)$('ver').value=s.version;known=''}
+translate();assets();versions();tick();
 </script></body></html>

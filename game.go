@@ -362,8 +362,8 @@ func play(id, profileID string) error {
 		}
 	}
 	var loader fabricProfile
-	if _, modded := profile(profileID); modded {
-		fp, more, extra, err := fabric(v.ID, libDir)
+	if p, modded := profile(profileID); modded {
+		fp, more, extra, err := fabric(v.ID, p.Loader, libDir)
 		if err != nil {
 			return err
 		}

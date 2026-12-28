@@ -46,17 +46,17 @@ func TestModsAndFabric(t *testing.T) {
 	if err := installMod(p, "a"); err != nil {
 		t.Fatal(err)
 	}
-	if got := modFiles(p.ID); len(got) != 2 {
+	if got := files("mod", p.ID); len(got) != 2 {
 		t.Fatal("want mod and its dependency, got", got)
 	}
 	if installMod(p, "evil") == nil {
 		t.Fatal("path trick accepted")
 	}
-	removeMod(p.ID, "a.jar")
-	if len(modFiles(p.ID)) != 1 {
+	removeFile("mod", p.ID, "a.jar")
+	if len(files("mod", p.ID)) != 1 {
 		t.Fatal("remove failed")
 	}
-	fp, todo, cp, err := fabric("1.21", t.TempDir())
+	fp, todo, cp, err := fabric("1.21", "", t.TempDir())
 	if err != nil || fp.MainClass != "Knot" || len(cp) != 1 || fetchAll("x", todo) != nil {
 		t.Fatal("fabric failed", err)
 	}

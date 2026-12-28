@@ -26,11 +26,22 @@ var page string
 //go:embed font.ttf
 var font []byte
 
+var assets = map[string]int64{"background": 10 << 20, "logo": 5 << 20, "music": 20 << 20}
+
+func goodAsset(name string, data []byte) bool {
+	kind := http.DetectContentType(data)
+	if name == "music" {
+		return kind == "audio/mpeg" || kind == "application/ogg" || (len(data) > 2 && data[0] == 0xFF && data[1]&0xE0 == 0xE0)
+	}
+	return kind == "image/png" || kind == "image/jpeg"
+}
+
 type Account struct{ ID, Name, Refresh string }
 
 type Config struct {
 	ClientID, Version string
 	Account           string
+	Prefs             string
 	Accounts          []Account
 	Profile           string
 	Profiles          []Profile
@@ -104,7 +115,7 @@ func open(url string) {
 	for _, base := range []string{os.Getenv("ProgramFiles(x86)"), os.Getenv("ProgramFiles")} {
 		edge := filepath.Join(base, "Microsoft", "Edge", "Application", "msedge.exe")
 		if _, err := os.Stat(edge); err == nil {
-			if exec.Command(edge, "--app="+url, "--window-size=1000,640").Start() == nil {
+			if exec.Command(edge, "--app="+url, "--window-size=1100,700", "--autoplay-policy=no-user-gesture-required").Start() == nil {
 				return
 			}
 		}
@@ -169,15 +180,14 @@ func main() {
 				http.Error(w, "forbidden", 403)
 				return
 			}
-			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data:; font-src 'self'; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
 			w.Header().Set("Referrer-Policy", "no-referrer")
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			fmt.Fprint(w, strings.ReplaceAll(page, "__KEY__", key))
 			return
 		}
-		picture := filepath.Join(root(), "background")
-		if r.URL.Path == "/bg" && r.URL.Query().Get("k") == key {
-			http.ServeFile(w, r, picture)
+		if name, ok := strings.CutPrefix(r.URL.Path, "/asset/"); ok && r.URL.Query().Get("k") == key && assets[name] > 0 {
+			http.ServeFile(w, r, filepath.Join(root(), name))
 			return
 		}
 		if r.URL.Path == "/font.ttf" && r.URL.Query().Get("k") == key {
@@ -192,22 +202,22 @@ func main() {
 		mu.Lock()
 		lastSeen = time.Now()
 		mu.Unlock()
-		if r.URL.Path == "/api/background" {
-			data, err := io.ReadAll(io.LimitReader(r.Body, 10<<20+1))
-			kind := http.DetectContentType(data)
+		if name, ok := strings.CutPrefix(r.URL.Path, "/api/asset/"); ok && assets[name] > 0 {
+			data, err := io.ReadAll(io.LimitReader(r.Body, assets[name]+1))
+			path := filepath.Join(root(), name)
 			switch {
 			case err == nil && len(data) == 0:
-				os.Remove(picture)
-			case err == nil && len(data) <= 10<<20 && (kind == "image/png" || kind == "image/jpeg"):
+				os.Remove(path)
+			case err == nil && int64(len(data)) <= assets[name] && goodAsset(name, data):
 				os.MkdirAll(root(), 0o700)
-				os.WriteFile(picture, data, 0o600)
+				os.WriteFile(path, data, 0o600)
 			default:
-				http.Error(w, "not a picture", 400)
+				http.Error(w, "file not accepted", 400)
 			}
 			return
 		}
 		var in struct {
-			Name, Profile, Query, Project, File, Account string
+			Name, Profile, Query, Project, File, Account, Kind, Title, Prefs string
 
 			Version, ClientID string
 			RAM               int
@@ -223,6 +233,11 @@ func main() {
 			}
 			json.NewEncoder(w).Encode(v)
 			return
+		case "/api/prefs":
+			mu.Lock()
+			cfg.Prefs = in.Prefs
+			mu.Unlock()
+			save()
 		case "/api/profile/new":
 			if err := addProfile(in.Name, in.Version); err != nil {
 				http.Error(w, err.Error(), 400)
@@ -236,12 +251,15 @@ func main() {
 		case "/api/profile/delete":
 			dropProfile(in.Profile)
 		case "/api/search":
-			p, ok := profile(in.Profile)
-			if !ok {
-				http.Error(w, "make a profile first", 400)
+			game := in.Version
+			if p, ok := profile(in.Profile); ok && in.Kind != "modpack" {
+				game = p.Version
+			}
+			if _, ok := kinds[in.Kind]; !ok && in.Kind != "modpack" {
+				http.Error(w, "unknown content type", 400)
 				return
 			}
-			hits, err := searchMods(in.Query, p.Version)
+			hits, err := search(in.Kind, in.Query, game)
 			if err != nil {
 				http.Error(w, err.Error(), 502)
 				return
@@ -249,18 +267,17 @@ func main() {
 			json.NewEncoder(w).Encode(hits)
 			return
 		case "/api/install":
-			if p, ok := profile(in.Profile); ok {
-				job(func() error { return installMod(p, in.Project) })
-			}
-		case "/api/mods":
-			json.NewEncoder(w).Encode(modFiles(in.Profile))
+			v := in
+			job(func() error { return install(v.Kind, v.Profile, v.Version, v.Project, v.Title) })
+		case "/api/files":
+			json.NewEncoder(w).Encode(files(in.Kind, in.Profile))
 			return
 		case "/api/remove":
 			mu.Lock()
 			working := busy
 			mu.Unlock()
 			if !working {
-				removeMod(in.Profile, in.File)
+				removeFile(in.Kind, in.Profile, in.File)
 			}
 		case "/api/play":
 			mu.Lock()
@@ -303,7 +320,7 @@ func main() {
 				name = a.Name
 			}
 		}
-		json.NewEncoder(w).Encode(map[string]any{"build": build, "profiles": cfg.Profiles, "profile": cfg.Profile, "status": status, "progress": progress, "busy": busy,
+		json.NewEncoder(w).Encode(map[string]any{"build": build, "prefs": cfg.Prefs, "profiles": cfg.Profiles, "profile": cfg.Profile, "status": status, "progress": progress, "busy": busy,
 			"needID": builtinClientID == "" && cfg.ClientID == "", "name": name, "accounts": accounts, "account": cfg.Account, "version": cfg.Version, "ram": cfg.RAM, "fullscreen": cfg.Fullscreen})
 	}
 
