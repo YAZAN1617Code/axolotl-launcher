@@ -1,0 +1,224 @@
+// Violet Launcher: a small Minecraft: Java Edition launcher for Windows.
+package main
+
+import (
+	"crypto/rand"
+	_ "embed"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"net"
+	"net/http"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"sync"
+	"time"
+)
+
+//go:embed ui.html
+var page string
+
+type Config struct {
+	ClientID, Refresh, Version string
+	RAM                        int
+	Fullscreen                 bool
+}
+
+var (
+	mu          sync.Mutex
+	cfg         = Config{RAM: 2}
+	session     *Session
+	status      = "Ready"
+	progress    float64
+	busy        bool
+	redirectURL string
+	lastSeen    = time.Now()
+)
+
+func root() string {
+	d, err := os.UserConfigDir()
+	if err != nil {
+		d = "."
+	}
+	return filepath.Join(d, "VioletLauncher")
+}
+
+func save() {
+	mu.Lock()
+	b, _ := json.Marshal(cfg)
+	mu.Unlock()
+	os.MkdirAll(root(), 0o700)
+	os.WriteFile(filepath.Join(root(), "settings.json"), b, 0o600)
+}
+
+func say(s string, p float64) {
+	mu.Lock()
+	status, progress = s, p
+	mu.Unlock()
+}
+
+// job runs one long task at a time and shows any error in the window.
+func job(f func() error) {
+	mu.Lock()
+	if busy {
+		mu.Unlock()
+		return
+	}
+	busy = true
+	mu.Unlock()
+	go func() {
+		err := f()
+		mu.Lock()
+		busy = false
+		if err != nil {
+			status, progress = "Problem: "+err.Error(), 0
+		}
+		mu.Unlock()
+	}()
+}
+
+func open(url string) {
+	if runtime.GOOS != "windows" {
+		fmt.Println(url)
+		return
+	}
+	for _, base := range []string{os.Getenv("ProgramFiles(x86)"), os.Getenv("ProgramFiles")} {
+		edge := filepath.Join(base, "Microsoft", "Edge", "Application", "msedge.exe")
+		if _, err := os.Stat(edge); err == nil {
+			if exec.Command(edge, "--app="+url, "--window-size=900,640").Start() == nil {
+				return
+			}
+		}
+	}
+	exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
+}
+
+// browse uses the normal browser, where the player may already be signed in to Microsoft.
+func browse(url string) {
+	if runtime.GOOS != "windows" {
+		fmt.Println(url)
+		return
+	}
+	exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
+}
+
+func main() {
+	if selfUpdate() {
+		return
+	}
+	if b, err := os.ReadFile(filepath.Join(root(), "settings.json")); err == nil {
+		json.Unmarshal(b, &cfg)
+	}
+	k := make([]byte, 16)
+	rand.Read(k)
+	key := hex.EncodeToString(k)
+	l, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		return
+	}
+	host := l.Addr().String()
+	_, port, _ := net.SplitHostPort(host)
+	redirectURL = "http://localhost:" + port
+
+	h := func(w http.ResponseWriter, r *http.Request) {
+		if r.Host == "localhost:"+port && r.URL.Path == "/" {
+			q := r.URL.Query()
+			mu.Lock()
+			ok := loginState != "" && q.Get("state") == loginState
+			if ok {
+				loginState = ""
+			}
+			mu.Unlock()
+			if !ok {
+				http.Error(w, "forbidden", 403)
+				return
+			}
+			callback <- q
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			fmt.Fprint(w, "<h2>Done. Close this tab and go back to Violet Launcher.</h2>")
+			return
+		}
+		if r.Host != host {
+			http.Error(w, "forbidden", 403)
+			return
+		}
+		if r.URL.Path == "/" {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			fmt.Fprint(w, strings.Replace(page, "__KEY__", key, 1))
+			return
+		}
+		if r.Header.Get("X-Key") != key {
+			http.Error(w, "forbidden", 403)
+			return
+		}
+		mu.Lock()
+		lastSeen = time.Now()
+		mu.Unlock()
+		var in struct {
+			Version, ClientID string
+			RAM               int
+			Fullscreen        bool
+		}
+		json.NewDecoder(r.Body).Decode(&in)
+		switch r.URL.Path {
+		case "/api/versions":
+			v, err := releases()
+			if err != nil {
+				http.Error(w, err.Error(), 502)
+				return
+			}
+			json.NewEncoder(w).Encode(v)
+			return
+		case "/api/play":
+			mu.Lock()
+			cfg.Version, cfg.RAM = in.Version, min(max(in.RAM, 1), 16)
+			cfg.Fullscreen = in.Fullscreen
+			mu.Unlock()
+			save()
+			job(func() error { return play(in.Version) })
+		case "/api/login":
+			mu.Lock()
+			if in.ClientID != "" {
+				cfg.ClientID = strings.TrimSpace(in.ClientID)
+			}
+			mu.Unlock()
+			save()
+			job(login)
+		case "/api/logout":
+			mu.Lock()
+			session, cfg.Refresh = nil, ""
+			mu.Unlock()
+			save()
+		case "/api/folder":
+			os.MkdirAll(filepath.Join(root(), "game"), 0o755)
+			exec.Command("explorer", filepath.Join(root(), "game")).Start()
+		}
+		mu.Lock()
+		defer mu.Unlock()
+		name := ""
+		if session != nil {
+			name = session.Name
+		}
+		json.NewEncoder(w).Encode(map[string]any{"status": status, "progress": progress, "busy": busy,
+			"needID": builtinClientID == "" && cfg.ClientID == "", "name": name, "version": cfg.Version, "ram": cfg.RAM, "fullscreen": cfg.Fullscreen})
+	}
+
+	if cfg.Refresh != "" {
+		job(refresh)
+	}
+	go func() {
+		for range time.Tick(10 * time.Second) {
+			mu.Lock()
+			idle := !busy && time.Since(lastSeen) > 3*time.Minute
+			mu.Unlock()
+			if idle {
+				os.Exit(0)
+			}
+		}
+	}()
+	open("http://" + host + "/")
+	http.Serve(l, http.HandlerFunc(h))
+}
