@@ -1,40 +1,41 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Violet Launcher</title><style>
-*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;overflow:hidden;background:#212121;color:#fff;font:bold 15px Consolas,monospace}
-canvas{image-rendering:pixelated}
-nav{width:136px;background:#101010;padding:8px;display:flex;flex-direction:column;gap:6px}
-nav button{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:4px;text-align:left;overflow:hidden}
-nav button:hover{background:#2a2a2a}nav small{margin-top:auto;color:#777}
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;overflow:hidden;background:#1d1d1d;color:#fff;font:14px Segoe UI,sans-serif}
+canvas{image-rendering:pixelated}[hidden]{display:none!important}
+nav{width:190px;background:#202020;border-right:1px solid #000;display:flex;flex-direction:column;padding:8px 0}
+nav button{display:flex;align-items:center;gap:10px;background:none;border:0;border-left:3px solid transparent;color:#ddd;font:inherit;padding:10px 12px;cursor:pointer;text-align:left}
+nav button:hover,nav .on{background:#303030}nav .on{border-left-color:#a855f7;color:#fff;font-weight:600}
+#profile{border-bottom:1px solid #383838;margin-bottom:8px;padding-bottom:16px}#gear{margin-top:auto}nav small{color:#777;padding:4px 15px}
 main{flex:1;display:flex;flex-direction:column;min-width:0}
-#scene{display:block;width:100%;height:62%;object-fit:cover;object-position:50% 100%;background:#787aab;border-bottom:4px solid #101010}
-.dock{flex:1;display:flex;flex-direction:column;align-items:center;padding:14px;gap:10px}
-.row{display:flex;gap:22px;align-items:stretch}
-.px{background:#4d2787;border:0;border-radius:0;color:#fff;font:inherit;cursor:pointer;box-shadow:inset -4px -4px #321759,inset 4px 4px #7446bd}
-.px:hover:enabled{filter:brightness(1.2)}.px:disabled{opacity:.5;cursor:default}
-#play{width:300px;height:84px;display:flex;align-items:center;justify-content:center}
-.ver{width:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.ver select{width:118px;font:inherit;background:#321759;color:#fff;border:0;padding:4px}
-#status{margin:0;text-align:center}#bar{width:min(474px,100%);height:12px;background:#101010}#fill{height:100%;width:0;background:#a855f7}
-#panel{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center}#panel[hidden]{display:none}
-#panel>div{background:#212121;border:4px solid #4d2787;padding:20px;width:420px;display:flex;flex-direction:column;gap:12px}
-#panel button{padding:9px}#panel select,#panel input{font:inherit;padding:7px}[hidden]{display:none!important}
-nav{background:var(--stone);border-right:4px solid #000}nav button{text-shadow:2px 2px #000}nav small{color:#ddd}
-.dock{background:var(--dirt);text-shadow:2px 2px #000}#scene{border-bottom:0;object-position:50% 100%}
-.px,#panel button.px{background:var(--btn);border:3px solid #000;box-shadow:inset 3px 3px #ffffff66,inset -3px -5px #00000077;text-shadow:2px 2px #222}
-.px:hover:enabled{outline:3px solid #fff;filter:none}#play{background:var(--violet)}
-.ver select,#panel select,#panel input{background:#000;color:#fff;border:2px solid #aaa;border-radius:0}
-#panel>div{background:var(--dirt);border:4px solid #000;text-shadow:2px 2px #000}
-#bar{background:#000;border:2px solid #777;height:16px}#fill{background:#7ed321}
+header{background:#262626;padding:10px 20px 0;text-align:center}header b{display:block;font-size:13px;letter-spacing:1px}
+header span{display:inline-block;padding:8px 4px 6px;border-bottom:3px solid #3c8527}
+.hero{flex:1;position:relative;min-height:0;background:linear-gradient(#0b4f8a,#06233f)}
+#scene,#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+h1{position:absolute;left:0;right:0;top:14px;margin:0;text-align:center;font:900 54px Consolas,monospace;letter-spacing:8px;color:#d9c2ff;text-shadow:0 2px #7c4ac2,0 4px #5a2f96,0 6px #3b1c66,0 10px 14px #000a}
+.dock{position:relative;background:#262626;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px 18px 12px}
+#bar{position:absolute;left:0;right:0;top:-6px;height:6px;background:#0008}#fill{height:100%;width:0;background:#52a535}
+.ver span{display:block;font-size:11px;color:#aaa}select,input{font:inherit;background:#1a1a1a;color:#fff;border:1px solid #555;padding:7px}
+.ver select{width:100%;max-width:200px}
+#play{width:250px;height:58px;display:flex;align-items:center;justify-content:center;margin-top:-34px;cursor:pointer;background:#3c8527;border:3px solid #111;color:#fff;box-shadow:inset 0 3px #6cc349,inset 0 -5px #25581a}
+#play:hover:enabled{background:#46992e}#play:disabled{filter:grayscale(.6) brightness(.8);cursor:default}
+#status{margin:0;text-align:right;color:#bbb;font-size:13px}
+#panel{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center}
+#panel>div{background:#262626;border:1px solid #444;padding:20px;width:420px;max-height:96vh;overflow:auto;display:flex;flex-direction:column;gap:9px}
+.px{padding:8px;background:#3a3a3a;border:1px solid #666;color:#fff;font:inherit;cursor:pointer}.px:hover{background:#4a4a4a}
 </style></head><body>
 <nav><button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who">Player</span></button>
-<button id="gear"><canvas id="cog" width="11" height="11" style="width:33px;height:33px"></canvas>Setting</button><small id="build"></small></nav>
-<main><canvas id="scene" width="224" height="92"></canvas>
-<div class="dock"><div class="row"><button id="play" class="px" disabled></button>
-<label class="px ver"><span id="verlabel"></span><select id="ver"><option value="">Loading...</option></select></label></div>
-<p id="status"></p><div id="bar"><div id="fill"></div></div></div></main>
+<button class="on">&#9638; Java Edition</button>
+<button id="gear"><canvas id="cog" width="11" height="11" style="width:22px;height:22px"></canvas>Settings</button><small id="build"></small></nav>
+<main><header><b>MINECRAFT: JAVA EDITION</b><span>Play</span></header>
+<div class="hero"><canvas id="scene" width="224" height="92"></canvas><img id="bg" alt="" hidden><h1>VIOLET</h1></div>
+<div class="dock"><div id="bar"><div id="fill"></div></div>
+<label class="ver"><span>VERSION</span><select id="ver"><option value="">Loading...</option></select></label>
+<button id="play" disabled></button><p id="status"></p></div></main>
 <div id="panel" hidden><div>
 <span id="account"></span><input id="cid" placeholder="App ID (one-time setup)" hidden>
 <button id="login" class="px">Sign in with Microsoft</button><button id="logout" class="px">Sign out</button>
 <label>Memory <select id="ram"></select></label><label><input type="checkbox" id="full"> Game full screen</label>
+<button id="pick" class="px">Choose background picture</button><button id="nopic" class="px">Use default background</button>
+<input type="file" id="file" accept="image/png,image/jpeg" hidden>
 <button id="win" class="px">Launcher full screen (F11)</button><button id="folder" class="px">Open game folder</button>
 <button id="close" class="px">Close</button></div></div>
 <script>
@@ -69,28 +70,22 @@ for(let y=0;y<54;y++)for(let x=0;x<100;x++)if(!solid(x,y)&&(solid(x+1,y)||solid(
 g.fillStyle='#2b0754';edge.forEach(([x,y])=>g.fillRect(x,y,1,1));return c}
 function tex(colors,size=16){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d');let n=7;
 for(let y=0;y<size;y++)for(let x=0;x<size;x++){n=(n*75+74)%65537;g.fillStyle=colors[n%colors.length];g.fillRect(x,y,1,1)}return c}
-for(const[name,cols,px]of[['dirt',['#4a3322','#3f2b1c','#553b28','#36251a'],64],['stone',['#4c4c4c','#575757','#434343','#505050'],64],
-['btn',['#777','#7f7f7f','#6f6f6f','#7a7a7a'],48],['violet',['#6b35b5','#7540c2','#602da6','#7139bd'],48]]){
-const big=document.createElement('canvas');big.width=big.height=px;const g=big.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(tex(cols),0,0,px,px);
-document.documentElement.style.setProperty('--'+name,`url(${big.toDataURL()})`)}
 const sand=tex(['#d9cf9a','#cfc38a','#e3daaa','#c4b77e']),grass=tex(['#5b4a78','#665486','#52426d']);
 const sc=$('scene').getContext('2d'),pet=axolotl();
 function scene(t){sc.clearRect(0,0,224,92);
 [[34,56],[72,46],[176,50],[208,58]].forEach(([x,h],n)=>{const pts=[];for(let i=0;i<=6;i++)pts.push([x+Math.round(Math.sin(i*1.4+t/700+n)*3*i/6+Math.sin(i+n)*2),92-h*i/6]);
 stroke(sc,pts,3,'#006a57',1);stroke(sc,pts.map(([a,b])=>[a-1,b]),0,'#12906f')});
 for(let i=0;i<9;i++){const y=88-((t/60+i*31)%92);sc.fillStyle='#c9cbf0';sc.fillRect((i*53+17)%224,Math.round(y),2,2)}
-for(let d=3;d>0;d--)text(sc,'VIOLET',49+d,7+d,3,'#222228');text(sc,'VIOLET',49,7,3,'#8d8d93');
 for(let x=0;x<224;x+=12){sc.drawImage(x%60===24?grass:sand,x,82,12,12);sc.fillStyle='#0003';sc.fillRect(x,82,1,12);sc.fillRect(x,82,12,1)}
 sc.drawImage(pet,116,18+Math.round(Math.sin(t/600)*2))}
 function frame(t){scene(t);requestAnimationFrame(frame)}requestAnimationFrame(frame);
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
-$('verlabel').append(word('VERSION',2));
 const api=(p,b)=>fetch('/api/'+p,{method:'POST',headers:{'X-Key':'__KEY__'},body:JSON.stringify(b||{})});
 for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
 function show(s){$('status').textContent=s.status;$('fill').style.width=s.progress*100+'%';$('build').textContent='v'+s.build;
 $('who').textContent=s.name||'Player';$('account').textContent=s.name?'Signed in as '+s.name:'Not signed in: you get the free demo';
-const l=s.name?'PLAY':'PLAY DEMO';if(l!==label){label=l;$('play').replaceChildren(word(l,s.name?6:4))}
+const l=s.name?'PLAY':'PLAY DEMO';if(l!==label){label=l;$('play').replaceChildren(word(l,s.name?5:3))}
 $('play').disabled=s.busy||!$('ver').value;$('login').disabled=s.busy;
 $('cid').hidden=!s.needID;$('login').hidden=!!s.name;$('logout').hidden=!s.name;
 if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen}}
@@ -103,5 +98,10 @@ $('login').onclick=()=>{api('login',{clientID:$('cid').value});$('panel').hidden
 $('logout').onclick=()=>api('logout');$('folder').onclick=()=>api('folder');
 $('gear').onclick=$('profile').onclick=()=>$('panel').hidden=false;$('close').onclick=()=>$('panel').hidden=true;
 $('win').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-versions();tick();
+function background(){const i=$('bg');i.onload=()=>{i.hidden=false;$('scene').hidden=true};
+i.onerror=()=>{i.hidden=true;$('scene').hidden=false};i.src='/bg?k=__KEY__&t='+Date.now()}
+const upload=body=>fetch('/api/background',{method:'POST',headers:{'X-Key':'__KEY__'},body}).then(r=>{if(!r.ok)alert('Choose a PNG or JPG smaller than 10 MB');background()});
+$('pick').onclick=()=>$('file').click();$('nopic').onclick=()=>upload('');
+$('file').onchange=()=>{if($('file').files[0])upload($('file').files[0]);$('file').value=''};
+background();versions();tick();
 </script></body></html>

@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"os"
@@ -153,10 +154,15 @@ func main() {
 				http.Error(w, "forbidden", 403)
 				return
 			}
-			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
 			w.Header().Set("Referrer-Policy", "no-referrer")
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			fmt.Fprint(w, strings.Replace(page, "__KEY__", key, 1))
+			fmt.Fprint(w, strings.ReplaceAll(page, "__KEY__", key))
+			return
+		}
+		picture := filepath.Join(root(), "background")
+		if r.URL.Path == "/bg" && r.URL.Query().Get("k") == key {
+			http.ServeFile(w, r, picture)
 			return
 		}
 		if r.Header.Get("X-Key") != key {
@@ -166,6 +172,20 @@ func main() {
 		mu.Lock()
 		lastSeen = time.Now()
 		mu.Unlock()
+		if r.URL.Path == "/api/background" {
+			data, err := io.ReadAll(io.LimitReader(r.Body, 10<<20+1))
+			kind := http.DetectContentType(data)
+			switch {
+			case err == nil && len(data) == 0:
+				os.Remove(picture)
+			case err == nil && len(data) <= 10<<20 && (kind == "image/png" || kind == "image/jpeg"):
+				os.MkdirAll(root(), 0o700)
+				os.WriteFile(picture, data, 0o600)
+			default:
+				http.Error(w, "not a picture", 400)
+			}
+			return
+		}
 		var in struct {
 			Version, ClientID string
 			RAM               int
