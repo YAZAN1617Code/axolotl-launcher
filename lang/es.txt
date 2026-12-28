@@ -84,3 +84,5 @@ Buscando el mod...
 ¿Eliminar este perfil? Su carpeta se queda en tu equipo.
 Archivo no aceptado.
 Sin cuenta
+Nombre del jugador
+Mejores jugadores

@@ -16,7 +16,7 @@ import (
 )
 
 // build goes up by one with every published version.
-const build = 26
+const build = 27
 
 const updates = "https://raw.githubusercontent.com/YAZAN1617Code/axolotl-launcher/main/"
 
@@ -49,7 +49,7 @@ func selfUpdate() bool {
 		return false
 	}
 	os.Remove(self + ".old")
-	quick := &http.Client{Timeout: 5 * time.Second, CheckRedirect: httpsOnly}
+	quick := &http.Client{Timeout: 2 * time.Second, CheckRedirect: httpsOnly}
 	res, err := quick.Get(updates + "version.json")
 	if err != nil {
 		return false

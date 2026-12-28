@@ -84,3 +84,5 @@ Szukanie moda...
 Usunąć ten profil? Jego folder zostanie na komputerze.
 Plik odrzucony.
 Brak konta
+Nazwa gracza
+Najlepsi gracze

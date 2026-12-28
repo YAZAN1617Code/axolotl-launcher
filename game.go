@@ -17,7 +17,14 @@ import (
 	"time"
 )
 
-var client = &http.Client{Timeout: 15 * time.Minute, CheckRedirect: httpsOnly}
+var client = &http.Client{Transport: transport(), Timeout: 15 * time.Minute, CheckRedirect: httpsOnly}
+
+// transport keeps enough connections open for the parallel downloads.
+func transport() http.RoundTripper {
+	t := http.DefaultTransport.(*http.Transport).Clone()
+	t.MaxIdleConnsPerHost = 32
+	return t
+}
 
 func httpsOnly(r *http.Request, via []*http.Request) error {
 	if r.URL.Scheme != "https" || len(via) > 5 {
@@ -146,7 +153,7 @@ func fetchAll(label string, list []task) error {
 	var m sync.Mutex
 	var first error
 	done := 0
-	gate := make(chan struct{}, 8)
+	gate := make(chan struct{}, 32)
 	for _, t := range list {
 		wg.Add(1)
 		gate <- struct{}{}

@@ -84,3 +84,5 @@ Procurando o mod...
 Remover este perfil? A pasta dele fica no seu computador.
 Arquivo não aceito.
 Sem conta
+Nome do jogador
+Melhores jogadores

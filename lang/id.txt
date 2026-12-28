@@ -84,3 +84,5 @@ Mencari mod...
 Hapus profil ini? Foldernya tetap ada di komputer Anda.
 File tidak diterima.
 Tanpa akun
+Nama pemain
+Pemain teratas

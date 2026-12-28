@@ -84,3 +84,5 @@ Recherche du mod...
 Supprimer ce profil ? Son dossier reste sur votre ordinateur.
 Fichier refusé.
 Aucun compte
+Nom du joueur
+Meilleurs joueurs

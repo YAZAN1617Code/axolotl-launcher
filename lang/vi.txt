@@ -84,3 +84,5 @@ Sự cố
 Xóa hồ sơ này? Thư mục vẫn còn trên máy tính.
 Tệp không được chấp nhận.
 Chưa có tài khoản
+Tên người chơi
+Người chơi hàng đầu

@@ -84,3 +84,5 @@ Mod wird gesucht...
 Dieses Profil entfernen? Sein Ordner bleibt auf deinem Computer.
 Datei nicht akzeptiert.
 Kein Konto
+Spielername
+Beste Spieler

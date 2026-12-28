@@ -224,6 +224,24 @@ func main() {
 		mu.Lock()
 		lastSeen = time.Now()
 		mu.Unlock()
+		if r.URL.Path == "/api/face" {
+			if b, err := accountSkin(); err == nil {
+				w.Header().Set("Content-Type", "image/png")
+				w.Write(b)
+			} else {
+				http.NotFound(w, r)
+			}
+			return
+		}
+		if r.URL.Path == "/api/tier" {
+			q := r.URL.Query()
+			if v, err := tierInfo(q.Get("name"), q.Get("ladder")); err == nil {
+				json.NewEncoder(w).Encode(v)
+			} else {
+				http.Error(w, err.Error(), 400)
+			}
+			return
+		}
 		if r.URL.Path == "/api/skins/add" {
 			data, err := io.ReadAll(io.LimitReader(r.Body, 200<<10+1))
 			if err == nil {

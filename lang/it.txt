@@ -84,3 +84,5 @@ Ricerca della mod...
 Rimuovere questo profilo? La sua cartella resta sul computer.
 File non accettato.
 Nessun account
+Nome giocatore
+Migliori giocatori
