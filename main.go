@@ -24,6 +24,8 @@ var page string
 
 type Config struct {
 	ClientID, Refresh, Version string
+	Profile                    string
+	Profiles                   []Profile
 	RAM                        int
 	Fullscreen                 bool
 }
@@ -187,6 +189,8 @@ func main() {
 			return
 		}
 		var in struct {
+			Name, Profile, Query, Project, File string
+
 			Version, ClientID string
 			RAM               int
 			Fullscreen        bool
@@ -201,13 +205,59 @@ func main() {
 			}
 			json.NewEncoder(w).Encode(v)
 			return
+		case "/api/profile/new":
+			if err := addProfile(in.Name, in.Version); err != nil {
+				http.Error(w, err.Error(), 400)
+				return
+			}
+		case "/api/profile/select":
+			mu.Lock()
+			cfg.Profile = in.Profile
+			mu.Unlock()
+			save()
+		case "/api/profile/delete":
+			dropProfile(in.Profile)
+		case "/api/search":
+			p, ok := profile(in.Profile)
+			if !ok {
+				http.Error(w, "make a profile first", 400)
+				return
+			}
+			hits, err := searchMods(in.Query, p.Version)
+			if err != nil {
+				http.Error(w, err.Error(), 502)
+				return
+			}
+			json.NewEncoder(w).Encode(hits)
+			return
+		case "/api/install":
+			if p, ok := profile(in.Profile); ok {
+				job(func() error { return installMod(p, in.Project) })
+			}
+		case "/api/mods":
+			json.NewEncoder(w).Encode(modFiles(in.Profile))
+			return
+		case "/api/remove":
+			mu.Lock()
+			working := busy
+			mu.Unlock()
+			if !working {
+				removeMod(in.Profile, in.File)
+			}
 		case "/api/play":
 			mu.Lock()
-			cfg.Version, cfg.RAM = in.Version, min(max(in.RAM, 1), 16)
+			cfg.RAM, cfg.Profile = min(max(in.RAM, 1), 16), in.Profile
+			if in.Profile == "" {
+				cfg.Version = in.Version
+			}
 			cfg.Fullscreen = in.Fullscreen
 			mu.Unlock()
 			save()
-			job(func() error { return play(in.Version) })
+			p, modded := profile(in.Profile)
+			if modded {
+				in.Version = p.Version
+			}
+			job(func() error { return play(in.Version, p.ID) })
 		case "/api/login":
 			mu.Lock()
 			if in.ClientID != "" {
@@ -222,8 +272,9 @@ func main() {
 			mu.Unlock()
 			save()
 		case "/api/folder":
-			os.MkdirAll(filepath.Join(root(), "game"), 0o755)
-			exec.Command("explorer", filepath.Join(root(), "game")).Start()
+			dir := gameDir(in.Profile)
+			os.MkdirAll(dir, 0o755)
+			exec.Command("explorer", dir).Start()
 		}
 		mu.Lock()
 		defer mu.Unlock()
@@ -231,7 +282,7 @@ func main() {
 		if session != nil {
 			name = session.Name
 		}
-		json.NewEncoder(w).Encode(map[string]any{"build": build, "status": status, "progress": progress, "busy": busy,
+		json.NewEncoder(w).Encode(map[string]any{"build": build, "profiles": cfg.Profiles, "profile": cfg.Profile, "status": status, "progress": progress, "busy": busy,
 			"needID": builtinClientID == "" && cfg.ClientID == "", "name": name, "version": cfg.Version, "ram": cfg.RAM, "fullscreen": cfg.Fullscreen})
 	}
 

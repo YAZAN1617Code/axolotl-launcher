@@ -18,19 +18,27 @@ h1{position:absolute;left:0;right:0;top:14px;margin:0;text-align:center;font:900
 #play{width:250px;height:58px;display:flex;align-items:center;justify-content:center;margin-top:-34px;cursor:pointer;background:#3c8527;border:3px solid #111;color:#fff;box-shadow:inset 0 3px #6cc349,inset 0 -5px #25581a}
 #play:hover:enabled{background:#46992e}#play:disabled{filter:grayscale(.6) brightness(.8);cursor:default}
 #status{margin:0;text-align:right;color:#bbb;font-size:13px}
-#panel{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center}
-#panel>div{background:#262626;border:1px solid #444;padding:20px;width:420px;max-height:96vh;overflow:auto;display:flex;flex-direction:column;gap:9px}
+.sheet{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center}
+.sheet>div{background:#262626;border:1px solid #444;padding:20px;width:520px;max-height:96vh;overflow:auto;display:flex;flex-direction:column;gap:9px}
 .px{padding:8px;background:#3a3a3a;border:1px solid #666;color:#fff;font:inherit;cursor:pointer}.px:hover{background:#4a4a4a}
+.sheet>div>*{flex-shrink:0}.line{display:flex;gap:8px;align-items:center}.line>input,.line>span{flex:1;min-width:0;overflow-wrap:anywhere}.line small{display:block;color:#aaa}#results,#have,#modarea{display:flex;flex-direction:column;gap:8px}.ver select{display:block}
 </style></head><body>
 <nav><button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who">Player</span></button>
 <button class="on">&#9638; Java Edition</button>
+<button id="modsbtn">&#9874; Mods &amp; profiles</button>
 <button id="gear"><canvas id="cog" width="11" height="11" style="width:22px;height:22px"></canvas>Settings</button><small id="build"></small></nav>
 <main><header><b>MINECRAFT: JAVA EDITION</b><span>Play</span></header>
 <div class="hero"><canvas id="scene" width="224" height="92"></canvas><img id="bg" alt="" hidden><h1>VIOLET</h1></div>
 <div class="dock"><div id="bar"><div id="fill"></div></div>
-<label class="ver"><span>VERSION</span><select id="ver"><option value="">Loading...</option></select></label>
+<div class="ver"><span>PROFILE</span><select id="prof"><option value="">Vanilla (no mods)</option></select><span>VERSION</span><select id="ver"><option value="">Loading...</option></select></div>
 <button id="play" disabled></button><p id="status"></p></div></main>
-<div id="panel" hidden><div>
+<div id="mods" class="sheet" hidden><div>
+<b>New mod profile (Fabric)</b><div class="line"><input id="pname" placeholder="Profile name" maxlength="30"><select id="pver"></select><button id="pnew" class="px">Create</button></div>
+<b id="current"></b>
+<div id="modarea"><div class="line"><input id="q" placeholder="Search Modrinth, for example: sodium"><button id="find" class="px">Search</button></div>
+<div id="results"></div><b>Installed mods</b><div id="have"></div><button id="pdel" class="px">Remove this profile</button></div>
+<p id="modstatus"></p><button id="mclose" class="px">Close</button></div></div>
+<div id="panel" class="sheet" hidden><div>
 <span id="account"></span><input id="cid" placeholder="App ID (one-time setup)" hidden>
 <button id="login" class="px">Sign in with Microsoft</button><button id="logout" class="px">Sign out</button>
 <label>Memory <select id="ram"></select></label><label><input type="checkbox" id="full"> Game full screen</label>
@@ -83,19 +91,19 @@ const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fi
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
 const api=(p,b)=>fetch('/api/'+p,{method:'POST',headers:{'X-Key':'__KEY__'},body:JSON.stringify(b||{})});
 for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
-function show(s){$('status').textContent=s.status;$('fill').style.width=s.progress*100+'%';$('build').textContent='v'+s.build;
+function show(s){$('status').textContent=s.status;$('modstatus').textContent=s.status;profiles(s);$('fill').style.width=s.progress*100+'%';$('build').textContent='v'+s.build;
 $('who').textContent=s.name||'Player';$('account').textContent=s.name?'Signed in as '+s.name:'Not signed in: you get the free demo';
 const l=s.name?'PLAY':'PLAY DEMO';if(l!==label){label=l;$('play').replaceChildren(word(l,s.name?5:3))}
-$('play').disabled=s.busy||!$('ver').value;$('login').disabled=s.busy;
+$('play').disabled=s.busy||(!chosen&&!$('ver').value);if(wasBusy&&!s.busy)mods();wasBusy=s.busy;$('login').disabled=s.busy;
 $('cid').hidden=!s.needID;$('login').hidden=!!s.name;$('logout').hidden=!s.name;
 if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen}}
 async function tick(){try{show(await(await api('state')).json())}catch(e){$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,800)}
 async function versions(){const r=await api('versions').catch(()=>null);if(!r||!r.ok){$('status').textContent='No versions yet. Check your internet.';setTimeout(versions,5000);return}
-const list=await r.json();$('ver').length=0;for(const v of list)$('ver').add(new Option(v.ID,v.ID));
+const list=await r.json();$('ver').length=0;$('pver').length=0;for(const v of list){$('ver').add(new Option(v.ID,v.ID));$('pver').add(new Option(v.ID,v.ID))}
 const s=await(await api('state')).json();if(s.version)$('ver').value=s.version}
-$('play').onclick=()=>api('play',{version:$('ver').value,ram:+$('ram').value,fullscreen:$('full').checked});
+$('play').onclick=()=>api('play',{version:$('ver').value,ram:+$('ram').value,profile:chosen,fullscreen:$('full').checked});
 $('login').onclick=()=>{api('login',{clientID:$('cid').value});$('panel').hidden=true};
-$('logout').onclick=()=>api('logout');$('folder').onclick=()=>api('folder');
+$('logout').onclick=()=>api('logout');$('folder').onclick=()=>api('folder',{profile:chosen});
 $('gear').onclick=$('profile').onclick=()=>$('panel').hidden=false;$('close').onclick=()=>$('panel').hidden=true;
 $('win').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 function background(){const i=$('bg');i.onload=()=>{i.hidden=false;$('scene').hidden=true};
@@ -103,5 +111,25 @@ i.onerror=()=>{i.hidden=true;$('scene').hidden=false};i.src='/bg?k=__KEY__&t='+D
 const upload=body=>fetch('/api/background',{method:'POST',headers:{'X-Key':'__KEY__'},body}).then(r=>{if(!r.ok)alert('Choose a PNG or JPG smaller than 10 MB');background()});
 $('pick').onclick=()=>$('file').click();$('nopic').onclick=()=>upload('');
 $('file').onchange=()=>{if($('file').files[0])upload($('file').files[0]);$('file').value=''};
+let chosen='',known='',wasBusy=false;
+function profiles(s){const list=s.profiles||[],sig=JSON.stringify([list,s.profile]);if(sig===known)return;known=sig;
+$('prof').length=1;for(const p of list)$('prof').add(new Option(p.Name+' ('+p.Version+')',p.ID));
+chosen=list.some(p=>p.ID===s.profile)?s.profile:'';$('prof').value=chosen;$('ver').disabled=!!chosen;
+const p=list.find(p=>p.ID===chosen);if(p)$('ver').value=p.Version;
+$('current').textContent=p?'Mods for: '+p.Name+' ('+p.Version+')':'Create or choose a profile to add mods.';
+$('modarea').hidden=!p;$('results').replaceChildren();mods()}
+function row(title,sub,button,click){const d=document.createElement('div');d.className='line';const s=document.createElement('span');s.textContent=title;
+const m=document.createElement('small');m.textContent=sub;s.append(m);const b=document.createElement('button');b.className='px';b.textContent=button;b.onclick=click;d.append(s,b);return d}
+async function mods(){if(!chosen)return;const id=chosen,list=await(await api('mods',{profile:id})).json();if(id!==chosen)return;
+$('have').replaceChildren(...list.map(f=>row(f,'','Remove',async()=>{await api('remove',{profile:id,file:f});mods()})))}
+async function find(){const id=chosen;$('results').textContent='Searching...';const r=await api('search',{profile:id,query:$('q').value});
+if(!r.ok){$('results').textContent=await r.text();return}const hits=await r.json()||[];if(id!==chosen)return;
+$('results').replaceChildren(...hits.map(h=>row(h.title,h.description,'Install',()=>api('install',{profile:id,project:h.project_id}))));
+if(!hits.length)$('results').textContent='Nothing found for this version.'}
+$('find').onclick=find;$('q').onkeydown=e=>{if(e.key==='Enter')find()};
+$('prof').onchange=()=>api('profile/select',{profile:$('prof').value});
+$('pnew').onclick=async()=>{const r=await api('profile/new',{name:$('pname').value,version:$('pver').value});if(!r.ok)alert(await r.text());else $('pname').value=''};
+$('pdel').onclick=()=>{if(confirm('Remove this profile from the list? Its folder and worlds stay on your computer.'))api('profile/delete',{profile:chosen})};
+$('modsbtn').onclick=()=>$('mods').hidden=false;$('mclose').onclick=()=>$('mods').hidden=true;
 background();versions();tick();
 </script></body></html>

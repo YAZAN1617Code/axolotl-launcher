@@ -284,7 +284,7 @@ func java(component string) (string, error) {
 	return filepath.Join(dir, "bin", "javaw.exe"), fetchAll("Getting Java", list)
 }
 
-func play(id string) error {
+func play(id, profileID string) error {
 	mu.Lock()
 	s, ram, full := session, cfg.RAM, cfg.Fullscreen
 	mu.Unlock()
@@ -361,6 +361,14 @@ func play(id string) error {
 			}
 		}
 	}
+	var loader fabricProfile
+	if _, modded := profile(profileID); modded {
+		fp, more, extra, err := fabric(v.ID, libDir)
+		if err != nil {
+			return err
+		}
+		loader, todo, classpath = fp, append(todo, more...), append(extra, classpath...)
+	}
 	if err := fetchAll("Getting game files", todo); err != nil {
 		return err
 	}
@@ -419,7 +427,7 @@ func play(id string) error {
 	if err != nil {
 		return err
 	}
-	game := filepath.Join(base, "game")
+	game := gameDir(profileID)
 	os.MkdirAll(game, 0o755)
 	classpath = append(classpath, jar)
 	fill := strings.NewReplacer(
@@ -446,7 +454,13 @@ func play(id string) error {
 	if full {
 		gameArgs = append(gameArgs, "--fullscreen")
 	}
-	args = append(append(args, v.MainClass), gameArgs...)
+	mainClass := v.MainClass
+	if loader.MainClass != "" {
+		mainClass = loader.MainClass
+		args = append(args, loader.Arguments.JVM...)
+		gameArgs = append(gameArgs, loader.Arguments.Game...)
+	}
+	args = append(append(args, mainClass), gameArgs...)
 	for i := range args {
 		args[i] = fill.Replace(args[i])
 	}
