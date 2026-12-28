@@ -75,7 +75,7 @@ body.low{background:#171218}
 .tile canvas{width:64px;height:128px}
 #welcome{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;background:#000c}
 #welcome .card{flex:0 1 460px;max-height:90vh;text-align:center;gap:16px}#welcome h2{margin:0;font-size:32px}#welcome label{text-align:start}
-body{padding-inline-start:86px}
+body{padding-inline-start:86px;transition:padding .4s cubic-bezier(.22,1,.36,1)}body:has(nav.open){padding-inline-start:240px}body.low{transition:none}
 nav{position:fixed;z-index:8;top:10px;inset-inline-start:10px;width:66px;height:66px;overflow:hidden;background:#221e2df2;transition:width .4s cubic-bezier(.22,1,.36,1),height .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
 nav.open{width:220px;height:calc(100vh - 20px);box-shadow:0 14px 40px #000b}
 nav>*{flex-shrink:0;white-space:nowrap}
@@ -86,7 +86,7 @@ nav.open #burger img{rotate:360deg}#gear{margin-top:auto}
 body.low nav{transition:none}
 </style></head><body><div id="intro"><img src="/logo.png?k=__KEY__" alt=""></div>
 <nav><button id="burger" aria-label="Menu" aria-expanded="false"><img src="/icon.png?k=__KEY__" alt=""></button>
-<button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who">Player</span></button>
+<button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who"></span></button>
 <button class="on" data-page="home">&#9638; <span data-t="Home"></span></button>
 <button data-page="library">&#9874; <span data-t="Library"></span></button>
 <button data-page="skins">&#9787; <span data-t="Skins &amp; capes"></span></button>
@@ -102,7 +102,7 @@ body.low nav{transition:none}
 </section>
 <section class="page" id="library" hidden><div class="card">
 <div class="line tabs"><button class="on" data-kind="mod" data-t="Mods"></button><button data-kind="resourcepack" data-t="Resource packs"></button><button data-kind="shader" data-t="Shaders"></button><button data-kind="modpack" data-t="Modpacks"></button><button data-kind="servers" data-t="Servers"></button></div>
-<div id="servers" hidden><div class="line"><input id="sname" data-p="Server name" maxlength="40"><input id="saddr" class="grow" data-p="Server address"><button id="sadd" data-t="Add"></button></div><div class="line"><button id="morewebs" data-t="More servers on NameMC"></button></div><div id="slist"></div></div>
+<div id="servers" hidden><div class="line"><input id="sname" data-p="Server name" maxlength="40"><input id="saddr" class="grow" data-p="Server address"><button id="sadd" data-t="Add"></button></div><div class="line"></div><div id="slist"></div></div>
 <div id="content">
 <div class="line"><input id="q" class="grow" data-p="Search Modrinth"><button id="find" data-t="Search"></button></div>
 <div class="line"><b class="grow" id="current"></b><button id="pdel" data-t="Remove profile"></button></div>
@@ -112,7 +112,7 @@ body.low nav{transition:none}
 <div class="stage"><div id="tag"></div><div id="view" dir="ltr"><div id="model"></div></div><p data-t="Drag to rotate"></p>
 <select id="variant"><option value="classic">Classic</option><option value="slim">Slim</option></select>
 <button id="skinuse" data-t="Use this skin"></button><button id="skindel" data-t="Remove"></button></div>
-<div class="shelf"><div class="line"><input id="skinq" class="grow" data-p="Search skins"><button id="skinpick">+ <span data-t="Add skin"></span></button><button id="skinweb">NameMC</button></div>
+<div class="shelf"><div class="line"><input id="skinq" class="grow" data-p="Search skins"><button id="skinpick">+ <span data-t="Add skin"></span></button></div>
 <p id="skinmsg"></p><b data-t="Saved skins"></b><div id="saved" class="grid"></div><b data-t="Default skins"></b><div id="defaults" class="grid"></div>
 <b data-t="Your capes"></b><div id="capes" class="grid"></div></div>
 <input type="file" id="skinfile" accept="image/png" hidden></div></section>
@@ -182,7 +182,7 @@ let drawn=0;function frame(t){if(!drawn||(document.body.className!=='low'&&!$('s
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
 
-const AR={'Welcome!':'أهلاً وسهلاً!','Start':'ابدأ','Sound effects':'المؤثرات الصوتية','Effects volume':'صوت المؤثرات','Play the game once to get Steve, Alex and the other skins.':'العب اللعبة مرة وحدة حتى يطلع ستيف وأليكس وباقي السكنات.','Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
+const AR={'No account':'بدون حساب','Welcome!':'أهلاً وسهلاً!','Start':'ابدأ','Sound effects':'المؤثرات الصوتية','Effects volume':'صوت المؤثرات','Play the game once to get Steve, Alex and the other skins.':'العب اللعبة مرة وحدة حتى يطلع ستيف وأليكس وباقي السكنات.','Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
 'New profile name':'اسم البروفايل الجديد','Create profile':'إنشاء بروفايل','Remove profile':'حذف البروفايل','Search Modrinth':'ابحث في Modrinth','Search':'بحث','Installed':'المثبتة','Install':'تثبيت','Remove':'حذف',
 'Language':'اللغة','Account':'الحساب','App ID (one-time setup)':'رقم App ID (مرة واحدة)','Add Microsoft account':'إضافة حساب مايكروسوفت','Remove this account':'حذف هذا الحساب','Memory':'الذاكرة','Game full screen':'اللعبة بملء الشاشة',
 'Music':'الموسيقى','Volume':'الصوت','Choose music':'اختر موسيقى','Choose title picture':'اختر صورة العنوان','Choose background':'اختر خلفية','Remove music':'حذف الموسيقى','Default title':'العنوان الأصلي','Default background':'الخلفية الأصلية',
@@ -208,8 +208,12 @@ function savePrefs(){api('prefs',{prefs:JSON.stringify(prefs)})}
 function playMusic(){const s=$('song');s.volume=prefs.vol/100;if(prefs.music&&!(state.status||'').startsWith('Minecraft is running'))s.play().catch(()=>{});else s.pause()}
 let level='high';
 function effects(){const want=state.status&&state.status.startsWith('Minecraft is running')?'low':prefs.quality;if(want===level&&document.body.className===want)return;level=want;document.body.className=want}
-let heard='';function show(s){if(s.status!==heard){if(/^Problem/.test(s.status))sfx('bad');else if(/ installed$/.test(s.status))sfx('done');heard=s.status}state=s;effects();$('status').textContent=$('libstatus').textContent=tStatus(s.status);$('fill').style.width=s.progress*100+'%';$('build').textContent='0.8 BETA';
-$('who').textContent=s.name||t('Player');$('play').textContent=t(edition==='bedrock'?'Play Bedrock':s.name?'PLAY':'PLAY DEMO');
+let heard='';const plain=$('face').getContext('2d').getImageData(0,0,10,10);let steve=null,steveAsked=0;
+async function head(){const c=$('face'),g=c.getContext('2d');if(state.name){g.putImageData(plain,0,0);return}
+if(!steve&&Date.now()-steveAsked>5000){steveAsked=Date.now();const hit=(await(await api('skins/game')).json()).find(x=>x.Name==='Steve');if(hit)steve=await load(hit.Data)}
+if(steve&&!state.name){g.clearRect(0,0,10,10);g.imageSmoothingEnabled=false;g.drawImage(steve,8,8,8,8,1,1,8,8);g.drawImage(steve,40,8,8,8,1,1,8,8)}}
+function show(s){if(s.status!==heard){if(/^Problem/.test(s.status))sfx('bad');else if(/ installed$/.test(s.status))sfx('done');heard=s.status}state=s;effects();$('status').textContent=$('libstatus').textContent=tStatus(s.status);$('fill').style.width=s.progress*100+'%';$('build').textContent='0.8 BETA';
+$('who').textContent=s.name||t('No account');head();$('play').textContent=t(edition==='bedrock'?'Play Bedrock':s.name?'PLAY':'PLAY DEMO');
 $('client').checked=s.client;$('boost').checked=s.boost;servers(s);
 accounts(s);profiles(s);$('play').disabled=edition==='java'&&(s.busy||(!chosen&&!$('ver').value));$('login').disabled=$('account').disabled=s.busy;$('cid').hidden=!s.needID;$('logout').hidden=!s.account;
 if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen;if(s.prefs){try{Object.assign(prefs,JSON.parse(s.prefs))}catch(e){}}
@@ -258,7 +262,7 @@ function page(n){all('.page').forEach(p=>p.hidden=p.id!==n);all('nav [data-page]
 all('[data-edition]').forEach(b=>b.onclick=()=>pick(b.dataset.edition));
 const menu=open=>{document.querySelector('nav').classList.toggle('open',open);$('burger').setAttribute('aria-expanded',open)};
 $('burger').onclick=()=>menu(!document.querySelector('nav').classList.contains('open'));
-addEventListener('pointerdown',e=>{if(!e.target.closest('nav'))menu(false)});addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 addEventListener('click',e=>{if(e.target.closest('nav [data-page]'))menu(false)});
 all('nav [data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.dataset.page==='library'){installed();find()}if(b.dataset.page==='skins')wardrobe()});$('profile').onclick=()=>page('settings');
 all('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;$('servers').hidden=kind!=='servers';$('content').hidden=kind==='servers';all('[data-kind]').forEach(x=>x.classList.toggle('on',x===b));$('results').replaceChildren();$('have').replaceChildren();$('q').value='';installed();find()});
@@ -348,10 +352,10 @@ if(img)v.getContext('2d').drawImage(img,1,1,10,16,0,0,10,16);b.append(v,document
 const active=list.find(c=>c.State==='ACTIVE');Promise.all(list.map(c=>load(c.URL))).then(imgs=>{capeImg=active?imgs[list.indexOf(active)]:null;model();
 $('capes').replaceChildren(make(t('No cape'),null,!active,''),...list.map((c,i)=>make(c.Alias,imgs[i],c===active,c.ID)))})}
 async function cape(id){const r=await api('cape',{cape:id});if(r.ok)showCapes(await r.json()||[]);else $('skinmsg').textContent=await r.text()}
-async function wardrobe(){$('tag').textContent=state.name||t('Player');$('capes').replaceChildren();capeImg=null;$('skinmsg').textContent='';await skins();
+async function wardrobe(){$('tag').textContent=state.name||t('No account');$('capes').replaceChildren();capeImg=null;$('skinmsg').textContent='';await skins();
 if(!state.account){if(!$('skinmsg').textContent)$('skinmsg').textContent=t('Sign in to change your skin or cape.');return}
 const r=await api('capes');if(r.ok)showCapes(await r.json()||[]);else $('skinmsg').textContent=await r.text()}
-$('skinpick').onclick=()=>$('skinfile').click();$('skinweb').onclick=()=>api('namemc',{kind:'skins'});$('morewebs').onclick=()=>api('namemc',{kind:'servers'});
+$('skinpick').onclick=()=>$('skinfile').click();
 $('variant').onchange=()=>{model();shelves()};$('skinq').oninput=shelves;
 $('skinfile').onchange=async()=>{const f=$('skinfile').files[0];$('skinfile').value='';if(!f)return;const name=f.name.replace(/\.png$/i,'').replace(/[^\p{L}\p{N} _-]+/gu,'').trim().slice(0,40)||'skin';
 const r=await fetch('/api/skins/add?name='+encodeURIComponent(name),{method:'POST',headers:{'X-Key':K},body:f});if(!r.ok){$('skinmsg').textContent=t('A skin must be a 64x64 PNG.');return}$('skinmsg').textContent='';skins('m:'+name)};

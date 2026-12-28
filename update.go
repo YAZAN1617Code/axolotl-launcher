@@ -16,7 +16,7 @@ import (
 )
 
 // build goes up by one with every published version.
-const build = 24
+const build = 25
 
 const updates = "https://raw.githubusercontent.com/YAZAN1617Code/axolotl-launcher/main/"
 

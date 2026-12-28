@@ -290,12 +290,6 @@ func main() {
 		case "/api/skins":
 			json.NewEncoder(w).Encode(savedSkins())
 			return
-		case "/api/namemc":
-			page := "minecraft-servers"
-			if in.Kind == "skins" {
-				page = "minecraft-skins"
-			}
-			browse("https://namemc.com/" + page)
 		case "/api/server/remove":
 			removeServer(in.Address)
 		case "/api/bedrock/store":
