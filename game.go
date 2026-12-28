@@ -286,9 +286,9 @@ func java(component string) (string, error) {
 
 func play(id, profileID string) error {
 	mu.Lock()
-	s, ram, full := session, cfg.RAM, cfg.Fullscreen
+	s, ram, full, account := session, cfg.RAM, cfg.Fullscreen, cfg.Account
 	mu.Unlock()
-	if s != nil && time.Now().After(s.Expires) {
+	if account != "" && (s == nil || time.Now().After(s.Expires)) {
 		if err := refresh(); err != nil {
 			return err
 		}

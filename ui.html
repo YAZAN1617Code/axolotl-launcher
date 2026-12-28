@@ -1,23 +1,24 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Violet Launcher</title><style>
-*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;overflow:hidden;background:#1d1d1d;color:#fff;font:14px Segoe UI,sans-serif}
+@font-face{font-family:Violet;src:url(/font.ttf?k=__KEY__)}
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;overflow:hidden;background:#1d1d1d;color:#fff;font:16px/1.4 Violet,sans-serif}
 canvas{image-rendering:pixelated}[hidden]{display:none!important}
-nav{width:190px;background:#202020;border-right:1px solid #000;display:flex;flex-direction:column;padding:8px 0}
+nav{width:230px;background:#202020;border-right:1px solid #000;display:flex;flex-direction:column;padding:8px 0}
 nav button{display:flex;align-items:center;gap:10px;background:none;border:0;border-left:3px solid transparent;color:#ddd;font:inherit;padding:10px 12px;cursor:pointer;text-align:left}
 nav button:hover,nav .on{background:#303030}nav .on{border-left-color:#a855f7;color:#fff;font-weight:600}
-#profile{border-bottom:1px solid #383838;margin-bottom:8px;padding-bottom:16px}#gear{margin-top:auto}nav small{color:#777;padding:4px 15px}
+#profile{border-bottom:1px solid #383838;margin-bottom:8px;padding-bottom:16px}#gear{margin-top:auto}nav small{color:#999;padding:4px 15px}
 main{flex:1;display:flex;flex-direction:column;min-width:0}
-header{background:#262626;padding:10px 20px 0;text-align:center}header b{display:block;font-size:13px;letter-spacing:1px}
-header span{display:inline-block;padding:8px 4px 6px;border-bottom:3px solid #3c8527}
+header{background:#262626;padding:10px 20px 0;text-align:center}header b{display:block;font-size:16px;letter-spacing:1px}
+header span{display:inline-block;padding:8px 4px 6px;border-bottom:3px solid #a855f7}
 .hero{flex:1;position:relative;min-height:0;background:linear-gradient(#0b4f8a,#06233f)}
 #scene,#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-h1{position:absolute;left:0;right:0;top:14px;margin:0;text-align:center;font:900 54px Consolas,monospace;letter-spacing:8px;color:#d9c2ff;text-shadow:0 2px #7c4ac2,0 4px #5a2f96,0 6px #3b1c66,0 10px 14px #000a}
+h1{position:absolute;left:0;right:0;top:14px;margin:0;text-align:center;font:64px Violet,monospace;letter-spacing:8px;color:#d9c2ff;text-shadow:0 2px #7c4ac2,0 4px #5a2f96,0 6px #3b1c66,0 10px 14px #000a}
 .dock{position:relative;background:#262626;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px 18px 12px}
-#bar{position:absolute;left:0;right:0;top:-6px;height:6px;background:#0008}#fill{height:100%;width:0;background:#52a535}
-.ver span{display:block;font-size:11px;color:#aaa}select,input{font:inherit;background:#1a1a1a;color:#fff;border:1px solid #555;padding:7px}
+#bar{position:absolute;left:0;right:0;top:-6px;height:6px;background:#0008}#fill{height:100%;width:0;background:#a855f7}
+.ver span{display:block;font-size:16px;color:#aaa}select,input{font:inherit;background:#1a1a1a;color:#fff;border:1px solid #555;padding:7px}
 .ver select{width:100%;max-width:200px}
-#play{width:250px;height:58px;display:flex;align-items:center;justify-content:center;margin-top:-34px;cursor:pointer;background:#3c8527;border:3px solid #111;color:#fff;box-shadow:inset 0 3px #6cc349,inset 0 -5px #25581a}
-#play:hover:enabled{background:#46992e}#play:disabled{filter:grayscale(.6) brightness(.8);cursor:default}
-#status{margin:0;text-align:right;color:#bbb;font-size:13px}
+#play{width:250px;height:58px;display:flex;align-items:center;justify-content:center;margin-top:-34px;cursor:pointer;background:#7c3aed;border:3px solid #111;color:#fff;box-shadow:inset 0 3px #b48cff,inset 0 -5px #4c1d95}
+#play:hover:enabled{background:#8b5cf6}#play:disabled{filter:grayscale(.6) brightness(.8);cursor:default}
+#status{margin:0;text-align:right;color:#bbb;font-size:16px}
 .sheet{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center}
 .sheet>div{background:#262626;border:1px solid #444;padding:20px;width:520px;max-height:96vh;overflow:auto;display:flex;flex-direction:column;gap:9px}
 .px{padding:8px;background:#3a3a3a;border:1px solid #666;color:#fff;font:inherit;cursor:pointer}.px:hover{background:#4a4a4a}
@@ -30,7 +31,7 @@ h1{position:absolute;left:0;right:0;top:14px;margin:0;text-align:center;font:900
 <main><header><b>MINECRAFT: JAVA EDITION</b><span>Play</span></header>
 <div class="hero"><canvas id="scene" width="224" height="92"></canvas><img id="bg" alt="" hidden><h1>VIOLET</h1></div>
 <div class="dock"><div id="bar"><div id="fill"></div></div>
-<div class="ver"><span>PROFILE</span><select id="prof"><option value="">Vanilla (no mods)</option></select><span>VERSION</span><select id="ver"><option value="">Loading...</option></select></div>
+<div class="ver"><span>PROFILE</span><select id="prof"><option value="">Vanilla</option></select><span>VERSION</span><select id="ver"><option value="">Loading...</option></select></div>
 <button id="play" disabled></button><p id="status"></p></div></main>
 <div id="mods" class="sheet" hidden><div>
 <b>New mod profile (Fabric)</b><div class="line"><input id="pname" placeholder="Profile name" maxlength="30"><select id="pver"></select><button id="pnew" class="px">Create</button></div>
@@ -39,8 +40,8 @@ h1{position:absolute;left:0;right:0;top:14px;margin:0;text-align:center;font:900
 <div id="results"></div><b>Installed mods</b><div id="have"></div><button id="pdel" class="px">Remove this profile</button></div>
 <p id="modstatus"></p><button id="mclose" class="px">Close</button></div></div>
 <div id="panel" class="sheet" hidden><div>
-<span id="account"></span><input id="cid" placeholder="App ID (one-time setup)" hidden>
-<button id="login" class="px">Sign in with Microsoft</button><button id="logout" class="px">Sign out</button>
+<span>Account</span><select id="account"></select><input id="cid" placeholder="App ID (one-time setup)" hidden>
+<button id="login" class="px">Add Microsoft account</button><button id="logout" class="px">Remove this account</button>
 <label>Memory <select id="ram"></select></label><label><input type="checkbox" id="full"> Game full screen</label>
 <button id="pick" class="px">Choose background picture</button><button id="nopic" class="px">Use default background</button>
 <input type="file" id="file" accept="image/png,image/jpeg" hidden>
@@ -92,10 +93,10 @@ const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,
 const api=(p,b)=>fetch('/api/'+p,{method:'POST',headers:{'X-Key':'__KEY__'},body:JSON.stringify(b||{})});
 for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
 function show(s){$('status').textContent=s.status;$('modstatus').textContent=s.status;profiles(s);$('fill').style.width=s.progress*100+'%';$('build').textContent='v'+s.build;
-$('who').textContent=s.name||'Player';$('account').textContent=s.name?'Signed in as '+s.name:'Not signed in: you get the free demo';
+$('who').textContent=s.name||'Player';accounts(s);
 const l=s.name?'PLAY':'PLAY DEMO';if(l!==label){label=l;$('play').replaceChildren(word(l,s.name?5:3))}
 $('play').disabled=s.busy||(!chosen&&!$('ver').value);if(wasBusy&&!s.busy)mods();wasBusy=s.busy;$('login').disabled=s.busy;
-$('cid').hidden=!s.needID;$('login').hidden=!!s.name;$('logout').hidden=!s.name;
+$('cid').hidden=!s.needID;$('logout').hidden=!s.account;$('account').disabled=s.busy;
 if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen}}
 async function tick(){try{show(await(await api('state')).json())}catch(e){$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,800)}
 async function versions(){const r=await api('versions').catch(()=>null);if(!r||!r.ok){$('status').textContent='No versions yet. Check your internet.';setTimeout(versions,5000);return}
@@ -111,6 +112,10 @@ i.onerror=()=>{i.hidden=true;$('scene').hidden=false};i.src='/bg?k=__KEY__&t='+D
 const upload=body=>fetch('/api/background',{method:'POST',headers:{'X-Key':'__KEY__'},body}).then(r=>{if(!r.ok)alert('Choose a PNG or JPG smaller than 10 MB');background()});
 $('pick').onclick=()=>$('file').click();$('nopic').onclick=()=>upload('');
 $('file').onchange=()=>{if($('file').files[0])upload($('file').files[0]);$('file').value=''};
+let people='';
+function accounts(s){const sig=JSON.stringify([s.accounts,s.account]);if(sig===people)return;people=sig;
+$('account').length=0;$('account').add(new Option('No account (free demo)',''));for(const a of s.accounts)$('account').add(new Option(a.name,a.id));$('account').value=s.account}
+$('account').onchange=()=>api('account/select',{account:$('account').value});
 let chosen='',known='',wasBusy=false;
 function profiles(s){const list=s.profiles||[],sig=JSON.stringify([list,s.profile]);if(sig===known)return;known=sig;
 $('prof').length=1;for(const p of list)$('prof').add(new Option(p.Name+' ('+p.Version+')',p.ID));

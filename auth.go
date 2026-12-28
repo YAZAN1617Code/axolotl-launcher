@@ -11,6 +11,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"slices"
 	"time"
 )
 
@@ -114,7 +115,12 @@ func login() error {
 
 func refresh() error {
 	mu.Lock()
-	r := cfg.Refresh
+	r := ""
+	for _, a := range cfg.Accounts {
+		if a.ID == cfg.Account {
+			r = a.Refresh
+		}
+	}
 	mu.Unlock()
 	id := clientID()
 	say("Signing in...", 0)
@@ -179,9 +185,42 @@ func minecraft(t msToken) error {
 	}
 	mu.Lock()
 	session = &Session{p.Name, p.ID, mc.Token, xsts.Claims.Xui[0].Xid, time.Now().Add(time.Duration(mc.Expires) * time.Second)}
-	cfg.Refresh = t.Refresh
+	acc := Account{p.ID, p.Name, t.Refresh}
+	if i := slices.IndexFunc(cfg.Accounts, func(a Account) bool { return a.ID == p.ID }); i >= 0 {
+		cfg.Accounts[i] = acc
+	} else {
+		cfg.Accounts = append(cfg.Accounts, acc)
+	}
+	cfg.Account = p.ID
 	mu.Unlock()
 	save()
 	say("Signed in as "+p.Name, 0)
 	return nil
+}
+
+// selectAccount switches the player. An empty id means no account, which plays the demo.
+func selectAccount(id string) {
+	mu.Lock()
+	if busy || (id != "" && !slices.ContainsFunc(cfg.Accounts, func(a Account) bool { return a.ID == id })) {
+		mu.Unlock()
+		return
+	}
+	cfg.Account, session = id, nil
+	mu.Unlock()
+	save()
+	if id != "" {
+		job(refresh)
+	}
+}
+
+func removeAccount() {
+	mu.Lock()
+	if busy {
+		mu.Unlock()
+		return
+	}
+	cfg.Accounts = slices.DeleteFunc(cfg.Accounts, func(a Account) bool { return a.ID == cfg.Account })
+	cfg.Account, session = "", nil
+	mu.Unlock()
+	save()
 }

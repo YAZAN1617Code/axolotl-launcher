@@ -14,6 +14,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -22,12 +23,19 @@ import (
 //go:embed ui.html
 var page string
 
+//go:embed font.ttf
+var font []byte
+
+type Account struct{ ID, Name, Refresh string }
+
 type Config struct {
-	ClientID, Refresh, Version string
-	Profile                    string
-	Profiles                   []Profile
-	RAM                        int
-	Fullscreen                 bool
+	ClientID, Version string
+	Account           string
+	Accounts          []Account
+	Profile           string
+	Profiles          []Profile
+	RAM               int
+	Fullscreen        bool
 }
 
 var (
@@ -53,7 +61,10 @@ func save() {
 	mu.Lock()
 	c := cfg
 	mu.Unlock()
-	c.Refresh = protect(c.Refresh)
+	c.Accounts = slices.Clone(c.Accounts)
+	for i := range c.Accounts {
+		c.Accounts[i].Refresh = protect(c.Accounts[i].Refresh)
+	}
 	b, _ := json.Marshal(c)
 	os.MkdirAll(root(), 0o700)
 	os.WriteFile(filepath.Join(root(), "settings.json"), b, 0o600)
@@ -116,7 +127,9 @@ func main() {
 	}
 	if b, err := os.ReadFile(filepath.Join(root(), "settings.json")); err == nil {
 		json.Unmarshal(b, &cfg)
-		cfg.Refresh = unprotect(cfg.Refresh)
+		for i := range cfg.Accounts {
+			cfg.Accounts[i].Refresh = unprotect(cfg.Accounts[i].Refresh)
+		}
 	}
 	k := make([]byte, 16)
 	rand.Read(k)
@@ -156,7 +169,7 @@ func main() {
 				http.Error(w, "forbidden", 403)
 				return
 			}
-			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
 			w.Header().Set("Referrer-Policy", "no-referrer")
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			fmt.Fprint(w, strings.ReplaceAll(page, "__KEY__", key))
@@ -165,6 +178,11 @@ func main() {
 		picture := filepath.Join(root(), "background")
 		if r.URL.Path == "/bg" && r.URL.Query().Get("k") == key {
 			http.ServeFile(w, r, picture)
+			return
+		}
+		if r.URL.Path == "/font.ttf" && r.URL.Query().Get("k") == key {
+			w.Header().Set("Content-Type", "font/ttf")
+			w.Write(font)
 			return
 		}
 		if r.Header.Get("X-Key") != key {
@@ -189,7 +207,7 @@ func main() {
 			return
 		}
 		var in struct {
-			Name, Profile, Query, Project, File string
+			Name, Profile, Query, Project, File, Account string
 
 			Version, ClientID string
 			RAM               int
@@ -266,11 +284,10 @@ func main() {
 			mu.Unlock()
 			save()
 			job(login)
+		case "/api/account/select":
+			selectAccount(in.Account)
 		case "/api/logout":
-			mu.Lock()
-			session, cfg.Refresh = nil, ""
-			mu.Unlock()
-			save()
+			removeAccount()
 		case "/api/folder":
 			dir := gameDir(in.Profile)
 			os.MkdirAll(dir, 0o755)
@@ -278,15 +295,19 @@ func main() {
 		}
 		mu.Lock()
 		defer mu.Unlock()
+		accounts := []map[string]string{}
 		name := ""
-		if session != nil {
-			name = session.Name
+		for _, a := range cfg.Accounts {
+			accounts = append(accounts, map[string]string{"id": a.ID, "name": a.Name})
+			if a.ID == cfg.Account {
+				name = a.Name
+			}
 		}
 		json.NewEncoder(w).Encode(map[string]any{"build": build, "profiles": cfg.Profiles, "profile": cfg.Profile, "status": status, "progress": progress, "busy": busy,
-			"needID": builtinClientID == "" && cfg.ClientID == "", "name": name, "version": cfg.Version, "ram": cfg.RAM, "fullscreen": cfg.Fullscreen})
+			"needID": builtinClientID == "" && cfg.ClientID == "", "name": name, "accounts": accounts, "account": cfg.Account, "version": cfg.Version, "ram": cfg.RAM, "fullscreen": cfg.Fullscreen})
 	}
 
-	if cfg.Refresh != "" {
+	if cfg.Account != "" {
 		job(refresh)
 	}
 	go func() {
