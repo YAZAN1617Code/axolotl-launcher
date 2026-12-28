@@ -7,7 +7,6 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"io"
 	"net"
 	"net/http"
 	"os"
@@ -30,14 +29,6 @@ var logo []byte
 var font []byte
 
 var assets = map[string]int64{"background": 10 << 20, "music": 20 << 20}
-
-func goodAsset(name string, data []byte) bool {
-	kind := http.DetectContentType(data)
-	if name == "music" {
-		return kind == "audio/mpeg" || kind == "application/ogg" || (len(data) > 2 && data[0] == 0xFF && data[1]&0xE0 == 0xE0)
-	}
-	return kind == "image/png" || kind == "image/jpeg"
-}
 
 type Account struct{ ID, Name, Refresh string }
 
@@ -210,20 +201,6 @@ func main() {
 		mu.Lock()
 		lastSeen = time.Now()
 		mu.Unlock()
-		if name, ok := strings.CutPrefix(r.URL.Path, "/api/asset/"); ok && assets[name] > 0 {
-			data, err := io.ReadAll(io.LimitReader(r.Body, assets[name]+1))
-			path := filepath.Join(root(), name)
-			switch {
-			case err == nil && len(data) == 0:
-				os.Remove(path)
-			case err == nil && int64(len(data)) <= assets[name] && goodAsset(name, data):
-				os.MkdirAll(root(), 0o700)
-				os.WriteFile(path, data, 0o600)
-			default:
-				http.Error(w, "file not accepted", 400)
-			}
-			return
-		}
 		var in struct {
 			Name, Profile, Query, Project, File, Account, Kind, Title, Prefs string
 
