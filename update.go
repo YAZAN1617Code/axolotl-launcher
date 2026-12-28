@@ -16,7 +16,7 @@ import (
 )
 
 // build goes up by one with every published version.
-const build = 8
+const build = 9
 
 const updates = "https://raw.githubusercontent.com/YAZAN1617code/violet-launcher/main/"
 

@@ -176,6 +176,7 @@ type hit struct {
 	ID          string `json:"project_id"`
 	Title       string `json:"title"`
 	Description string `json:"description"`
+	Icon        string `json:"icon_url"`
 }
 
 func search(kind, query, game string) ([]hit, error) {
@@ -185,7 +186,11 @@ func search(kind, query, game string) ([]hit, error) {
 	}
 	facets, _ := json.Marshal(f)
 	var r struct{ Hits []hit }
-	err := modrinthJSON("/search", url.Values{"query": {query}, "facets": {string(facets)}, "limit": {"15"}}, &r)
+	order := "relevance"
+	if query == "" {
+		order = "downloads"
+	}
+	err := modrinthJSON("/search", url.Values{"query": {query}, "facets": {string(facets)}, "limit": {"20"}, "index": {order}}, &r)
 	return r.Hits, err
 }
 

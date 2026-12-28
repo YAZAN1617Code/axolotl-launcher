@@ -34,8 +34,10 @@ main{flex:1;min-width:0;position:relative}
 .card{flex:1;min-height:0;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}.card>*{flex-shrink:0}
 .line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0;overflow-wrap:anywhere}
 .tabs button.on{background:#7c3aed}
+#results,#have{display:flex;flex-direction:column;gap:8px}
 .item{display:flex;gap:10px;align-items:center;background:#ffffff0a;border-radius:12px;padding:10px 12px;animation:in .3s ease both;transition:background .2s}
-.item:hover{background:#ffffff17}.item small{display:block;color:#aaa}
+.item:hover{background:#ffffff17}.item img,.noicon{width:56px;height:56px;border-radius:12px;background:#ffffff14;object-fit:cover;flex-shrink:0}
+.item small{display:block;color:#aaa}
 </style></head><body>
 <nav><button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who">Player</span></button>
 <button class="on" data-page="home">&#9638; <span data-t="Home"></span></button>
@@ -44,7 +46,7 @@ main{flex:1;min-width:0;position:relative}
 <main>
 <section class="page" id="home">
 <div class="hero"><canvas id="scene" width="224" height="92"></canvas><img id="bg" alt="" hidden><div id="bubbles"></div>
-<div class="title"><img id="logo" alt="" hidden><h1 id="name">VIOLET</h1></div></div>
+<div class="title"><img id="logo" src="/logo.png?k=__KEY__" alt="Axolotl Launcher"></div></div>
 <div class="dock"><div id="bar"><div id="fill"></div></div>
 <div class="ver"><span data-t="Profile"></span><select id="prof"><option value="">Vanilla</option></select><span data-t="Version"></span><select id="ver"></select></div>
 <button id="play" disabled></button><p id="status"></p></div>
@@ -54,7 +56,7 @@ main{flex:1;min-width:0;position:relative}
 <div class="line"><input id="pname" class="grow" maxlength="30" data-p="New profile name"><select id="pver"></select><button id="pnew" data-t="Create profile"></button></div>
 <div class="line"><b class="grow" id="current"></b><button id="pdel" data-t="Remove profile"></button></div>
 <div class="line"><input id="q" class="grow" data-p="Search Modrinth"><button id="find" data-t="Search"></button></div>
-<p id="libstatus"></p><div id="results"></div><b id="havetitle" data-t="Installed"></b><div id="have"></div></div></section>
+<p id="libstatus"></p><b id="havetitle" data-t="Installed"></b><div id="have"></div><div id="results"></div></div></section>
 <section class="page" id="settings" hidden><div class="card">
 <div class="line"><span class="grow" data-t="Language"></span><select id="lang"><option value="en">English</option><option value="ar">&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</option></select></div>
 <div class="line"><span class="grow" data-t="Account"></span><select id="account"></select></div>
@@ -64,8 +66,8 @@ main{flex:1;min-width:0;position:relative}
 <label class="line"><input type="checkbox" id="full"><span data-t="Game full screen"></span></label>
 <label class="line"><input type="checkbox" id="music"><span data-t="Music"></span></label>
 <label class="line"><span class="grow" data-t="Volume"></span><input type="range" id="vol" min="0" max="100"></label>
-<div class="line"><button data-pick="music" data-t="Choose music"></button><button data-pick="logo" data-t="Choose title picture"></button><button data-pick="background" data-t="Choose background"></button></div>
-<div class="line"><button data-clear="music" data-t="Remove music"></button><button data-clear="logo" data-t="Default title"></button><button data-clear="background" data-t="Default background"></button></div>
+<div class="line"><button data-pick="music" data-t="Choose music"></button><button data-pick="background" data-t="Choose background"></button></div>
+<div class="line"><button data-clear="music" data-t="Remove music"></button><button data-clear="background" data-t="Default background"></button></div>
 <div class="line"><button id="win" data-t="Full screen (F11)"></button><button id="folder" data-t="Open game folder"></button></div>
 <input type="file" id="file" hidden></div></section>
 </main>
@@ -147,26 +149,29 @@ function profiles(s){const list=s.profiles||[],sig=JSON.stringify([list,s.profil
 $('prof').length=1;for(const p of list)$('prof').add(new Option(p.Name+' ('+p.Version+')',p.ID));
 chosen=list.some(p=>p.ID===s.profile)?s.profile:'';$('prof').value=chosen;$('ver').disabled=!!chosen;
 const p=list.find(p=>p.ID===chosen);if(p)$('ver').value=p.Version;
-$('current').textContent=p?p.Name+' ('+p.Version+')':t('Vanilla folder');$('pdel').hidden=!p;$('results').replaceChildren();installed()}
+$('current').textContent=p?p.Name+' ('+p.Version+')':t('Vanilla folder');$('pdel').hidden=!p;$('results').replaceChildren();installed();if(!$('library').hidden)find()}
 function row(title,sub,button,click){const d=document.createElement('div');d.className='item';const s=document.createElement('span');s.className='grow';s.dir='auto';s.textContent=title;
 const m=document.createElement('small');m.textContent=sub;s.append(m);const b=document.createElement('button');b.textContent=button;b.onclick=click;d.append(s,b);return d}
 const needsProfile=()=>(kind==='mod'||kind==='shader')&&!chosen;
+let asked=0;
 async function installed(){const k=kind,id=chosen;if(k==='modpack'){$('have').replaceChildren();$('havetitle').hidden=true;return}$('havetitle').hidden=false;
 const list=await(await api('files',{kind:k,profile:id})).json();if(k!==kind||id!==chosen)return;
+$('havetitle').hidden=!list.length;
 $('have').replaceChildren(...list.map(f=>row(f,'',t('Remove'),async()=>{await api('remove',{kind:k,profile:id,file:f});installed()})))}
-async function find(){const k=kind,id=chosen;if(needsProfile()){$('results').textContent=t('Choose or create a profile first.');return}
-const version=k==='modpack'?$('pver').value:$('ver').value;$('results').textContent=t('Searching...');
-const r=await api('search',{kind:k,profile:id,version,query:$('q').value});if(k!==kind)return;
-if(!r.ok){$('results').textContent=await r.text();return}const hits=await r.json()||[];
-$('results').replaceChildren(...hits.map((h,i)=>{const d=row(h.title,h.description,t('Install'),()=>api('install',{kind:k,profile:id,version,project:h.project_id,title:h.title}));d.style.animationDelay=i*40+'ms';return d}));
+async function find(){const k=kind,id=chosen,n=++asked,version=k==='modpack'?$('pver').value:$('ver').value;if(!version)return;
+$('results').textContent=t('Searching...');const r=await api('search',{kind:k,profile:id,version,query:$('q').value}).catch(()=>null);if(n!==asked)return;
+if(!r||!r.ok){$('results').textContent=r?await r.text():'';return}const hits=await r.json()||[];if(n!==asked)return;
+$('results').replaceChildren(...hits.map((h,i)=>{const d=row(h.title,h.description,t('Install'),()=>{if(needsProfile()){alert(t('Choose or create a profile first.'));return}
+api('install',{kind:k,profile:id,version,project:h.project_id,title:h.title})});
+let img=document.createElement(h.icon_url?'img':'span');if(h.icon_url){img.src=h.icon_url;img.alt='';img.loading='lazy'}else img.className='noicon';
+d.prepend(img);d.style.animationDelay=i*30+'ms';return d}));
 if(!hits.length)$('results').textContent=t('Nothing found.')}
 function page(n){all('.page').forEach(p=>p.hidden=p.id!==n);all('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===n))}
-all('nav [data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));$('profile').onclick=()=>page('settings');
-all('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;all('[data-kind]').forEach(x=>x.classList.toggle('on',x===b));$('results').replaceChildren();$('have').replaceChildren();installed()});
+all('nav [data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.dataset.page==='library'){installed();find()}});$('profile').onclick=()=>page('settings');
+all('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;all('[data-kind]').forEach(x=>x.classList.toggle('on',x===b));$('results').replaceChildren();$('have').replaceChildren();$('q').value='';installed();find()});
 for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
 function picture(name,show){const i=new Image();i.onload=()=>show(i.src);i.onerror=()=>show('');i.src='/asset/'+name+'?k='+K+'&t='+Date.now()}
-function assets(){picture('background',u=>{if(u)$('bg').src=u;$('bg').hidden=!u;$('scene').hidden=!!u});
-picture('logo',u=>{if(u)$('logo').src=u;$('logo').hidden=!u;$('name').hidden=!!u});$('song').src='/asset/music?k='+K+'&t='+Date.now();playMusic()}
+function assets(){picture('background',u=>{if(u)$('bg').src=u;$('bg').hidden=!u;$('scene').hidden=!!u});$('song').src='/asset/music?k='+K+'&t='+Date.now();playMusic()}
 let picking='';const upload=async(name,body)=>{const r=await fetch('/api/asset/'+name,{method:'POST',headers:{'X-Key':K},body});if(!r.ok)alert(t('File not accepted.'));assets()};
 all('[data-pick]').forEach(b=>b.onclick=()=>{picking=b.dataset.pick;$('file').accept=picking==='music'?'audio/mpeg,audio/ogg':'image/png,image/jpeg';$('file').click()});
 all('[data-clear]').forEach(b=>b.onclick=()=>upload(b.dataset.clear,''));
@@ -178,7 +183,7 @@ document.addEventListener('pointerdown',playMusic,{once:true});
 $('play').onclick=()=>api('play',{version:$('ver').value,ram:+$('ram').value,fullscreen:$('full').checked,profile:chosen});
 $('login').onclick=()=>api('login',{clientID:$('cid').value});$('logout').onclick=()=>api('logout');
 $('account').onchange=()=>api('account/select',{account:$('account').value});$('folder').onclick=()=>api('folder',{profile:chosen});
-$('find').onclick=find;$('q').onkeydown=e=>{if(e.key==='Enter')find()};$('prof').onchange=()=>api('profile/select',{profile:$('prof').value});
+$('find').onclick=find;$('pver').onchange=()=>{if(kind==='modpack')find()};$('q').onkeydown=e=>{if(e.key==='Enter')find()};$('prof').onchange=()=>api('profile/select',{profile:$('prof').value});
 $('pnew').onclick=async()=>{const r=await api('profile/new',{name:$('pname').value,version:$('pver').value});if(!r.ok)alert(await r.text());else $('pname').value=''};
 $('pdel').onclick=()=>{if(confirm(t('Remove this profile? Its folder stays on your computer.')))api('profile/delete',{profile:chosen})};
 $('win').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
@@ -186,6 +191,6 @@ for(let i=0;i<14;i++){const b=document.createElement('i'),s=4+i*5%11;b.className
 async function tick(){try{show(await(await api('state')).json())}catch(e){$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,800)}
 async function versions(){const r=await api('versions').catch(()=>null);if(!r||!r.ok){setTimeout(versions,5000);return}
 const list=await r.json();$('ver').length=0;$('pver').length=0;for(const v of list){$('ver').add(new Option(v.ID,v.ID));$('pver').add(new Option(v.ID,v.ID))}
-const s=await(await api('state')).json();if(s.version)$('ver').value=s.version;known=''}
+const s=await(await api('state')).json();if(s.version)$('ver').value=s.version;known='';if(!$('library').hidden)find()}
 translate();assets();versions();tick();
 </script></body></html>

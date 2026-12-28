@@ -23,10 +23,13 @@ import (
 //go:embed ui.html
 var page string
 
+//go:embed logo.png
+var logo []byte
+
 //go:embed font.ttf
 var font []byte
 
-var assets = map[string]int64{"background": 10 << 20, "logo": 5 << 20, "music": 20 << 20}
+var assets = map[string]int64{"background": 10 << 20, "music": 20 << 20}
 
 func goodAsset(name string, data []byte) bool {
 	kind := http.DetectContentType(data)
@@ -180,7 +183,7 @@ func main() {
 				http.Error(w, "forbidden", 403)
 				return
 			}
-			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data:; font-src 'self'; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data: https://cdn.modrinth.com; font-src 'self'; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
 			w.Header().Set("Referrer-Policy", "no-referrer")
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			fmt.Fprint(w, strings.ReplaceAll(page, "__KEY__", key))
@@ -188,6 +191,11 @@ func main() {
 		}
 		if name, ok := strings.CutPrefix(r.URL.Path, "/asset/"); ok && r.URL.Query().Get("k") == key && assets[name] > 0 {
 			http.ServeFile(w, r, filepath.Join(root(), name))
+			return
+		}
+		if r.URL.Path == "/logo.png" && r.URL.Query().Get("k") == key {
+			w.Header().Set("Content-Type", "image/png")
+			w.Write(logo)
 			return
 		}
 		if r.URL.Path == "/font.ttf" && r.URL.Query().Get("k") == key {
