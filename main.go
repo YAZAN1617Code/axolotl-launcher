@@ -39,13 +39,15 @@ type Config struct {
 	Accounts          []Account
 	Profile           string
 	Profiles          []Profile
+	Servers           []Server
+	Client            bool
 	RAM               int
 	Fullscreen        bool
 }
 
 var (
 	mu          sync.Mutex
-	cfg         = Config{RAM: 2}
+	cfg         = Config{RAM: 2, Servers: []Server{{"Hypixel", "mc.hypixel.net"}}}
 	session     *Session
 	status      = "Ready"
 	progress    float64
@@ -202,7 +204,8 @@ func main() {
 		lastSeen = time.Now()
 		mu.Unlock()
 		var in struct {
-			Name, Profile, Query, Project, File, Account, Kind, Title, Prefs string
+			Name, Profile, Query, Project, File, Account, Kind, Title, Prefs, Server, Address string
+			Client                                                                            bool
 
 			Version, ClientID string
 			RAM               int
@@ -219,7 +222,19 @@ func main() {
 			json.NewEncoder(w).Encode(v)
 			return
 		case "/api/bedrock":
-			browse("minecraft://")
+			playBedrock()
+		case "/api/client":
+			mu.Lock()
+			cfg.Client = in.Client
+			mu.Unlock()
+			save()
+		case "/api/server/add":
+			if err := addServer(in.Name, in.Address); err != nil {
+				http.Error(w, err.Error(), 400)
+				return
+			}
+		case "/api/server/remove":
+			removeServer(in.Address)
 		case "/api/bedrock/store":
 			browse("ms-windows-store://pdp/?productid=9NBLGGH2JHXJ")
 		case "/api/prefs":
@@ -281,7 +296,24 @@ func main() {
 			if modded {
 				in.Version = p.Version
 			}
-			job(func() error { return play(in.Version, p.ID) })
+			if in.Server != "" && !address.MatchString(in.Server) {
+				http.Error(w, "bad server address", 400)
+				return
+			}
+			version, server, id := in.Version, in.Server, p.ID
+			mu.Lock()
+			wantClient := cfg.Client && !modded
+			mu.Unlock()
+			job(func() error {
+				var skipped []string
+				if wantClient {
+					var err error
+					if id, skipped, err = violetClient(version); err != nil {
+						return err
+					}
+				}
+				return play(version, id, server, skipped)
+			})
 		case "/api/login":
 			mu.Lock()
 			if in.ClientID != "" {
@@ -309,7 +341,7 @@ func main() {
 				name = a.Name
 			}
 		}
-		json.NewEncoder(w).Encode(map[string]any{"build": build, "prefs": cfg.Prefs, "profiles": cfg.Profiles, "profile": cfg.Profile, "status": status, "progress": progress, "busy": busy,
+		json.NewEncoder(w).Encode(map[string]any{"build": build, "servers": cfg.Servers, "client": cfg.Client, "prefs": cfg.Prefs, "profiles": cfg.Profiles, "profile": cfg.Profile, "status": status, "progress": progress, "busy": busy,
 			"needID": builtinClientID == "" && cfg.ClientID == "", "name": name, "accounts": accounts, "account": cfg.Account, "version": cfg.Version, "ram": cfg.RAM, "fullscreen": cfg.Fullscreen})
 	}
 

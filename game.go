@@ -284,7 +284,13 @@ func java(component string) (string, error) {
 	return filepath.Join(dir, "bin", "javaw.exe"), fetchAll("Getting Java", list)
 }
 
-func play(id, profileID string) error {
+func play(id, profileID, server string, skipped []string) error {
+	mu.Lock()
+	signedIn := session != nil || cfg.Account != ""
+	mu.Unlock()
+	if server != "" && !signedIn {
+		return errors.New("sign in to join servers, the demo cannot")
+	}
 	mu.Lock()
 	s, ram, full, account := session, cfg.RAM, cfg.Fullscreen, cfg.Account
 	mu.Unlock()
@@ -460,6 +466,9 @@ func play(id, profileID string) error {
 		args = append(args, loader.Arguments.JVM...)
 		gameArgs = append(gameArgs, loader.Arguments.Game...)
 	}
+	if server != "" {
+		gameArgs = append(gameArgs, joinArgs(server, rel.ReleaseTime)...)
+	}
 	args = append(append(args, mainClass), gameArgs...)
 	for i := range args {
 		args[i] = fill.Replace(args[i])
@@ -475,7 +484,11 @@ func play(id, profileID string) error {
 		log.Close()
 		return err
 	}
-	say("Minecraft is running", 1)
+	if len(skipped) > 0 {
+		say("Minecraft is running. Not available for this version: "+strings.Join(skipped, ", "), 1)
+	} else {
+		say("Minecraft is running", 1)
+	}
 	err = cmd.Wait()
 	log.Close()
 	if err != nil {

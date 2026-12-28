@@ -22,7 +22,10 @@ var (
 	fabricMaven = "https://maven.fabricmc.net/"
 )
 
-type Profile struct{ ID, Name, Version, Loader string }
+type Profile struct {
+	ID, Name, Version, Loader string
+	Client                    bool
+}
 
 // profile returns a copy of a saved profile.
 func profile(id string) (Profile, bool) {

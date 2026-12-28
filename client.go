@@ -1,0 +1,150 @@
+// The optional Violet Client (Java mods, a small Bedrock pack) and the server list.
+package main
+
+import (
+	"archive/zip"
+	"bytes"
+	"errors"
+	"image"
+	"image/color"
+	"image/png"
+	"os"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"strings"
+)
+
+// clientMods are Modrinth project names. Each is added only if it exists for the game version.
+var clientMods = []string{"bactromod", "no-hurt-cam", "cpvp", "complete-shield-fixes", "custom-crosshair-mod", "animatium"}
+
+// addClientMod installs one mod with what it needs, and undoes it all if something is missing.
+func addClientMod(p Profile, name string) error {
+	dir := gameDir(p.ID)
+	before := installed(dir)
+	err := installMod(p, name)
+	if err != nil {
+		for id, file := range installed(dir) {
+			if before[id] == "" {
+				removeFile("mod", p.ID, file)
+			}
+		}
+	}
+	return err
+}
+
+// client finds or makes the Violet Client profile for a version and fills it with its mods.
+func violetClient(version string) (string, []string, error) {
+	mu.Lock()
+	i := slices.IndexFunc(cfg.Profiles, func(p Profile) bool { return p.Client && p.Version == version })
+	var p Profile
+	if i >= 0 {
+		p = cfg.Profiles[i]
+	}
+	mu.Unlock()
+	if i < 0 {
+		var loaders []struct{}
+		if err := getJSON(fabricMeta+version, &loaders); err != nil || len(loaders) == 0 {
+			return "", nil, errors.New("the Violet Client needs a version that Fabric supports")
+		}
+		p = Profile{ID: newID(), Name: "Violet Client", Version: version, Client: true}
+		mu.Lock()
+		cfg.Profiles = append(cfg.Profiles, p)
+		mu.Unlock()
+		save()
+	}
+	var skipped []string
+	for _, name := range clientMods {
+		if err := addClientMod(p, name); err != nil {
+			skipped = append(skipped, name)
+		}
+	}
+	return p.ID, skipped, nil
+}
+
+// bedrockPack writes a resource pack with a violet crosshair, which Bedrock imports when opened.
+func bedrockPack() (string, error) {
+	img := image.NewNRGBA(image.Rect(0, 0, 16, 16))
+	violet := color.NRGBA{192, 132, 252, 255}
+	for i := 3; i < 13; i++ {
+		if i < 7 || i > 8 {
+			for _, w := range []int{7, 8} {
+				img.Set(i, w, violet)
+				img.Set(w, i, violet)
+			}
+		}
+	}
+	var icon bytes.Buffer
+	png.Encode(&icon, img)
+	manifest := `{"format_version":2,"header":{"name":"Violet Client","description":"Violet crosshair","uuid":"6f1c1f0e-9a2b-4c55-9b7e-2f0a51c9d101","version":[1,0,0],"min_engine_version":[1,20,0]},"modules":[{"type":"resources","uuid":"6f1c1f0e-9a2b-4c55-9b7e-2f0a51c9d102","version":[1,0,0]}]}`
+	var out bytes.Buffer
+	z := zip.NewWriter(&out)
+	for name, data := range map[string][]byte{"manifest.json": []byte(manifest), "pack_icon.png": icon.Bytes(), "textures/ui/cross_hair.png": icon.Bytes()} {
+		w, err := z.Create(name)
+		if err != nil {
+			return "", err
+		}
+		w.Write(data)
+	}
+	if err := z.Close(); err != nil {
+		return "", err
+	}
+	path := filepath.Join(root(), "VioletClient.mcpack")
+	os.MkdirAll(root(), 0o700)
+	return path, os.WriteFile(path, out.Bytes(), 0o644)
+}
+
+// playBedrock opens Bedrock, importing the client pack the first time if the player wants it.
+func playBedrock() {
+	mu.Lock()
+	want := cfg.Client
+	mu.Unlock()
+	done := filepath.Join(root(), "bedrock-pack-added")
+	if want && !exists(done) {
+		if path, err := bedrockPack(); err == nil {
+			browse(path)
+			os.WriteFile(done, nil, 0o600)
+			say("Turn the pack on in Bedrock: Settings, Global Resources", 0)
+			return
+		}
+	}
+	browse("minecraft://")
+}
+
+type Server struct{ Name, Address string }
+
+var address = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9.-]{0,252}(:[0-9]{1,5})?$`)
+
+func addServer(name, addr string) error {
+	name, addr = strings.TrimSpace(name), strings.TrimSpace(addr)
+	if !address.MatchString(addr) {
+		return errors.New("that server address is not valid")
+	}
+	if name == "" {
+		name = addr
+	}
+	mu.Lock()
+	cfg.Servers = append(cfg.Servers, Server{name, addr})
+	mu.Unlock()
+	save()
+	return nil
+}
+
+func removeServer(addr string) {
+	mu.Lock()
+	cfg.Servers = slices.DeleteFunc(cfg.Servers, func(s Server) bool { return s.Address == addr })
+	mu.Unlock()
+	save()
+}
+
+// joinArgs tells the game to connect straight to a server.
+func joinArgs(addr, released string) []string {
+	if released >= "2023-06" {
+		return []string{"--quickPlayMultiplayer", addr}
+	}
+	host, port, found := strings.Cut(addr, ":")
+	if !found {
+		port = "25565"
+	}
+	return []string{"--server", host, "--port", port}
+}
