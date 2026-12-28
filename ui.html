@@ -1,29 +1,92 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Violet Launcher</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,sans-serif;color:#f4efff;background:linear-gradient(150deg,#1a0b33,#4b1d8f);min-height:100vh;padding:28px}
-h1{margin:0;font-size:36px;color:#d2b6ff}.card{background:#ffffff14;border-radius:14px;padding:18px;margin-top:16px;}
-select,input,button{font:inherit;padding:9px 12px;border-radius:8px;border:0;margin:4px 6px 4px 0}select,input{background:#fff;color:#1a0b33}
-button{background:#8b5cf6;color:#fff;cursor:pointer}button:disabled{opacity:.5}#play{font-size:24px;font-weight:700;padding:14px 60px}
-#bar{height:10px;background:#0006;border-radius:6px;overflow:hidden}#fill{height:100%;width:0;background:#c4a1ff}
-</style></head><body><button id="win" style="float:right">Full screen (F11)</button><h1>Violet Launcher</h1><div>Your own Minecraft: Java Edition launcher <small id="build"></small></div>
-<div class="card"><b id="who"></b><br>Version <select id="ver"><option value="">Loading versions...</option></select> Memory <select id="ram"></select> <label><input type="checkbox" id="full"> Game full screen</label><br>
-<button id="play">PLAY</button><button id="folder">Open game folder</button><p id="status"></p><div id="bar"><div id="fill"></div></div></div>
-<div class="card"><input id="cid" size="40" placeholder="App ID (one-time setup)" hidden>
-<button id="login">Sign in with Microsoft</button><button id="logout">Sign out</button></div>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;overflow:hidden;background:#212121;color:#fff;font:bold 15px Consolas,monospace}
+canvas{image-rendering:pixelated}
+nav{width:136px;background:#101010;padding:8px;display:flex;flex-direction:column;gap:6px}
+nav button{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:4px;text-align:left;overflow:hidden}
+nav button:hover{background:#2a2a2a}nav small{margin-top:auto;color:#777}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+#scene{display:block;width:100%;height:62%;object-fit:cover;object-position:50% 100%;background:#787aab;border-bottom:4px solid #101010}
+.dock{flex:1;display:flex;flex-direction:column;align-items:center;padding:14px;gap:10px}
+.row{display:flex;gap:22px;align-items:stretch}
+.px{background:#4d2787;border:0;border-radius:0;color:#fff;font:inherit;cursor:pointer;box-shadow:inset -4px -4px #321759,inset 4px 4px #7446bd}
+.px:hover:enabled{filter:brightness(1.2)}.px:disabled{opacity:.5;cursor:default}
+#play{width:300px;height:84px;display:flex;align-items:center;justify-content:center}
+.ver{width:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.ver select{width:118px;font:inherit;background:#321759;color:#fff;border:0;padding:4px}
+#status{margin:0;text-align:center}#bar{width:min(474px,100%);height:12px;background:#101010}#fill{height:100%;width:0;background:#a855f7}
+#panel{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center}#panel[hidden]{display:none}
+#panel>div{background:#212121;border:4px solid #4d2787;padding:20px;width:420px;display:flex;flex-direction:column;gap:12px}
+#panel button{padding:9px}#panel select,#panel input{font:inherit;padding:7px}[hidden]{display:none!important}
+</style></head><body>
+<nav><button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who">Player</span></button>
+<button id="gear"><canvas id="cog" width="11" height="11" style="width:33px;height:33px"></canvas>Setting</button><small id="build"></small></nav>
+<main><canvas id="scene" width="224" height="92"></canvas>
+<div class="dock"><div class="row"><button id="play" class="px" disabled></button>
+<label class="px ver"><span id="verlabel"></span><select id="ver"><option value="">Loading...</option></select></label></div>
+<p id="status"></p><div id="bar"><div id="fill"></div></div></div></main>
+<div id="panel" hidden><div>
+<span id="account"></span><input id="cid" placeholder="App ID (one-time setup)" hidden>
+<button id="login" class="px">Sign in with Microsoft</button><button id="logout" class="px">Sign out</button>
+<label>Memory <select id="ram"></select></label><label><input type="checkbox" id="full"> Game full screen</label>
+<button id="win" class="px">Launcher full screen (F11)</button><button id="folder" class="px">Open game folder</button>
+<button id="close" class="px">Close</button></div></div>
 <script>
-const $=id=>document.getElementById(id);let first=true;
+const $=id=>document.getElementById(id);let first=true,label='';
+// 5x7 pixel letters, one number per row
+const FONT={V:[17,17,17,17,17,10,4],I:[31,4,4,4,4,4,31],O:[14,17,17,17,17,17,14],L:[16,16,16,16,16,16,31],
+E:[31,16,16,30,16,16,31],T:[31,4,4,4,4,4,4],P:[30,17,17,30,16,16,16],A:[14,17,17,31,17,17,17],Y:[17,17,10,4,4,4,4],
+D:[30,17,17,17,17,17,30],M:[17,27,21,21,17,17,17],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],N:[17,25,21,19,17,17,17]};
+function text(g,s,x,y,k,col){g.fillStyle=col;[...s].forEach((c,i)=>(FONT[c]||[]).forEach((row,j)=>{
+for(let b=0;b<5;b++)if(row&16>>b)g.fillRect(x+(i*6+b)*k,y+j*k,k,k)}))}
+function word(s,k){const c=document.createElement('canvas');c.width=(s.length*6-1)*k;c.height=7*k;text(c.getContext('2d'),s,0,0,k,'#fff');return c}
+function dot(g,x,y,r,col){g.fillStyle=col;x=Math.round(x);y=Math.round(y);for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+r*.8)g.fillRect(x+i,y+j,1,1)}
+function stroke(g,pts,r,col,r2=r){const n=pts.length-1;for(let s=0;s<n;s++){const[a,b]=pts[s],[c,d]=pts[s+1],m=Math.ceil(Math.hypot(c-a,d-b))||1;
+for(let t=0;t<=m;t++)dot(g,a+(c-a)*t/m,b+(d-b)*t/m,Math.round(r+(r2-r)*(s+t/m)/n),col)}}
+function oval(g,x,y,a,b,col){g.fillStyle=col;for(let j=-b;j<=b;j++){const w=Math.round(a*Math.sqrt(1-(j/(b+.4))**2));g.fillRect(x-w,y+j,w*2+1,1)}}
+function axolotl(){const c=document.createElement('canvas');c.width=100;c.height=54;const g=c.getContext('2d');
+const body='#9b1ff0',dark='#6f17c9',pink='#d77bff';
+stroke(g,[[52,26],[68,27],[80,31],[88,39],[83,44],[74,45]],7,body,2);
+stroke(g,[[58,21],[72,20],[84,25],[92,35],[88,41]],2,dark);
+stroke(g,[[54,30],[58,39],[65,40]],2,body);stroke(g,[[64,30],[69,37],[74,37]],1,body);
+oval(g,45,27,18,9,body);
+stroke(g,[[20,20],[13,12],[11,5]],2,dark,1);stroke(g,[[26,18],[24,9],[25,3]],2,dark,1);stroke(g,[[33,18],[36,10],[40,6]],2,dark,1);
+for(const[x,y]of[[11,8],[14,13],[25,7],[23,11],[38,8],[34,13]])dot(g,x,y,1,pink);
+stroke(g,[[38,23],[46,18],[53,16]],2,dark,1);stroke(g,[[39,29],[47,27],[54,23]],1,dark);
+oval(g,26,29,15,12,body);
+stroke(g,[[20,38],[14,43],[9,47]],2,body);stroke(g,[[37,37],[32,43],[27,49]],2,body);
+for(const x of[19,33]){oval(g,x,28,3,3,'#0b1650');g.fillStyle='#fff';g.fillRect(x-2,26,2,2)}
+g.fillStyle='#4a0d86';g.fillRect(23,34,1,1);g.fillRect(24,35,5,1);g.fillRect(29,34,1,1);
+for(const x of[14,37]){g.fillStyle=pink;g.fillRect(x,33,3,2)}
+const p=g.getImageData(0,0,100,54),a=p.data,solid=(x,y)=>x>=0&&y>=0&&x<100&&y<54&&a[(y*100+x)*4+3]>0,edge=[];
+for(let y=0;y<54;y++)for(let x=0;x<100;x++)if(!solid(x,y)&&(solid(x+1,y)||solid(x-1,y)||solid(x,y+1)||solid(x,y-1)))edge.push([x,y]);
+g.fillStyle='#2b0754';edge.forEach(([x,y])=>g.fillRect(x,y,1,1));return c}
+const sc=$('scene').getContext('2d'),pet=axolotl();
+function scene(t){sc.clearRect(0,0,224,92);
+[[34,56],[72,46],[176,50],[208,58]].forEach(([x,h],n)=>{const pts=[];for(let i=0;i<=6;i++)pts.push([x+Math.round(Math.sin(i*1.4+t/700+n)*3*i/6+Math.sin(i+n)*2),92-h*i/6]);
+stroke(sc,pts,3,'#006a57',1);stroke(sc,pts.map(([a,b])=>[a-1,b]),0,'#12906f')});
+for(let i=0;i<9;i++){const y=88-((t/60+i*31)%92);sc.fillStyle='#c9cbf0';sc.fillRect((i*53+17)%224,Math.round(y),2,2)}
+text(sc,'VIOLET',50,8,3,'#2b2b33');text(sc,'VIOLET',49,7,3,'#545459');
+sc.drawImage(pet,116,20+Math.round(Math.sin(t/600)*2))}
+function frame(t){scene(t);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
+const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
+$('verlabel').append(word('VERSION',2));
 const api=(p,b)=>fetch('/api/'+p,{method:'POST',headers:{'X-Key':'__KEY__'},body:JSON.stringify(b||{})});
 for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
-function show(s){$('status').textContent=s.status;$('build').textContent='(version '+s.build+')';$('fill').style.width=s.progress*100+'%';
-$('who').textContent=s.name?'Signed in as '+s.name:'Not signed in: PLAY starts the free demo';
-$('play').textContent=s.name?'PLAY':'PLAY DEMO';$('play').disabled=s.busy||!$('ver').value;$('login').disabled=s.busy;
-$('cid').hidden=!s.needID;$('login').hidden=!!s.name;$('logout').hidden=!s.name;if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen}}
+function show(s){$('status').textContent=s.status;$('fill').style.width=s.progress*100+'%';$('build').textContent='v'+s.build;
+$('who').textContent=s.name||'Player';$('account').textContent=s.name?'Signed in as '+s.name:'Not signed in: you get the free demo';
+const l=s.name?'PLAY':'PLAY DEMO';if(l!==label){label=l;$('play').replaceChildren(word(l,s.name?6:4))}
+$('play').disabled=s.busy||!$('ver').value;$('login').disabled=s.busy;
+$('cid').hidden=!s.needID;$('login').hidden=!!s.name;$('logout').hidden=!s.name;
+if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen}}
 async function tick(){try{show(await(await api('state')).json())}catch(e){$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,800)}
-async function versions(){const r=await api('versions');if(!r.ok){setTimeout(versions,5000);return}
-$('ver').length=0;for(const v of await r.json())$('ver').add(new Option(v.ID,v.ID));
+async function versions(){const r=await api('versions').catch(()=>null);if(!r||!r.ok){$('status').textContent='No versions yet. Check your internet.';setTimeout(versions,5000);return}
+const list=await r.json();$('ver').length=0;for(const v of list)$('ver').add(new Option(v.ID,v.ID));
 const s=await(await api('state')).json();if(s.version)$('ver').value=s.version}
 $('play').onclick=()=>api('play',{version:$('ver').value,ram:+$('ram').value,fullscreen:$('full').checked});
-$('login').onclick=()=>api('login',{clientID:$('cid').value});
+$('login').onclick=()=>{api('login',{clientID:$('cid').value});$('panel').hidden=true};
 $('logout').onclick=()=>api('logout');$('folder').onclick=()=>api('folder');
+$('gear').onclick=$('profile').onclick=()=>$('panel').hidden=false;$('close').onclick=()=>$('panel').hidden=true;
 $('win').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 versions();tick();
 </script></body></html>

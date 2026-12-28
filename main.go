@@ -90,7 +90,7 @@ func open(url string) {
 	for _, base := range []string{os.Getenv("ProgramFiles(x86)"), os.Getenv("ProgramFiles")} {
 		edge := filepath.Join(base, "Microsoft", "Edge", "Application", "msedge.exe")
 		if _, err := os.Stat(edge); err == nil {
-			if exec.Command(edge, "--app="+url, "--window-size=900,640").Start() == nil {
+			if exec.Command(edge, "--app="+url, "--window-size=1000,640").Start() == nil {
 				return
 			}
 		}
