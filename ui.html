@@ -73,6 +73,8 @@ body.low{background:#171218}
 .tile{position:relative;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px solid #ffffff14;background:#ffffff0a}
 .tile.on{border-color:#da9be5;background:#ba5ccb33}.tile.on::after{content:'\2713';position:absolute;top:4px;right:8px;background:#fff;color:#73347e;border-radius:50%;width:22px;height:22px}
 .tile canvas{width:64px;height:128px}
+#welcome{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;background:#000c}
+#welcome .card{flex:0 1 460px;max-height:90vh;text-align:center;gap:16px}#welcome h2{margin:0;font-size:32px}#welcome label{text-align:start}
 </style></head><body><div id="intro"><img src="/logo.png?k=__KEY__" alt=""></div>
 <nav>
 <button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who">Player</span></button>
@@ -108,7 +110,7 @@ body.low{background:#171218}
 <section class="page" id="settings" hidden><div class="card">
 <div class="line"><span class="grow" data-t="Launcher style"></span><select id="quality"><option value="high" data-t="High: all effects"></option><option value="medium" data-t="Medium: less movement"></option><option value="low" data-t="Low: no effects"></option></select></div>
 <label class="line"><input type="checkbox" id="boost"><span data-t="Boost game FPS and network (adds mods)"></span></label>
-<div class="line"><span class="grow" data-t="Language"></span><select id="lang"><option value="en">English</option><option value="ar">&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</option></select></div>
+<div class="line"><span class="grow" data-t="Language"></span><select id="lang"><option value="en">English</option><option value="ar">العربية</option><option value="ckb">کوردی</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="tr">Türkçe</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></div>
 <div class="line"><span class="grow" data-t="Account"></span><select id="account"></select></div>
 <input id="cid" data-p="App ID (one-time setup)" hidden>
 <div class="line"><button id="login" data-t="Add Microsoft account"></button><button id="logout" data-t="Remove this account"></button></div>
@@ -122,6 +124,10 @@ body.low{background:#171218}
 <div class="line"><button id="win" data-t="Full screen (F11)"></button><button id="folder" data-t="Open game folder"></button></div>
 </div></section>
 </main>
+<div id="welcome" hidden><div class="card"><h2 data-t="Welcome!"></h2>
+<label class="line"><span class="grow" data-t="Language"></span><select id="wlang"></select></label>
+<label class="line"><span class="grow" data-t="Launcher style"></span><select id="wquality"></select></label>
+<button id="wstart" class="big" data-t="Start"></button></div></div>
 <canvas id="sparks"></canvas><audio id="song" loop></audio>
 <script>
 const $=id=>document.getElementById(id),all=s=>document.querySelectorAll(s),K='__KEY__';
@@ -167,7 +173,7 @@ let drawn=0;function frame(t){if(!drawn||(document.body.className!=='low'&&!$('s
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
 
-const AR={'Sound effects':'المؤثرات الصوتية','Effects volume':'صوت المؤثرات','Play the game once to get Steve, Alex and the other skins.':'العب اللعبة مرة وحدة حتى يطلع ستيف وأليكس وباقي السكنات.','Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
+const AR={'Welcome!':'أهلاً وسهلاً!','Start':'ابدأ','Sound effects':'المؤثرات الصوتية','Effects volume':'صوت المؤثرات','Play the game once to get Steve, Alex and the other skins.':'العب اللعبة مرة وحدة حتى يطلع ستيف وأليكس وباقي السكنات.','Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
 'New profile name':'اسم البروفايل الجديد','Create profile':'إنشاء بروفايل','Remove profile':'حذف البروفايل','Search Modrinth':'ابحث في Modrinth','Search':'بحث','Installed':'المثبتة','Install':'تثبيت','Remove':'حذف',
 'Language':'اللغة','Account':'الحساب','App ID (one-time setup)':'رقم App ID (مرة واحدة)','Add Microsoft account':'إضافة حساب مايكروسوفت','Remove this account':'حذف هذا الحساب','Memory':'الذاكرة','Game full screen':'اللعبة بملء الشاشة',
 'Music':'الموسيقى','Volume':'الصوت','Choose music':'اختر موسيقى','Choose title picture':'اختر صورة العنوان','Choose background':'اختر خلفية','Remove music':'حذف الموسيقى','Default title':'العنوان الأصلي','Default background':'الخلفية الأصلية',
@@ -180,11 +186,14 @@ const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},
 const api=(p,b)=>fetch('/api/'+p,{method:'POST',headers:{'X-Key':K},body:JSON.stringify(b||{})});
 // the port changes on every start, so preferences are kept by the launcher itself
 let prefs={lang:'en',music:true,vol:40,sfx:true,sfxvol:50,quality:'high'};
-const t=s=>prefs.lang==='ar'?(AR[s]||s):s;
-function tStatus(s){if(prefs.lang!=='ar')return s;if(AR[s])return AR[s];if(s.startsWith('Problem: '))return AR.Problem+': '+s.slice(9);
-const m=s.match(/^(.*) (\d+\/\d+)$/);return m&&AR[m[1]]?AR[m[1]]+' '+m[2]:s}
+const LANGS=__LANGS__;const dict=()=>prefs.lang==='ar'?AR:LANGS[prefs.lang]||{};
+const t=s=>dict()[s]||s;
+function tStatus(s){const d=dict();if(d[s])return d[s];if(s.startsWith('Problem: '))return t('Problem')+': '+s.slice(9);
+const m=s.match(/^(.*) (\d+\/\d+)$/);return m&&d[m[1]]?d[m[1]]+' '+m[2]:s}
 let state={},chosen='',kind='mod',known='',people='',first=true,wasBusy=false;
-function translate(){document.documentElement.dir=prefs.lang==='ar'?'rtl':'ltr';document.documentElement.lang=prefs.lang;
+function translate(){document.documentElement.dir=['ar','fa','ur','ckb'].includes(prefs.lang)?'rtl':'ltr';
+// the pixel font only has English and Arabic letters
+document.body.style.fontFamily=prefs.lang==='en'||prefs.lang==='ar'?'':'"Segoe UI",system-ui,sans-serif';document.documentElement.lang=prefs.lang;
 all('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));all('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));known=people=listed='';if(state.status)show(state)}
 function savePrefs(){api('prefs',{prefs:JSON.stringify(prefs)})}
 function playMusic(){const s=$('song');s.volume=prefs.vol/100;if(prefs.music&&!(state.status||'').startsWith('Minecraft is running'))s.play().catch(()=>{});else s.pause()}
@@ -195,7 +204,7 @@ $('who').textContent=s.name||t('Player');$('play').textContent=t(edition==='bedr
 $('client').checked=s.client;$('boost').checked=s.boost;servers(s);
 accounts(s);profiles(s);$('play').disabled=edition==='java'&&(s.busy||(!chosen&&!$('ver').value));$('login').disabled=$('account').disabled=s.busy;$('cid').hidden=!s.needID;$('logout').hidden=!s.account;
 if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen;if(s.prefs){try{Object.assign(prefs,JSON.parse(s.prefs))}catch(e){}}
-$('lang').value=prefs.lang;$('quality').value=prefs.quality;effects();$('music').checked=prefs.music;$('vol').value=prefs.vol;$('sfx').checked=prefs.sfx;$('sfxvol').value=prefs.sfxvol;translate()}
+$('lang').value=prefs.lang;$('quality').value=prefs.quality;effects();if(!prefs.setup)welcome();$('music').checked=prefs.music;$('vol').value=prefs.vol;$('sfx').checked=prefs.sfx;$('sfxvol').value=prefs.sfxvol;translate()}
 if(wasBusy&&!s.busy)installed();wasBusy=s.busy;playMusic()}
 let listed='';
 function servers(s){const sig=JSON.stringify(s.servers);if(sig===listed)return;listed=sig;
@@ -252,6 +261,12 @@ lead.forEach((m,i)=>{if(m)add(i*step,step*1.8,hz(m),.16,true)});bass.forEach((m,
 const h=new DataView(new ArrayBuffer(44)),w=(o,s)=>[...s].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));
 w(0,'RIFF');h.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,rate,true);h.setUint32(28,rate*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,'data');h.setUint32(40,n*2,true);
 return URL.createObjectURL(new Blob([h,data],{type:'audio/wav'}))}
+function welcome(){$('wlang').innerHTML=$('lang').innerHTML;$('wquality').innerHTML=$('quality').innerHTML;
+const known=c=>[...$('lang').options].some(o=>o.value===c),mine=(navigator.language||'').slice(0,2);if(!state.prefs&&known(mine))prefs.lang=mine;
+$('wlang').value=$('lang').value=prefs.lang;$('wquality').value=prefs.quality;$('welcome').hidden=false}
+$('wlang').onchange=()=>{prefs.lang=$('lang').value=$('wlang').value;translate()};
+$('wquality').onchange=()=>{prefs.quality=$('quality').value=$('wquality').value;effects()};
+$('wstart').onclick=()=>{prefs.setup=true;savePrefs();$('welcome').hidden=true};
 $('lang').onchange=()=>{prefs.lang=$('lang').value;savePrefs();translate()};
 $('music').onchange=()=>{prefs.music=$('music').checked;savePrefs();playMusic()};
 $('vol').oninput=()=>{prefs.vol=+$('vol').value;playMusic()};$('vol').onchange=savePrefs;

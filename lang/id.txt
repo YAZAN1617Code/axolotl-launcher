@@ -1,0 +1,85 @@
+Selamat datang!
+Mulai
+Efek suara
+Volume efek
+Mainkan game sekali untuk mendapat Steve, Alex, dan skin lainnya.
+Seret untuk memutar
+Cari skin
+Tambah skin
+Skin tersimpan
+Skin bawaan
+Gaya launcher
+Tinggi: semua efek
+Sedang: gerakan lebih sedikit
+Rendah: tanpa efek
+Tingkatkan FPS dan jaringan (menambah mod)
+Skin & jubah
+Pakai skin ini
+Jubah Anda
+Tanpa jubah
+Server lainnya di NameMC
+Masuk untuk mengganti skin atau jubah.
+Skin harus PNG 64x64.
+Skin diganti.
+Tambah Axolotl Client
+Server
+Nama server
+Alamat server
+Tambah
+Gabung
+Profil baru
+Main Bedrock
+Dapatkan di Store
+Bedrock dipasang dari Microsoft Store. Anda harus memilikinya.
+Beranda
+Pustaka
+Pengaturan
+Profil
+Versi
+Mod
+Paket sumber daya
+Shader
+Modpack
+Nama profil baru
+Buat profil
+Hapus profil
+Cari di Modrinth
+Cari
+Terpasang
+Pasang
+Hapus
+Bahasa
+Akun
+App ID (atur sekali)
+Tambah akun Microsoft
+Hapus akun ini
+Memori
+Game layar penuh
+Musik
+Volume
+Layar penuh (F11)
+Buka folder game
+MAIN
+MAIN DEMO
+Pemain
+Tanpa akun (demo gratis)
+Folder Vanilla
+Pilih atau buat profil dulu.
+Mencari...
+Tidak ditemukan.
+Siap
+Menyiapkan...
+Minecraft sedang berjalan
+Mod terpasang
+Modpack terpasang
+Masalah
+Mengambil file game
+Mengambil suara dan tekstur
+Mengambil Java
+Mengunduh
+Mengunduh mod
+Mengunduh modpack
+Mengunduh file modpack
+Mencari mod...
+Hapus profil ini? Foldernya tetap ada di komputer Anda.
+File tidak diterima.

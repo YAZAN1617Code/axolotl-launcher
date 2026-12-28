@@ -1,0 +1,85 @@
+¡Bienvenido!
+Empezar
+Efectos de sonido
+Volumen de efectos
+Juega una vez para obtener a Steve, Alex y los demás aspectos.
+Arrastra para girar
+Buscar aspectos
+Añadir aspecto
+Aspectos guardados
+Aspectos predeterminados
+Estilo del launcher
+Alto: todos los efectos
+Medio: menos movimiento
+Bajo: sin efectos
+Mejorar FPS y red (añade mods)
+Aspectos y capas
+Usar este aspecto
+Tus capas
+Sin capa
+Más servidores en NameMC
+Inicia sesión para cambiar tu aspecto o capa.
+El aspecto debe ser un PNG de 64x64.
+Aspecto cambiado.
+Añadir Axolotl Client
+Servidores
+Nombre del servidor
+Dirección del servidor
+Añadir
+Entrar
+Nuevo perfil
+Jugar Bedrock
+Conseguir en la Store
+Bedrock se instala desde Microsoft Store. Debes tenerlo comprado.
+Inicio
+Biblioteca
+Ajustes
+Perfil
+Versión
+Mods
+Paquetes de recursos
+Shaders
+Modpacks
+Nombre del nuevo perfil
+Crear perfil
+Eliminar perfil
+Buscar en Modrinth
+Buscar
+Instalados
+Instalar
+Quitar
+Idioma
+Cuenta
+App ID (configurar una vez)
+Añadir cuenta de Microsoft
+Quitar esta cuenta
+Memoria
+Juego en pantalla completa
+Música
+Volumen
+Pantalla completa (F11)
+Abrir carpeta del juego
+JUGAR
+JUGAR DEMO
+Jugador
+Sin cuenta (demo gratis)
+Carpeta Vanilla
+Primero elige o crea un perfil.
+Buscando...
+No se encontró nada.
+Listo
+Preparando...
+Minecraft está en marcha
+Mod instalado
+Modpack instalado
+Problema
+Obteniendo archivos del juego
+Obteniendo sonidos y texturas
+Obteniendo Java
+Descargando
+Descargando mod
+Descargando modpack
+Descargando archivos del modpack
+Buscando el mod...
+¿Eliminar este perfil? Su carpeta se queda en tu equipo.
+Archivo no aceptado.

@@ -1,0 +1,85 @@
+Welkom!
+Beginnen
+Geluidseffecten
+Effectvolume
+Speel het spel één keer om Steve, Alex en de andere skins te krijgen.
+Sleep om te draaien
+Skins zoeken
+Skin toevoegen
+Opgeslagen skins
+Standaardskins
+Stijl van de launcher
+Hoog: alle effecten
+Middel: minder beweging
+Laag: geen effecten
+FPS en netwerk verbeteren (voegt mods toe)
+Skins en capes
+Deze skin gebruiken
+Jouw capes
+Geen cape
+Meer servers op NameMC
+Log in om je skin of cape te wijzigen.
+Een skin moet een PNG van 64x64 zijn.
+Skin gewijzigd.
+Axolotl Client toevoegen
+Servers
+Servernaam
+Serveradres
+Toevoegen
+Meedoen
+Nieuw profiel
+Bedrock spelen
+Uit de Store halen
+Bedrock installeer je via de Microsoft Store. Je moet het bezitten.
+Home
+Bibliotheek
+Instellingen
+Profiel
+Versie
+Mods
+Bronpakketten
+Shaders
+Modpacks
+Naam van nieuw profiel
+Profiel maken
+Profiel verwijderen
+Zoeken op Modrinth
+Zoeken
+Geïnstalleerd
+Installeren
+Verwijderen
+Taal
+Account
+App ID (eenmalig instellen)
+Microsoft-account toevoegen
+Dit account verwijderen
+Geheugen
+Spel op volledig scherm
+Muziek
+Volume
+Volledig scherm (F11)
+Spelmap openen
+SPELEN
+DEMO SPELEN
+Speler
+Geen account (gratis demo)
+Vanilla-map
+Kies of maak eerst een profiel.
+Zoeken...
+Niets gevonden.
+Klaar
+Voorbereiden...
+Minecraft draait
+Mod geïnstalleerd
+Modpack geïnstalleerd
+Probleem
+Spelbestanden ophalen
+Geluiden en texturen ophalen
+Java ophalen
+Downloaden
+Mod downloaden
+Modpack downloaden
+Modpackbestanden downloaden
+Mod zoeken...
+Dit profiel verwijderen? De map blijft op je computer.
+Bestand niet geaccepteerd.

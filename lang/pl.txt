@@ -1,0 +1,85 @@
+Witaj!
+Start
+Efekty dźwiękowe
+Głośność efektów
+Uruchom grę raz, aby uzyskać Steve'a, Alex i inne skórki.
+Przeciągnij, aby obrócić
+Szukaj skórek
+Dodaj skórkę
+Zapisane skórki
+Domyślne skórki
+Styl launchera
+Wysoki: wszystkie efekty
+Średni: mniej ruchu
+Niski: bez efektów
+Popraw FPS i sieć (dodaje mody)
+Skórki i peleryny
+Użyj tej skórki
+Twoje peleryny
+Bez peleryny
+Więcej serwerów na NameMC
+Zaloguj się, aby zmienić skórkę lub pelerynę.
+Skórka musi być plikiem PNG 64x64.
+Skórka zmieniona.
+Dodaj Axolotl Client
+Serwery
+Nazwa serwera
+Adres serwera
+Dodaj
+Dołącz
+Nowy profil
+Graj w Bedrock
+Pobierz ze Store
+Bedrock instaluje się z Microsoft Store. Musisz go posiadać.
+Start
+Biblioteka
+Ustawienia
+Profil
+Wersja
+Mody
+Paczki zasobów
+Shadery
+Paczki modów
+Nazwa nowego profilu
+Utwórz profil
+Usuń profil
+Szukaj w Modrinth
+Szukaj
+Zainstalowane
+Zainstaluj
+Usuń
+Język
+Konto
+App ID (jednorazowo)
+Dodaj konto Microsoft
+Usuń to konto
+Pamięć
+Gra na pełnym ekranie
+Muzyka
+Głośność
+Pełny ekran (F11)
+Otwórz folder gry
+GRAJ
+GRAJ DEMO
+Gracz
+Bez konta (darmowe demo)
+Folder Vanilla
+Najpierw wybierz lub utwórz profil.
+Szukanie...
+Nic nie znaleziono.
+Gotowe
+Przygotowywanie...
+Minecraft działa
+Mod zainstalowany
+Paczka modów zainstalowana
+Problem
+Pobieranie plików gry
+Pobieranie dźwięków i tekstur
+Pobieranie Javy
+Pobieranie
+Pobieranie moda
+Pobieranie paczki modów
+Pobieranie plików paczki modów
+Szukanie moda...
+Usunąć ten profil? Jego folder zostanie na komputerze.
+Plik odrzucony.

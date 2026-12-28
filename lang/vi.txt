@@ -1,0 +1,85 @@
+Chào mừng!
+Bắt đầu
+Hiệu ứng âm thanh
+Âm lượng hiệu ứng
+Hãy chơi một lần để có Steve, Alex và các skin khác.
+Kéo để xoay
+Tìm skin
+Thêm skin
+Skin đã lưu
+Skin mặc định
+Kiểu launcher
+Cao: đủ hiệu ứng
+Vừa: ít chuyển động
+Thấp: không hiệu ứng
+Tăng FPS và mạng (thêm mod)
+Skin và áo choàng
+Dùng skin này
+Áo choàng của bạn
+Không áo choàng
+Thêm máy chủ trên NameMC
+Đăng nhập để đổi skin hoặc áo choàng.
+Skin phải là PNG 64x64.
+Đã đổi skin.
+Thêm Axolotl Client
+Máy chủ
+Tên máy chủ
+Địa chỉ máy chủ
+Thêm
+Tham gia
+Hồ sơ mới
+Chơi Bedrock
+Tải từ Store
+Bedrock được cài từ Microsoft Store. Bạn cần sở hữu nó.
+Trang chủ
+Thư viện
+Cài đặt
+Hồ sơ
+Phiên bản
+Mod
+Gói tài nguyên
+Shader
+Modpack
+Tên hồ sơ mới
+Tạo hồ sơ
+Xóa hồ sơ
+Tìm trên Modrinth
+Tìm
+Đã cài
+Cài đặt
+Gỡ
+Ngôn ngữ
+Tài khoản
+App ID (cài một lần)
+Thêm tài khoản Microsoft
+Gỡ tài khoản này
+Bộ nhớ
+Chơi toàn màn hình
+Nhạc
+Âm lượng
+Toàn màn hình (F11)
+Mở thư mục game
+CHƠI
+CHƠI THỬ
+Người chơi
+Chưa có tài khoản (bản thử miễn phí)
+Thư mục Vanilla
+Hãy chọn hoặc tạo hồ sơ trước.
+Đang tìm...
+Không tìm thấy.
+Sẵn sàng
+Đang chuẩn bị...
+Minecraft đang chạy
+Đã cài mod
+Đã cài modpack
+Sự cố
+Đang lấy tệp game
+Đang lấy âm thanh và họa tiết
+Đang lấy Java
+Đang tải xuống
+Đang tải mod
+Đang tải modpack
+Đang tải tệp modpack
+Đang tìm mod...
+Xóa hồ sơ này? Thư mục vẫn còn trên máy tính.
+Tệp không được chấp nhận.

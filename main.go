@@ -184,7 +184,7 @@ func main() {
 			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data: blob: https://cdn.modrinth.com https://textures.minecraft.net; font-src 'self'; media-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' data:; frame-ancestors 'none'")
 			w.Header().Set("Referrer-Policy", "no-referrer")
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			fmt.Fprint(w, strings.ReplaceAll(page, "__KEY__", key))
+			fmt.Fprint(w, strings.ReplaceAll(strings.Replace(page, "__LANGS__", translations(), 1), "__KEY__", key))
 			return
 		}
 		if name, ok := strings.CutPrefix(r.URL.Path, "/asset/"); ok && r.URL.Query().Get("k") == key && assets[name] > 0 {

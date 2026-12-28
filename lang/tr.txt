@@ -1,0 +1,85 @@
+Hoş geldin!
+Başla
+Ses efektleri
+Efekt sesi
+Steve, Alex ve diğer görünümler için oyunu bir kez oyna.
+Döndürmek için sürükle
+Görünüm ara
+Görünüm ekle
+Kayıtlı görünümler
+Varsayılan görünümler
+Başlatıcı stili
+Yüksek: tüm efektler
+Orta: daha az hareket
+Düşük: efekt yok
+FPS ve ağı hızlandır (mod ekler)
+Görünüm ve pelerinler
+Bu görünümü kullan
+Pelerinlerin
+Pelerin yok
+NameMC'de daha fazla sunucu
+Görünüm veya pelerin değiştirmek için giriş yap.
+Görünüm 64x64 PNG olmalı.
+Görünüm değiştirildi.
+Axolotl Client ekle
+Sunucular
+Sunucu adı
+Sunucu adresi
+Ekle
+Katıl
+Yeni profil
+Bedrock oyna
+Store'dan al
+Bedrock Microsoft Store'dan kurulur. Oyuna sahip olmalısın.
+Ana sayfa
+Kütüphane
+Ayarlar
+Profil
+Sürüm
+Modlar
+Kaynak paketleri
+Shaderlar
+Mod paketleri
+Yeni profil adı
+Profil oluştur
+Profili kaldır
+Modrinth'te ara
+Ara
+Yüklü
+Yükle
+Kaldır
+Dil
+Hesap
+App ID (bir kez ayarla)
+Microsoft hesabı ekle
+Bu hesabı kaldır
+Bellek
+Oyun tam ekran
+Müzik
+Ses
+Tam ekran (F11)
+Oyun klasörünü aç
+OYNA
+DEMO OYNA
+Oyuncu
+Hesap yok (ücretsiz demo)
+Vanilla klasörü
+Önce bir profil seç veya oluştur.
+Aranıyor...
+Hiçbir şey bulunamadı.
+Hazır
+Hazırlanıyor...
+Minecraft çalışıyor
+Mod yüklendi
+Mod paketi yüklendi
+Sorun
+Oyun dosyaları alınıyor
+Sesler ve dokular alınıyor
+Java alınıyor
+İndiriliyor
+Mod indiriliyor
+Mod paketi indiriliyor
+Mod paketi dosyaları indiriliyor
+Mod aranıyor...
+Bu profil kaldırılsın mı? Klasörü bilgisayarında kalır.
+Dosya kabul edilmedi.

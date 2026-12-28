@@ -1,0 +1,85 @@
+Benvenuto!
+Inizia
+Effetti sonori
+Volume effetti
+Gioca una volta per ottenere Steve, Alex e le altre skin.
+Trascina per ruotare
+Cerca skin
+Aggiungi skin
+Skin salvate
+Skin predefinite
+Stile del launcher
+Alto: tutti gli effetti
+Medio: meno movimento
+Basso: nessun effetto
+Migliora FPS e rete (aggiunge mod)
+Skin e mantelli
+Usa questa skin
+I tuoi mantelli
+Nessun mantello
+Altri server su NameMC
+Accedi per cambiare skin o mantello.
+La skin deve essere un PNG 64x64.
+Skin cambiata.
+Aggiungi Axolotl Client
+Server
+Nome del server
+Indirizzo del server
+Aggiungi
+Entra
+Nuovo profilo
+Gioca a Bedrock
+Scarica dallo Store
+Bedrock si installa dal Microsoft Store. Devi possederlo.
+Home
+Libreria
+Impostazioni
+Profilo
+Versione
+Mod
+Pacchetti risorse
+Shader
+Modpack
+Nome del nuovo profilo
+Crea profilo
+Rimuovi profilo
+Cerca su Modrinth
+Cerca
+Installati
+Installa
+Rimuovi
+Lingua
+Account
+App ID (da fare una volta)
+Aggiungi account Microsoft
+Rimuovi questo account
+Memoria
+Gioco a schermo intero
+Musica
+Volume
+Schermo intero (F11)
+Apri cartella del gioco
+GIOCA
+GIOCA DEMO
+Giocatore
+Nessun account (demo gratuita)
+Cartella Vanilla
+Prima scegli o crea un profilo.
+Ricerca...
+Nessun risultato.
+Pronto
+Preparazione...
+Minecraft è in esecuzione
+Mod installata
+Modpack installato
+Problema
+Recupero file di gioco
+Recupero suoni e texture
+Recupero di Java
+Download in corso
+Download della mod
+Download del modpack
+Download dei file del modpack
+Ricerca della mod...
+Rimuovere questo profilo? La sua cartella resta sul computer.
+File non accettato.

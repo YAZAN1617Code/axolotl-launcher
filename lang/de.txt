@@ -1,0 +1,85 @@
+Willkommen!
+Los geht's
+Soundeffekte
+Effektlautstärke
+Spiele einmal, um Steve, Alex und die anderen Skins zu bekommen.
+Zum Drehen ziehen
+Skins suchen
+Skin hinzufügen
+Gespeicherte Skins
+Standard-Skins
+Launcher-Stil
+Hoch: alle Effekte
+Mittel: weniger Bewegung
+Niedrig: keine Effekte
+FPS und Netzwerk verbessern (fügt Mods hinzu)
+Skins & Umhänge
+Diesen Skin verwenden
+Deine Umhänge
+Kein Umhang
+Mehr Server auf NameMC
+Melde dich an, um Skin oder Umhang zu ändern.
+Ein Skin muss ein 64x64-PNG sein.
+Skin geändert.
+Axolotl Client hinzufügen
+Server
+Servername
+Serveradresse
+Hinzufügen
+Beitreten
+Neues Profil
+Bedrock spielen
+Im Store holen
+Bedrock wird aus dem Microsoft Store installiert. Du musst es besitzen.
+Start
+Bibliothek
+Einstellungen
+Profil
+Version
+Mods
+Ressourcenpakete
+Shader
+Modpacks
+Name des neuen Profils
+Profil erstellen
+Profil entfernen
+Modrinth durchsuchen
+Suchen
+Installiert
+Installieren
+Entfernen
+Sprache
+Konto
+App-ID (einmalige Einrichtung)
+Microsoft-Konto hinzufügen
+Dieses Konto entfernen
+Arbeitsspeicher
+Spiel im Vollbild
+Musik
+Lautstärke
+Vollbild (F11)
+Spielordner öffnen
+SPIELEN
+DEMO SPIELEN
+Spieler
+Kein Konto (Gratis-Demo)
+Vanilla-Ordner
+Wähle oder erstelle zuerst ein Profil.
+Suche...
+Nichts gefunden.
+Bereit
+Vorbereitung...
+Minecraft läuft
+Mod installiert
+Modpack installiert
+Problem
+Spieldateien werden geladen
+Sounds und Texturen werden geladen
+Java wird geladen
+Wird heruntergeladen
+Mod wird heruntergeladen
+Modpack wird heruntergeladen
+Modpack-Dateien werden heruntergeladen
+Mod wird gesucht...
+Dieses Profil entfernen? Sein Ordner bleibt auf deinem Computer.
+Datei nicht akzeptiert.
