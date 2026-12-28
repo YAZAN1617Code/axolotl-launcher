@@ -16,9 +16,9 @@ import (
 )
 
 // build goes up by one with every published version.
-const build = 20
+const build = 21
 
-const updates = "https://raw.githubusercontent.com/YAZAN1617code/violet-launcher/main/"
+const updates = "https://raw.githubusercontent.com/YAZAN1617Code/axolotl-launcher/main/"
 
 type release struct {
 	Build                   int
