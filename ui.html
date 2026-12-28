@@ -4,7 +4,7 @@ h1{margin:0;font-size:36px;color:#d2b6ff}.card{background:#ffffff14;border-radiu
 select,input,button{font:inherit;padding:9px 12px;border-radius:8px;border:0;margin:4px 6px 4px 0}select,input{background:#fff;color:#1a0b33}
 button{background:#8b5cf6;color:#fff;cursor:pointer}button:disabled{opacity:.5}#play{font-size:24px;font-weight:700;padding:14px 60px}
 #bar{height:10px;background:#0006;border-radius:6px;overflow:hidden}#fill{height:100%;width:0;background:#c4a1ff}
-</style></head><body><button id="win" style="float:right">Full screen (F11)</button><h1>Violet Launcher</h1><div>Your own Minecraft: Java Edition launcher</div>
+</style></head><body><button id="win" style="float:right">Full screen (F11)</button><h1>Violet Launcher</h1><div>Your own Minecraft: Java Edition launcher <small id="build"></small></div>
 <div class="card"><b id="who"></b><br>Version <select id="ver"><option value="">Loading versions...</option></select> Memory <select id="ram"></select> <label><input type="checkbox" id="full"> Game full screen</label><br>
 <button id="play">PLAY</button><button id="folder">Open game folder</button><p id="status"></p><div id="bar"><div id="fill"></div></div></div>
 <div class="card"><input id="cid" size="40" placeholder="App ID (one-time setup)" hidden>
@@ -13,7 +13,7 @@ button{background:#8b5cf6;color:#fff;cursor:pointer}button:disabled{opacity:.5}#
 const $=id=>document.getElementById(id);let first=true;
 const api=(p,b)=>fetch('/api/'+p,{method:'POST',headers:{'X-Key':'__KEY__'},body:JSON.stringify(b||{})});
 for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
-function show(s){$('status').textContent=s.status;$('fill').style.width=s.progress*100+'%';
+function show(s){$('status').textContent=s.status;$('build').textContent='(version '+s.build+')';$('fill').style.width=s.progress*100+'%';
 $('who').textContent=s.name?'Signed in as '+s.name:'Not signed in: PLAY starts the free demo';
 $('play').textContent=s.name?'PLAY':'PLAY DEMO';$('play').disabled=s.busy||!$('ver').value;$('login').disabled=s.busy;
 $('cid').hidden=!s.needID;$('login').hidden=!!s.name;$('logout').hidden=!s.name;if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen}}

@@ -17,7 +17,14 @@ import (
 	"time"
 )
 
-var client = &http.Client{Timeout: 15 * time.Minute}
+var client = &http.Client{Timeout: 15 * time.Minute, CheckRedirect: httpsOnly}
+
+func httpsOnly(r *http.Request, via []*http.Request) error {
+	if r.URL.Scheme != "https" || len(via) > 5 {
+		return errors.New("unsafe redirect")
+	}
+	return nil
+}
 
 const manifestURL = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
 const javaURL = "https://launchermeta.mojang.com/v1/products/java-runtime/2ec0cc96c44e5a76b9c8b7c39df7210883d12871/all.json"
@@ -88,11 +95,14 @@ func hashOK(path, want string) bool {
 	defer f.Close()
 	h := sha1.New()
 	io.Copy(h, f)
-	return want == "" || hex.EncodeToString(h.Sum(nil)) == want
+	return hex.EncodeToString(h.Sum(nil)) == want
 }
 
 // fetch downloads a file once and checks that it arrived undamaged.
 func fetch(u, path, sum string) error {
+	if !strings.HasPrefix(u, "https://") || !isHash(sum) {
+		return errors.New("refused an unverifiable download: " + filepath.Base(path))
+	}
 	if hashOK(path, sum) {
 		return nil
 	}
@@ -118,6 +128,11 @@ func fetch(u, path, sum string) error {
 		last = errors.New("a download was damaged: " + filepath.Base(path))
 	}
 	return last
+}
+
+func isHash(s string) bool {
+	b, err := hex.DecodeString(s)
+	return err == nil && len(b) == sha1.Size
 }
 
 type task struct{ url, path, sum string }
@@ -312,6 +327,11 @@ func play(id string) error {
 	if err := json.Unmarshal(b, &v); err != nil {
 		return err
 	}
+	for _, name := range []string{v.ID, v.AssetIndex.ID} {
+		if !filepath.IsLocal(name) {
+			return errors.New("unsafe name in version file")
+		}
+	}
 	jar := filepath.Join(base, "versions", v.ID, v.ID+".jar")
 	libDir := filepath.Join(base, "libraries")
 	natives := filepath.Join(base, "versions", v.ID, "natives")
@@ -369,7 +389,7 @@ func play(id string) error {
 	todo = nil
 	seen := map[string]bool{}
 	for _, o := range idx.Objects {
-		if len(o.Hash) != 40 || seen[o.Hash] {
+		if !isHash(o.Hash) || seen[o.Hash] {
 			continue
 		}
 		seen[o.Hash] = true
@@ -384,7 +404,7 @@ func play(id string) error {
 	if idx.Virtual {
 		for name, o := range idx.Objects {
 			p, err := inside(virtual, name)
-			if err != nil || len(o.Hash) != 40 {
+			if err != nil || !isHash(o.Hash) {
 				continue
 			}
 			data, err := os.ReadFile(filepath.Join(assets, "objects", o.Hash[:2], o.Hash))

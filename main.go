@@ -48,8 +48,10 @@ func root() string {
 
 func save() {
 	mu.Lock()
-	b, _ := json.Marshal(cfg)
+	c := cfg
 	mu.Unlock()
+	c.Refresh = protect(c.Refresh)
+	b, _ := json.Marshal(c)
 	os.MkdirAll(root(), 0o700)
 	os.WriteFile(filepath.Join(root(), "settings.json"), b, 0o600)
 }
@@ -111,6 +113,7 @@ func main() {
 	}
 	if b, err := os.ReadFile(filepath.Join(root(), "settings.json")); err == nil {
 		json.Unmarshal(b, &cfg)
+		cfg.Refresh = unprotect(cfg.Refresh)
 	}
 	k := make([]byte, 16)
 	rand.Read(k)
@@ -146,6 +149,12 @@ func main() {
 			return
 		}
 		if r.URL.Path == "/" {
+			if r.URL.Query().Get("k") != key {
+				http.Error(w, "forbidden", 403)
+				return
+			}
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
+			w.Header().Set("Referrer-Policy", "no-referrer")
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			fmt.Fprint(w, strings.Replace(page, "__KEY__", key, 1))
 			return
@@ -202,7 +211,7 @@ func main() {
 		if session != nil {
 			name = session.Name
 		}
-		json.NewEncoder(w).Encode(map[string]any{"status": status, "progress": progress, "busy": busy,
+		json.NewEncoder(w).Encode(map[string]any{"build": build, "status": status, "progress": progress, "busy": busy,
 			"needID": builtinClientID == "" && cfg.ClientID == "", "name": name, "version": cfg.Version, "ram": cfg.RAM, "fullscreen": cfg.Fullscreen})
 	}
 
@@ -219,6 +228,6 @@ func main() {
 			}
 		}
 	}()
-	open("http://" + host + "/")
+	open("http://" + host + "/?k=" + key)
 	http.Serve(l, http.HandlerFunc(h))
 }
