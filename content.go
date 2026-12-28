@@ -65,6 +65,9 @@ func install(kind, profileID, game, project, title string) error {
 		}
 		return installMod(p, project)
 	case "shader":
+		if p.Kind == "forge" {
+			return errors.New("shaders need a Fabric, Quilt or NeoForge profile")
+		}
 		if !modded {
 			return errors.New("shaders need a mod profile")
 		}

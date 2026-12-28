@@ -181,7 +181,7 @@ func main() {
 				http.Error(w, "forbidden", 403)
 				return
 			}
-			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data: blob: https://cdn.modrinth.com https://textures.minecraft.net; font-src 'self'; media-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data: blob: https://cdn.modrinth.com https://textures.minecraft.net; font-src 'self'; media-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' data:; frame-ancestors 'none'")
 			w.Header().Set("Referrer-Policy", "no-referrer")
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			fmt.Fprint(w, strings.ReplaceAll(page, "__KEY__", key))
@@ -213,6 +213,16 @@ func main() {
 		mu.Lock()
 		lastSeen = time.Now()
 		mu.Unlock()
+		if r.URL.Path == "/api/skins/add" {
+			data, err := io.ReadAll(io.LimitReader(r.Body, 200<<10+1))
+			if err == nil {
+				err = saveSkin(r.URL.Query().Get("name"), data)
+			}
+			if err != nil {
+				http.Error(w, err.Error(), 400)
+			}
+			return
+		}
 		if r.URL.Path == "/api/skin" {
 			data, err := io.ReadAll(io.LimitReader(r.Body, 200<<10+1))
 			if err == nil {
@@ -272,6 +282,11 @@ func main() {
 			}
 			json.NewEncoder(w).Encode(list)
 			return
+		case "/api/skins/delete":
+			os.Remove(skinFile(in.Name))
+		case "/api/skins":
+			json.NewEncoder(w).Encode(savedSkins())
+			return
 		case "/api/namemc":
 			page := "minecraft-servers"
 			if in.Kind == "skins" {
@@ -288,7 +303,7 @@ func main() {
 			mu.Unlock()
 			save()
 		case "/api/profile/new":
-			if err := addProfile(in.Name, in.Version); err != nil {
+			if err := addProfile(in.Name, in.Version, in.Kind); err != nil {
 				http.Error(w, err.Error(), 400)
 				return
 			}
@@ -308,7 +323,8 @@ func main() {
 				http.Error(w, "unknown content type", 400)
 				return
 			}
-			hits, err := search(in.Kind, in.Query, game)
+			p, _ := profile(in.Profile)
+			hits, err := search(in.Kind, in.Query, game, p.Kind)
 			if err != nil {
 				http.Error(w, err.Error(), 502)
 				return

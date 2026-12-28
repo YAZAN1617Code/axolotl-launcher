@@ -25,6 +25,7 @@ var (
 type Profile struct {
 	ID, Name, Version, Loader string
 	Client                    bool
+	Kind                      string
 }
 
 // profile returns a copy of a saved profile.
@@ -39,14 +40,17 @@ func profile(id string) (Profile, bool) {
 	return Profile{}, false
 }
 
-func addProfile(name, version string) error {
+func addProfile(name, version, kind string) error {
+	if !slices.Contains(loaderKinds, kind) {
+		return errors.New("unknown mod loader")
+	}
 	name = strings.TrimSpace(name)
 	if name == "" || version == "" {
 		return errors.New("give the profile a name and a version")
 	}
 	id := newID()
 	mu.Lock()
-	cfg.Profiles = append(cfg.Profiles, Profile{ID: id, Name: name, Version: version})
+	cfg.Profiles = append(cfg.Profiles, Profile{ID: id, Name: name, Version: version, Kind: kind})
 	cfg.Profile = id
 	mu.Unlock()
 	save()
@@ -130,20 +134,24 @@ func fabric(game, wanted, libDir string) (fp fabricProfile, todo []task, classpa
 	if err = getJSON(fabricMeta+url.PathEscape(game)+"/"+url.PathEscape(pick)+"/profile/json", &fp); err != nil {
 		return
 	}
-	for _, l := range fp.Libraries {
+	todo, classpath, err = mavenFiles(fp.Libraries, fabricMaven, libDir)
+	return
+}
+
+// mavenFiles lists the downloads for libraries given by name.
+func mavenFiles(libs []library, fallback, libDir string) (todo []task, classpath []string, err error) {
+	for _, l := range libs {
 		rel, e := mavenPath(l.Name)
 		if e != nil {
-			err = e
-			return
+			return nil, nil, e
 		}
 		p, e := inside(libDir, rel)
 		if e != nil {
-			err = e
-			return
+			return nil, nil, e
 		}
 		base := l.URL
 		if base == "" {
-			base = fabricMaven
+			base = fallback
 		}
 		u := strings.TrimSuffix(base, "/") + "/" + rel
 		sum := l.SHA1
@@ -186,10 +194,17 @@ type hit struct {
 	Categories  []string `json:"categories"`
 }
 
-func search(kind, query, game string) ([]hit, error) {
+func search(kind, query, game, loader string) ([]hit, error) {
 	f := [][]string{{"project_type:" + kind}, {"versions:" + game}}
 	if kind == "mod" || kind == "modpack" {
-		f = append(f, []string{"categories:fabric"})
+		if kind == "modpack" {
+			loader = ""
+		}
+		var any []string
+		for _, l := range modLoaders(loader) {
+			any = append(any, "categories:"+l)
+		}
+		f = append(f, any)
 	}
 	facets, _ := json.Marshal(f)
 	var r struct{ Hits []hit }
@@ -246,7 +261,7 @@ func installMod(p Profile, project string) error {
 		seen[id] = true
 		say("Looking for the mod...", 0)
 		var list []modVersion
-		loaders, _ := json.Marshal([]string{"fabric"})
+		loaders, _ := json.Marshal(modLoaders(p.Kind))
 		games, _ := json.Marshal([]string{p.Version})
 		if err := modrinthJSON("/project/"+url.PathEscape(id)+"/version",
 			url.Values{"loaders": {string(loaders)}, "game_versions": {string(games)}}, &list); err != nil {

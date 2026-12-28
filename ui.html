@@ -64,6 +64,15 @@ body.medium :is(#sparks,#bubbles,#swim),body.low :is(#sparks,#bubbles,#swim,#int
 body.medium :is(.title,#play,nav button.on){animation:none!important}
 body.low *{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
 body.low{background:#141119}
+.card.wardrobe{flex-direction:row;overflow:hidden}.stage{width:240px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#tag{background:#0006;border-radius:8px;padding:2px 14px}
+#view{width:220px;height:340px;perspective:900px;cursor:grab;touch-action:none;position:relative}#view:active{cursor:grabbing}
+#model{position:absolute;left:50%;top:50%;transform-style:preserve-3d}#model canvas{position:absolute;backface-visibility:hidden}
+.shelf{flex:1;min-width:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px}.shelf>*{flex-shrink:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.tile{position:relative;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px solid #ffffff14;background:#ffffff0a}
+.tile.on{border-color:#c084fc;background:#7c3aed33}.tile.on::after{content:'\2713';position:absolute;top:4px;right:8px;background:#fff;color:#4c1d95;border-radius:50%;width:22px;height:22px}
+.tile canvas{width:64px;height:128px}
 </style></head><body><div id="intro"><img src="/logo.png?k=__KEY__" alt=""></div>
 <nav><div class="editions"><button class="on" data-edition="java">Java</button><button data-edition="bedrock">Bedrock</button></div>
 <button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who">Player</span></button>
@@ -86,15 +95,16 @@ body.low{background:#141119}
 <div id="content">
 <div class="line"><input id="q" class="grow" data-p="Search Modrinth"><button id="find" data-t="Search"></button></div>
 <div class="line"><b class="grow" id="current"></b><button id="pdel" data-t="Remove profile"></button></div>
-<details><summary data-t="New profile"></summary><div class="line"><input id="pname" class="grow" maxlength="30" data-p="New profile name"><select id="pver"></select><button id="pnew" data-t="Create profile"></button></div></details>
+<details><summary data-t="New profile"></summary><div class="line"><input id="pname" class="grow" maxlength="30" data-p="New profile name"><select id="pkind"><option value="">Fabric</option><option value="quilt">Quilt</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option></select><select id="pver"></select><button id="pnew" data-t="Create profile"></button></div></details>
 <p id="libstatus"></p><b id="havetitle" data-t="Installed"></b><div id="have"></div><div id="results"></div></div></div></section>
-<section class="page" id="skins" hidden><div class="card">
-<p id="skinmsg"></p>
-<div class="line"><canvas id="doll" width="16" height="32" style="width:128px;height:256px" hidden></canvas>
-<div class="grow"><div class="line"><button id="skinpick" data-t="Choose a skin file"></button><select id="variant"><option value="classic">Classic</option><option value="slim">Slim</option></select><button id="skinuse" data-t="Use this skin" disabled></button></div>
-<div class="line"><button id="skinweb" data-t="Find skins on NameMC"></button></div></div></div>
-<input type="file" id="skinfile" accept="image/png" hidden>
-<b data-t="Your capes"></b><div id="capes" class="line"></div></div></section>
+<section class="page" id="skins" hidden><div class="card wardrobe">
+<div class="stage"><div id="tag"></div><div id="view" dir="ltr"><div id="model"></div></div><p data-t="Drag to rotate"></p>
+<select id="variant"><option value="classic">Classic</option><option value="slim">Slim</option></select>
+<button id="skinuse" data-t="Use this skin"></button><button id="skindel" data-t="Remove"></button></div>
+<div class="shelf"><div class="line"><input id="skinq" class="grow" data-p="Search skins"><button id="skinpick">+ <span data-t="Add skin"></span></button><button id="skinweb">NameMC</button></div>
+<p id="skinmsg"></p><b data-t="Saved skins"></b><div id="saved" class="grid"></div><b data-t="Default skins"></b><div id="defaults" class="grid"></div>
+<b data-t="Your capes"></b><div id="capes" class="grid"></div></div>
+<input type="file" id="skinfile" accept="image/png" hidden></div></section>
 <section class="page" id="settings" hidden><div class="card">
 <div class="line"><span class="grow" data-t="Launcher style"></span><select id="quality"><option value="high" data-t="High: all effects"></option><option value="medium" data-t="Medium: less movement"></option><option value="low" data-t="Low: no effects"></option></select></div>
 <label class="line"><input type="checkbox" id="boost"><span data-t="Boost game FPS and network (adds mods)"></span></label>
@@ -155,7 +165,7 @@ let drawn=0;function frame(t){if(!drawn||(document.body.className!=='low'&&!$('s
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
 
-const AR={'Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
+const AR={'Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
 'New profile name':'اسم البروفايل الجديد','Create profile':'إنشاء بروفايل','Remove profile':'حذف البروفايل','Search Modrinth':'ابحث في Modrinth','Search':'بحث','Installed':'المثبتة','Install':'تثبيت','Remove':'حذف',
 'Language':'اللغة','Account':'الحساب','App ID (one-time setup)':'رقم App ID (مرة واحدة)','Add Microsoft account':'إضافة حساب مايكروسوفت','Remove this account':'حذف هذا الحساب','Memory':'الذاكرة','Game full screen':'اللعبة بملء الشاشة',
 'Music':'الموسيقى','Volume':'الصوت','Choose music':'اختر موسيقى','Choose title picture':'اختر صورة العنوان','Choose background':'اختر خلفية','Remove music':'حذف الموسيقى','Default title':'العنوان الأصلي','Default background':'الخلفية الأصلية',
@@ -194,11 +204,12 @@ const POPULAR=[['Hypixel','mc.hypixel.net'],['CubeCraft','play.cubecraft.net'],[
 function launch(server){return api('play',{version:$('ver').value,ram:+$('ram').value,fullscreen:$('full').checked,profile:chosen,server})}
 function accounts(s){const sig=JSON.stringify([s.accounts,s.account]);if(sig===people)return;people=sig;
 $('account').length=0;$('account').add(new Option(t('No account (free demo)'),''));for(const a of s.accounts)$('account').add(new Option(a.name,a.id));$('account').value=s.account}
+const kindName=p=>({quilt:'Quilt',forge:'Forge',neoforge:'NeoForge'})[p.Kind]||'Fabric';
 function profiles(s){const list=s.profiles||[],sig=JSON.stringify([list,s.profile]);if(sig===known)return;known=sig;
-$('prof').length=1;for(const p of list)$('prof').add(new Option(p.Name+' ('+p.Version+')',p.ID));
+$('prof').length=1;for(const p of list)$('prof').add(new Option(p.Name+' ('+kindName(p)+' '+p.Version+')',p.ID));
 chosen=list.some(p=>p.ID===s.profile)?s.profile:'';$('prof').value=chosen;$('ver').disabled=!!chosen;
 const p=list.find(p=>p.ID===chosen);if(p)$('ver').value=p.Version;
-$('current').textContent=p?p.Name+' ('+p.Version+')':t('Vanilla folder');$('pdel').hidden=!p;$('results').replaceChildren();installed();if(!$('library').hidden)find()}
+$('current').textContent=p?p.Name+' ('+kindName(p)+' '+p.Version+')':t('Vanilla folder');$('pdel').hidden=!p;$('results').replaceChildren();installed();if(!$('library').hidden)find()}
 function row(title,sub,button,click){const d=document.createElement('div');d.className='item';const s=document.createElement('span');s.className='grow';s.dir='auto';s.textContent=title;
 const m=document.createElement('small');m.textContent=sub;s.append(m);const b=document.createElement('button');b.textContent=button;b.onclick=click;d.append(s,b);return d}
 const needsProfile=()=>(kind==='mod'||kind==='shader')&&!chosen;
@@ -250,7 +261,7 @@ $('sadd').onclick=async()=>{const r=await api('server/add',{name:$('sname').valu
 $('login').onclick=()=>api('login',{clientID:$('cid').value});$('logout').onclick=()=>api('logout');
 $('account').onchange=()=>api('account/select',{account:$('account').value});$('folder').onclick=()=>api('folder',{profile:chosen});
 $('find').onclick=find;$('pver').onchange=()=>{if(kind==='modpack')find()};$('q').onkeydown=e=>{if(e.key==='Enter')find()};$('prof').onchange=()=>api('profile/select',{profile:$('prof').value});
-$('pnew').onclick=async()=>{const r=await api('profile/new',{name:$('pname').value,version:$('pver').value});if(!r.ok)alert(await r.text());else $('pname').value=''};
+$('pnew').onclick=async()=>{const r=await api('profile/new',{name:$('pname').value,kind:$('pkind').value,version:$('pver').value});if(!r.ok)alert(await r.text());else $('pname').value=''};
 $('pdel').onclick=()=>{if(confirm(t('Remove this profile? Its folder stays on your computer.')))api('profile/delete',{profile:chosen})};
 $('win').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 for(let i=0;i<14;i++){const b=document.createElement('i'),s=4+i*5%11;b.className='bubble';b.style.cssText=`left:${i*37%100}%;width:${s}px;height:${s}px;animation-duration:${7+i%6}s;animation-delay:-${i*1.3}s`;$('bubbles').append(b)}
@@ -258,25 +269,54 @@ const sp=$('sparks'),pen=sp.getContext('2d'),dots=Array.from({length:35},()=>({x
 function sparkle(now){if(level!=='high'){setTimeout(()=>requestAnimationFrame(sparkle),500);return}if(sp.width!==innerWidth||sp.height!==innerHeight){sp.width=innerWidth;sp.height=innerHeight}pen.clearRect(0,0,sp.width,sp.height);
 for(const d of dots){d.y-=d.v;if(d.y<0){d.y=1;d.x=Math.random()}pen.globalAlpha=.15+.25*(1+Math.sin(now/700+d.p))/2;pen.fillStyle='#d8b4fe';
 pen.fillRect((d.x+Math.sin(now/2000+d.p)*.01)*sp.width,d.y*sp.height,d.s,d.s)}requestAnimationFrame(sparkle)}requestAnimationFrame(sparkle);
-let skin=null;
-function doll(img){const c=$('doll').getContext('2d'),slim=$('variant').value==='slim',a=slim?3:4,old=img.height===32;c.imageSmoothingEnabled=false;c.clearRect(0,0,16,32);
-const d=(sx,sy,w,h,x,y)=>c.drawImage(img,sx,sy,w,h,x,y,w,h);d(8,8,8,8,4,0);d(40,8,8,8,4,0);d(20,20,8,12,4,8);d(44,20,a,12,4-a,8);
-d(old?44:36,old?20:52,a,12,12,8);d(4,20,4,12,4,20);d(old?4:20,old?20:52,4,12,8,20);$('doll').hidden=false}
-let preview=null;
-function showCapes(list){const none=document.createElement('button');none.textContent=t('No cape');none.onclick=()=>cape('');
-$('capes').replaceChildren(none,...list.map(c=>{const b=document.createElement('button'),v=document.createElement('canvas'),g=v.getContext('2d'),img=new Image();v.width=10;v.height=16;v.style.cssText='width:40px;height:64px;display:block;margin:auto';
-img.onload=()=>g.drawImage(img,1,1,10,16,0,0,10,16);img.src=c.URL;b.append(v,c.Alias+(c.State==='ACTIVE'?' \u2713':''));b.onclick=()=>cape(c.ID);return b}))}
+const SCALE=9;let look=null,capeImg=null,saved=[],turn=-25,tilt=-8;
+// box faces of the skin picture: [u, v] is the corner of a part, w h d its size
+function box(img,u,v,w,h,d,x,y,z,grow){const k=SCALE*(grow||1),faces=[[u+d,v+d,w,h,`translateZ(${d*k/2}px)`],[u+2*d+w,v+d,w,h,`rotateY(180deg) translateZ(${d*k/2}px)`],
+[u,v+d,d,h,`rotateY(-90deg) translateZ(${w*k/2}px)`],[u+d+w,v+d,d,h,`rotateY(90deg) translateZ(${w*k/2}px)`],[u+d,v,w,d,`rotateX(90deg) translateZ(${h*k/2}px)`],[u+d+w,v,w,d,`rotateX(-90deg) translateZ(${h*k/2}px)`]];
+for(const[sx,sy,fw,fh,t] of faces){const c=document.createElement('canvas');c.width=fw;c.height=fh;c.getContext('2d').drawImage(img,sx,sy,fw,fh,0,0,fw,fh);
+c.style.cssText=`width:${fw*k}px;height:${fh*k}px;left:${-fw*k/2}px;top:${-fh*k/2}px;transform:translate3d(${x*SCALE}px,${y*SCALE}px,${z*SCALE}px) ${t}`;$('model').append(c)}}
+function parts(img){const a=$('variant').value==='slim'?3:4,old=img.height===32;
+// name, size, position, picture corner, outer layer corner
+return[[8,8,8,0,-12,[0,0],[32,0]],[8,12,4,0,-2,[16,16],old?null:[16,32]],[a,12,4,-4-a/2,-2,[40,16],old?null:[40,32]],[a,12,4,4+a/2,-2,old?[40,16]:[32,48],old?null:[48,48]],
+[4,12,4,-2,10,[0,16],old?null:[0,32]],[4,12,4,2,10,old?[0,16]:[16,48],old?null:[0,48]]]}
+function model(){$('model').replaceChildren();if(!look)return;for(const[w,h,d,x,y,base,outer] of parts(look.img)){box(look.img,base[0],base[1],w,h,d,x,y,0);if(outer)box(look.img,outer[0],outer[1],w,h,d,x,y,0,1.1)}
+if(capeImg){const c=document.createElement('canvas');c.width=10;c.height=16;c.getContext('2d').drawImage(capeImg,1,1,10,16,0,0,10,16);
+c.style.cssText=`width:${10*SCALE}px;height:${16*SCALE}px;left:${-5*SCALE}px;top:${-8*SCALE}px;transform:translate3d(0,0,${-2.8*SCALE}px) rotateY(180deg) rotateX(-6deg)`;$('model').append(c)}spin()}
+function spin(){$('model').style.transform=`rotateX(${tilt}deg) rotateY(${turn}deg)`}
+let drag=null;$('view').onpointerdown=e=>{drag=[e.clientX,turn];$('view').setPointerCapture(e.pointerId)};$('view').onpointerup=()=>drag=null;
+$('view').onpointermove=e=>{if(drag){turn=drag[1]+(e.clientX-drag[0]);spin()}};
+function front(img){const c=document.createElement('canvas'),g=c.getContext('2d');c.width=16;c.height=32;for(const[w,h,d,x,y,base,outer] of parts(img))for(const p of[base,outer])if(p)g.drawImage(img,p[0]+d,p[1]+d,w,h,8+x-w/2,16+y-h/2,w,h);return c}
+const load=src=>new Promise(done=>{const i=new Image();i.onload=()=>done(i);i.onerror=()=>done(null);i.src=src});
+function isSlim(img){if(img.height!==64)return false;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.drawImage(img,0,0);return g.getImageData(54,20,1,1).data[3]===0}
+// original skins drawn by the launcher
+function paintSkin(skinTone,hair,shirt,pants,eyes){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),f=(col,x,y,w,h)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+f(skinTone,0,8,32,8);f(skinTone,8,0,16,8);f(hair,8,0,8,8);f(hair,0,8,32,2);f(hair,24,8,8,7);f(hair,0,10,3,3);f(hair,21,10,3,3);
+f('#fff',9,12,2,1);f('#fff',13,12,2,1);f(eyes,10,12,1,1);f(eyes,13,12,1,1);f('#8a4b4b',11,14,2,1);
+for(const[x,y]of[[16,16],[40,16],[32,48]])f(shirt,x,y,x===16?24:16,16);for(const[x,y]of[[40,28],[32,60]])f(skinTone,x,y,16,4);
+for(const[x,y]of[[0,16],[16,48]]){f(pants,x,y,16,16);f('#222',x,y+13,16,3)}f('#ffffff55',23,20,2,12);return c.toDataURL()}
+const DEFAULTS=[['Violet','#f1c7a5','#3b1c6e','#7c3aed','#1f1b2e','#5b21b6'],['Axo','#ffd9ea','#e0569a','#f9a8d4','#7e3a68','#3b0764'],['Reef','#c99272','#10302f','#0f9d8a','#1e3a5f','#0b4f8a'],['Ember','#8d5a3b','#1c1410','#e8742c','#3a2a20','#3a2a20']];
+function tile(name,img,on,click){const b=document.createElement('button');b.className='tile'+(on?' on':'');const label=document.createElement('span');label.textContent=name;b.append(front(img),label);b.onclick=click;return b}
+function choose(entry){look=entry;$('variant').value=isSlim(entry.img)?'slim':'classic';model();shelves()}
+function shelves(){const q=$('skinq').value.toLowerCase(),make=e=>tile(e.name,e.img,look&&look.id===e.id,()=>choose(e)),fits=e=>e.name.toLowerCase().includes(q);
+$('saved').replaceChildren(...saved.filter(e=>!e.stock&&fits(e)).map(make));$('defaults').replaceChildren(...saved.filter(e=>e.stock&&fits(e)).map(make));
+$('skindel').hidden=!look||look.stock;$('skinuse').disabled=!look}
+async function skins(want){const mine=await(await api('skins')).json();const list=[...mine.map(s=>({id:'m:'+s.Name,name:s.Name,src:s.Data})),...DEFAULTS.map(d=>({id:'d:'+d[0],name:d[0],src:paintSkin(...d.slice(1)),stock:true}))];
+for(const e of list)e.img=await load(e.src);saved=list.filter(e=>e.img);const next=saved.find(e=>e.id===want)||saved.find(e=>look&&e.id===look.id)||saved[0];choose(next)}
+function showCapes(list){const make=(name,img,on,id)=>{const b=document.createElement('button');b.className='tile'+(on?' on':'');const v=document.createElement('canvas');v.width=10;v.height=16;v.style.cssText='width:60px;height:96px';
+if(img)v.getContext('2d').drawImage(img,1,1,10,16,0,0,10,16);b.append(v,document.createTextNode(name));b.onclick=()=>cape(id);return b};
+const active=list.find(c=>c.State==='ACTIVE');Promise.all(list.map(c=>load(c.URL))).then(imgs=>{capeImg=active?imgs[list.indexOf(active)]:null;model();
+$('capes').replaceChildren(make(t('No cape'),null,!active,''),...list.map((c,i)=>make(c.Alias,imgs[i],c===active,c.ID)))})}
 async function cape(id){const r=await api('cape',{cape:id});if(r.ok)showCapes(await r.json()||[]);else $('skinmsg').textContent=await r.text()}
-async function wardrobe(){$('capes').replaceChildren();if(!state.account){$('skinmsg').textContent=t('Sign in to change your skin or cape.');return}
-$('skinmsg').textContent='';const r=await api('capes');if(r.ok)showCapes(await r.json()||[]);else $('skinmsg').textContent=await r.text()}
+async function wardrobe(){$('tag').textContent=state.name||t('Player');$('capes').replaceChildren();capeImg=null;$('skinmsg').textContent='';await skins();
+if(!state.account){$('skinmsg').textContent=t('Sign in to change your skin or cape.');return}
+const r=await api('capes');if(r.ok)showCapes(await r.json()||[]);else $('skinmsg').textContent=await r.text()}
 $('skinpick').onclick=()=>$('skinfile').click();$('skinweb').onclick=()=>api('namemc',{kind:'skins'});$('morewebs').onclick=()=>api('namemc',{kind:'servers'});
-$('variant').onchange=()=>{if(preview)doll(preview)};
-$('skinfile').onchange=()=>{const f=$('skinfile').files[0];$('skinfile').value='';if(!f)return;const img=new Image();img.onload=()=>{if(img.width!==64||(img.height!==64&&img.height!==32)){$('skinmsg').textContent=t('A skin must be a 64x64 PNG.');return}
-skin=f;preview=img;doll(img);$('skinuse').disabled=false};img.src=URL.createObjectURL(f)};
-$('skinuse').onclick=async()=>{const r=await fetch('/api/skin?variant='+$('variant').value,{method:'POST',headers:{'X-Key':K},body:skin});$('skinmsg').textContent=r.ok?t('Skin changed.'):await r.text()};
-const sw=$('swim');sw.getContext('2d').drawImage(pet,0,0);setInterval(()=>{if(level==='high')sw.classList.toggle('bob')},450);
-document.addEventListener('click',e=>{if(level!=='high'||!e.target.closest('button')||!e.clientX)return;for(let i=0;i<8;i++){const b=document.createElement('i'),a=i*Math.PI/4;b.className='bit';
-b.style.cssText=`left:${e.clientX-3}px;top:${e.clientY-3}px;background:${i%2?'#c084fc':'#f0abfc'};--x:${Math.round(Math.cos(a)*34)}px;--y:${Math.round(Math.sin(a)*34)}px`;document.body.append(b);setTimeout(()=>b.remove(),500)}});
+$('variant').onchange=()=>{model();shelves()};$('skinq').oninput=shelves;
+$('skinfile').onchange=async()=>{const f=$('skinfile').files[0];$('skinfile').value='';if(!f)return;const name=f.name.replace(/\.png$/i,'').replace(/[^\p{L}\p{N} _-]+/gu,'').trim().slice(0,40)||'skin';
+const r=await fetch('/api/skins/add?name='+encodeURIComponent(name),{method:'POST',headers:{'X-Key':K},body:f});if(!r.ok){$('skinmsg').textContent=t('A skin must be a 64x64 PNG.');return}$('skinmsg').textContent='';skins('m:'+name)};
+$('skindel').onclick=async()=>{if(!look||look.stock)return;await api('skins/delete',{name:look.name});look=null;skins()};
+$('skinuse').onclick=async()=>{if(!state.account){$('skinmsg').textContent=t('Sign in to change your skin or cape.');return}
+const body=await(await fetch(look.src)).blob(),r=await fetch('/api/skin?variant='+$('variant').value,{method:'POST',headers:{'X-Key':K},body});$('skinmsg').textContent=r.ok?t('Skin changed.'):await r.text()};
 async function tick(){try{show(await(await api('state')).json())}catch(e){$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,800)}
 async function versions(){const r=await api('versions').catch(()=>null);if(!r||!r.ok){setTimeout(versions,5000);return}
 const list=await r.json();$('ver').length=0;$('pver').length=0;for(const v of list){$('ver').add(new Option(v.ID,v.ID));$('pver').add(new Option(v.ID,v.ID))}

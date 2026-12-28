@@ -52,6 +52,7 @@ type Version struct {
 	MinecraftArguments          string
 	Arguments                   struct{ Game, JVM []json.RawMessage }
 	Libraries                   []struct {
+		Name      string
 		Rules     []Rule
 		Natives   map[string]string
 		Downloads struct {
@@ -100,6 +101,9 @@ func hashOK(path, want string) bool {
 
 // fetch downloads a file once and checks that it arrived undamaged.
 func fetch(u, path, sum string) error {
+	if isHash(sum) && hashOK(path, sum) {
+		return nil
+	}
 	if !strings.HasPrefix(u, "https://") || !isHash(sum) {
 		return errors.New("refused an unverifiable download: " + filepath.Base(path))
 	}
@@ -344,7 +348,16 @@ func play(id, profileID, server string, skipped []string) error {
 	os.MkdirAll(natives, 0o755)
 	todo := []task{{v.Downloads.Client.URL, jar, v.Downloads.Client.SHA1}}
 	var classpath, zips []string
+	var loader loaded
+	if p, modded := profile(profileID); modded {
+		if loader, err = loaderFiles(p, v, rel.ReleaseTime, libDir); err != nil {
+			return err
+		}
+	}
 	for _, l := range v.Libraries {
+		if loader.keys[libKey(l.Name)] {
+			continue
+		}
 		if !allowed(l.Rules, demo) {
 			continue
 		}
@@ -367,14 +380,7 @@ func play(id, profileID, server string, skipped []string) error {
 			}
 		}
 	}
-	var loader fabricProfile
-	if p, modded := profile(profileID); modded {
-		fp, more, extra, err := fabric(v.ID, p.Loader, libDir)
-		if err != nil {
-			return err
-		}
-		loader, todo, classpath = fp, append(todo, more...), append(extra, classpath...)
-	}
+	todo, classpath = append(todo, loader.todo...), append(loader.paths, classpath...)
 	if err := fetchAll("Getting game files", todo); err != nil {
 		return err
 	}
@@ -435,9 +441,21 @@ func play(id, profileID, server string, skipped []string) error {
 	}
 	game := gameDir(profileID)
 	os.MkdirAll(game, 0o755)
+	name := v.ID
+	if loader.id != "" {
+		name = loader.id
+		data, err := os.ReadFile(jar)
+		if err != nil {
+			return err
+		}
+		jar = filepath.Join(base, "versions", name, name+".jar")
+		if err := os.WriteFile(jar, data, 0o644); err != nil {
+			return err
+		}
+	}
 	classpath = append(classpath, jar)
 	fill := strings.NewReplacer(
-		"${auth_player_name}", s.Name, "${version_name}", v.ID, "${game_directory}", game,
+		"${auth_player_name}", s.Name, "${version_name}", name, "${game_directory}", game,
 		"${assets_root}", assets, "${game_assets}", virtual, "${assets_index_name}", v.AssetIndex.ID,
 		"${auth_uuid}", s.UUID, "${auth_access_token}", s.Token, "${auth_session}", s.Token,
 		"${auth_xuid}", s.XUID, "${clientid}", "0", "${user_type}", "msa", "${user_properties}", "{}",

@@ -39,7 +39,7 @@ func TestModsAndFabric(t *testing.T) {
 	defer s.Close()
 	base, client = s.URL, s.Client()
 	modrinth, fabricMeta = base, base+"/loader/"
-	if err := addProfile("test", "1.21"); err != nil {
+	if err := addProfile("test", "1.21", ""); err != nil {
 		t.Fatal(err)
 	}
 	p, _ := profile(cfg.Profile)
