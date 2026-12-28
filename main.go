@@ -1,4 +1,4 @@
-// Violet Launcher: a small Minecraft: Java Edition launcher for Windows.
+// Axolotl Launcher: a small Minecraft: Java Edition launcher for Windows.
 package main
 
 import (
@@ -45,6 +45,7 @@ type Config struct {
 	Profiles          []Profile
 	Servers           []Server
 	Client            bool
+	Boost             bool
 	RAM               int
 	Fullscreen        bool
 }
@@ -168,7 +169,7 @@ func main() {
 			}
 			callback <- q
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			fmt.Fprint(w, "<h2>Done. Close this tab and go back to Violet Launcher.</h2>")
+			fmt.Fprint(w, "<h2>Done. Close this tab and go back to Axolotl Launcher.</h2>")
 			return
 		}
 		if r.Host != host {
@@ -228,6 +229,7 @@ func main() {
 		var in struct {
 			Name, Profile, Query, Project, File, Account, Kind, Title, Prefs, Server, Address, Cape string
 			Client                                                                                  bool
+			Boost                                                                                   bool
 
 			Version, ClientID string
 			RAM               int
@@ -247,7 +249,7 @@ func main() {
 			playBedrock()
 		case "/api/client":
 			mu.Lock()
-			cfg.Client = in.Client
+			cfg.Client, cfg.Boost = in.Client, in.Boost
 			mu.Unlock()
 			save()
 		case "/api/server/add":
@@ -345,13 +347,13 @@ func main() {
 			}
 			version, server, id := in.Version, in.Server, p.ID
 			mu.Lock()
-			wantClient := cfg.Client && !modded
+			client, boost := cfg.Client, cfg.Boost
 			mu.Unlock()
 			job(func() error {
 				var skipped []string
-				if wantClient {
+				if !modded && (client || boost) {
 					var err error
-					if id, skipped, err = violetClient(version); err != nil {
+					if id, skipped, err = violetClient(version, client, boost); err != nil {
 						return err
 					}
 				}
@@ -384,7 +386,7 @@ func main() {
 				name = a.Name
 			}
 		}
-		json.NewEncoder(w).Encode(map[string]any{"build": build, "servers": cfg.Servers, "client": cfg.Client, "prefs": cfg.Prefs, "profiles": cfg.Profiles, "profile": cfg.Profile, "status": status, "progress": progress, "busy": busy,
+		json.NewEncoder(w).Encode(map[string]any{"build": build, "servers": cfg.Servers, "client": cfg.Client, "boost": cfg.Boost, "prefs": cfg.Prefs, "profiles": cfg.Profiles, "profile": cfg.Profile, "status": status, "progress": progress, "busy": busy,
 			"needID": builtinClientID == "" && cfg.ClientID == "", "name": name, "accounts": accounts, "account": cfg.Account, "version": cfg.Version, "ram": cfg.RAM, "fullscreen": cfg.Fullscreen})
 	}
 

@@ -26,3 +26,12 @@ func TestClientExtras(t *testing.T) {
 		t.Fatal("join args")
 	}
 }
+
+func TestManagedProfiles(t *testing.T) {
+	a, x := managedProfile(true, false)
+	b, y := managedProfile(false, true)
+	c, z := managedProfile(true, true)
+	if a == b || b == c || a == c || len(z) != len(x)+len(y) || len(boostMods) != len(y) {
+		t.Fatal("profiles mixed up")
+	}
+}

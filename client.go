@@ -1,4 +1,4 @@
-// The optional Violet Client (Java mods, a small Bedrock pack) and the server list.
+// The optional Axolotl Client (Java mods, a small Bedrock pack) and the server list.
 package main
 
 import (
@@ -33,10 +33,24 @@ func addClientMod(p Profile, name string) error {
 	return err
 }
 
-// client finds or makes the Violet Client profile for a version and fills it with its mods.
-func violetClient(version string) (string, []string, error) {
+// client finds or makes the Axolotl Client profile for a version and fills it with its mods.
+// boostMods raise frame rates; krypton tidies up the game's network code.
+var boostMods = []string{"sodium", "lithium", "ferrite-core", "entityculling", "immediatelyfast", "krypton"}
+
+func managedProfile(client, boost bool) (name string, mods []string) {
+	switch {
+	case client && boost:
+		return "Axolotl Client + Boost", append(slices.Clone(boostMods), clientMods...)
+	case boost:
+		return "Axolotl Boost", boostMods
+	}
+	return "Axolotl Client", clientMods
+}
+
+func violetClient(version string, client, boost bool) (string, []string, error) {
+	name, mods := managedProfile(client, boost)
 	mu.Lock()
-	i := slices.IndexFunc(cfg.Profiles, func(p Profile) bool { return p.Client && p.Version == version })
+	i := slices.IndexFunc(cfg.Profiles, func(p Profile) bool { return p.Client && p.Version == version && p.Name == name })
 	var p Profile
 	if i >= 0 {
 		p = cfg.Profiles[i]
@@ -45,16 +59,16 @@ func violetClient(version string) (string, []string, error) {
 	if i < 0 {
 		var loaders []struct{}
 		if err := getJSON(fabricMeta+version, &loaders); err != nil || len(loaders) == 0 {
-			return "", nil, errors.New("the Violet Client needs a version that Fabric supports")
+			return "", nil, errors.New("the client and boost need a version that Fabric supports, turn them off in Settings")
 		}
-		p = Profile{ID: newID(), Name: "Violet Client", Version: version, Client: true}
+		p = Profile{ID: newID(), Name: name, Version: version, Client: true}
 		mu.Lock()
 		cfg.Profiles = append(cfg.Profiles, p)
 		mu.Unlock()
 		save()
 	}
 	var skipped []string
-	for _, name := range clientMods {
+	for _, name := range mods {
 		if err := addClientMod(p, name); err != nil {
 			skipped = append(skipped, name)
 		}
@@ -76,7 +90,7 @@ func bedrockPack() (string, error) {
 	}
 	var icon bytes.Buffer
 	png.Encode(&icon, img)
-	manifest := `{"format_version":2,"header":{"name":"Violet Client","description":"Violet crosshair","uuid":"6f1c1f0e-9a2b-4c55-9b7e-2f0a51c9d101","version":[1,0,0],"min_engine_version":[1,20,0]},"modules":[{"type":"resources","uuid":"6f1c1f0e-9a2b-4c55-9b7e-2f0a51c9d102","version":[1,0,0]}]}`
+	manifest := `{"format_version":2,"header":{"name":"Axolotl Client","description":"Purple crosshair","uuid":"6f1c1f0e-9a2b-4c55-9b7e-2f0a51c9d101","version":[1,0,0],"min_engine_version":[1,20,0]},"modules":[{"type":"resources","uuid":"6f1c1f0e-9a2b-4c55-9b7e-2f0a51c9d102","version":[1,0,0]}]}`
 	var out bytes.Buffer
 	z := zip.NewWriter(&out)
 	for name, data := range map[string][]byte{"manifest.json": []byte(manifest), "pack_icon.png": icon.Bytes(), "textures/ui/cross_hair.png": icon.Bytes()} {
