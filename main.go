@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -185,6 +186,16 @@ func main() {
 			w.Header().Set("Referrer-Policy", "no-referrer")
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			fmt.Fprint(w, strings.ReplaceAll(strings.Replace(page, "__LANGS__", translations(), 1), "__KEY__", key))
+			return
+		}
+		if n, ok := strings.CutPrefix(r.URL.Path, "/panorama/"); ok && r.URL.Query().Get("k") == key {
+			face, err := strconv.Atoi(n)
+			if b := panoramaFace(face); err == nil && b != nil {
+				w.Header().Set("Content-Type", "image/png")
+				w.Write(b)
+			} else {
+				http.NotFound(w, r)
+			}
 			return
 		}
 		if name, ok := strings.CutPrefix(r.URL.Path, "/asset/"); ok && r.URL.Query().Get("k") == key && assets[name] > 0 {
