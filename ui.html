@@ -36,11 +36,16 @@ main{flex:1;min-width:0;position:relative}
 .tabs button.on{background:#7c3aed}
 #results,#have{display:flex;flex-direction:column;gap:8px}
 .item{display:flex;gap:10px;align-items:center;background:#ffffff0a;border-radius:12px;padding:10px 12px;animation:in .3s ease both;transition:background .2s}
-.item:hover{background:#ffffff17}.item img,.noicon{width:56px;height:56px;border-radius:12px;background:#ffffff14;object-fit:cover;flex-shrink:0}
+.item:hover{background:#ffffff17}.item img,.noicon{width:80px;height:80px;border-radius:12px;background:#ffffff14;object-fit:cover;flex-shrink:0}
+.item h3{margin:0;font-size:24px}.item h3 em{font-style:normal;font-size:16px;color:#aaa}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tags i{font-style:normal;background:#ffffff14;border-radius:20px;padding:0 10px;color:#cbc6d6}
+.nums{text-align:end;color:#cbc6d6;white-space:nowrap}.item .nums button{margin-bottom:6px;background:#7c3aed}
+.big{font-size:32px;padding:14px 40px;background:#7c3aed}summary{cursor:pointer}details .line{margin-top:8px}
 .item small{display:block;color:#aaa}
 </style></head><body>
 <nav><button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who">Player</span></button>
 <button class="on" data-page="home">&#9638; <span data-t="Home"></span></button>
+<button data-page="bedrock">&#9635; <span>Bedrock</span></button>
 <button data-page="library">&#9874; <span data-t="Library"></span></button>
 <button id="gear" data-page="settings"><canvas id="cog" width="11" height="11" style="width:22px;height:22px"></canvas><span data-t="Settings"></span></button><small id="build"></small></nav>
 <main>
@@ -53,10 +58,13 @@ main{flex:1;min-width:0;position:relative}
 </section>
 <section class="page" id="library" hidden><div class="card">
 <div class="line tabs"><button class="on" data-kind="mod" data-t="Mods"></button><button data-kind="resourcepack" data-t="Resource packs"></button><button data-kind="shader" data-t="Shaders"></button><button data-kind="modpack" data-t="Modpacks"></button></div>
-<div class="line"><input id="pname" class="grow" maxlength="30" data-p="New profile name"><select id="pver"></select><button id="pnew" data-t="Create profile"></button></div>
-<div class="line"><b class="grow" id="current"></b><button id="pdel" data-t="Remove profile"></button></div>
 <div class="line"><input id="q" class="grow" data-p="Search Modrinth"><button id="find" data-t="Search"></button></div>
+<div class="line"><b class="grow" id="current"></b><button id="pdel" data-t="Remove profile"></button></div>
+<details><summary data-t="New profile"></summary><div class="line"><input id="pname" class="grow" maxlength="30" data-p="New profile name"><select id="pver"></select><button id="pnew" data-t="Create profile"></button></div></details>
 <p id="libstatus"></p><b id="havetitle" data-t="Installed"></b><div id="have"></div><div id="results"></div></div></section>
+<section class="page" id="bedrock" hidden><div class="card"><h2>Minecraft Bedrock</h2>
+<p data-t="Bedrock is installed from the Microsoft Store. You need to own it."></p>
+<div class="line"><button id="bplay" class="big" data-t="Play Bedrock"></button><button id="bstore" data-t="Get it from the Store"></button></div></div></section>
 <section class="page" id="settings" hidden><div class="card">
 <div class="line"><span class="grow" data-t="Language"></span><select id="lang"><option value="en">English</option><option value="ar">&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</option></select></div>
 <div class="line"><span class="grow" data-t="Account"></span><select id="account"></select></div>
@@ -116,7 +124,7 @@ function frame(t){scene(t);requestAnimationFrame(frame)}requestAnimationFrame(fr
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
 
-const AR={'Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
+const AR={'New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
 'New profile name':'اسم البروفايل الجديد','Create profile':'إنشاء بروفايل','Remove profile':'حذف البروفايل','Search Modrinth':'ابحث في Modrinth','Search':'بحث','Installed':'المثبتة','Install':'تثبيت','Remove':'حذف',
 'Language':'اللغة','Account':'الحساب','App ID (one-time setup)':'رقم App ID (مرة واحدة)','Add Microsoft account':'إضافة حساب مايكروسوفت','Remove this account':'حذف هذا الحساب','Memory':'الذاكرة','Game full screen':'اللعبة بملء الشاشة',
 'Music':'الموسيقى','Volume':'الصوت','Choose music':'اختر موسيقى','Choose title picture':'اختر صورة العنوان','Choose background':'اختر خلفية','Remove music':'حذف الموسيقى','Default title':'العنوان الأصلي','Default background':'الخلفية الأصلية',
@@ -161,17 +169,31 @@ $('have').replaceChildren(...list.map(f=>row(f,'',t('Remove'),async()=>{await ap
 async function find(){const k=kind,id=chosen,n=++asked,version=k==='modpack'?$('pver').value:$('ver').value;if(!version)return;
 $('results').textContent=t('Searching...');const r=await api('search',{kind:k,profile:id,version,query:$('q').value}).catch(()=>null);if(n!==asked)return;
 if(!r||!r.ok){$('results').textContent=r?await r.text():'';return}const hits=await r.json()||[];if(n!==asked)return;
-$('results').replaceChildren(...hits.map((h,i)=>{const d=row(h.title,h.description,t('Install'),()=>{if(needsProfile()){alert(t('Choose or create a profile first.'));return}
-api('install',{kind:k,profile:id,version,project:h.project_id,title:h.title})});
-let img=document.createElement(h.icon_url?'img':'span');if(h.icon_url){img.src=h.icon_url;img.alt='';img.loading='lazy'}else img.className='noicon';
-d.prepend(img);d.style.animationDelay=i*30+'ms';return d}));
+$('results').replaceChildren(...hits.map((h,i)=>card(h,i,()=>{if(needsProfile()){alert(t('Choose or create a profile first.'));return}
+api('install',{kind:k,profile:id,version,project:h.project_id,title:h.title})})));
 if(!hits.length)$('results').textContent=t('Nothing found.')}
+const short=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n||0);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+function card(h,i,click){const d=el('div','item'),img=el(h.icon_url?'img':'span',h.icon_url?'':'noicon');if(h.icon_url){img.src=h.icon_url;img.alt='';img.loading='lazy'}
+const mid=el('div','grow');mid.dir='ltr';const title=el('h3','',h.title+' ');title.append(el('em','',h.author?'by '+h.author:''));
+const tags=el('div','tags');for(const c of (h.categories||[]).slice(0,4))tags.append(el('i','',c));mid.append(title,el('div','',h.description),tags);
+const side=el('div','nums'),b=el('button','',t('Install'));b.onclick=click;side.append(b,el('div','','\u2193 '+short(h.downloads)),el('div','','\u2665 '+short(h.follows)));
+d.append(img,mid,side);d.style.animationDelay=i*30+'ms';return d}
 function page(n){all('.page').forEach(p=>p.hidden=p.id!==n);all('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===n))}
 all('nav [data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.dataset.page==='library'){installed();find()}});$('profile').onclick=()=>page('settings');
 all('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;all('[data-kind]').forEach(x=>x.classList.toggle('on',x===b));$('results').replaceChildren();$('have').replaceChildren();$('q').value='';installed();find()});
 for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
 function picture(name,show){const i=new Image();i.onload=()=>show(i.src);i.onerror=()=>show('');i.src='/asset/'+name+'?k='+K+'&t='+Date.now()}
-function assets(){picture('background',u=>{if(u)$('bg').src=u;$('bg').hidden=!u;$('scene').hidden=!!u});$('song').src='/asset/music?k='+K+'&t='+Date.now();playMusic()}
+function assets(){picture('background',u=>{if(u)$('bg').src=u;$('bg').hidden=!u;$('scene').hidden=!!u});const url='/asset/music?k='+K+'&t='+Date.now();
+fetch(url,{method:'HEAD'}).then(r=>{$('song').src=r.ok?url:tune();playMusic()})}
+function tune(){const rate=22050,step=.24,lead=[72,0,76,79,0,76,74,0,69,0,72,76,0,74,72,0,77,0,81,79,0,76,72,0,74,76,79,0,74,0,0,0],bass=[48,45,53,43];
+const n=Math.round(rate*step*lead.length),data=new Int16Array(n),hz=m=>440*2**((m-69)/12);
+const add=(at,len,f,vol,sq)=>{const a=Math.round(at*rate),b=Math.round(len*rate);for(let i=0;i<b&&a+i<n;i++){const x=(i*f/rate)%1,w=sq?(x<.25?1:-.33):Math.abs(x*4-2)-1;
+data[a+i]+=w*vol*Math.min(1,i/200)*(1-i/b)*32767}};
+lead.forEach((m,i)=>{if(m)add(i*step,step*1.8,hz(m),.16,true)});bass.forEach((m,i)=>{for(let j=0;j<8;j+=2)add((i*8+j)*step,step*2,hz(j%4?m+7:m),.3,false)});
+const h=new DataView(new ArrayBuffer(44)),w=(o,s)=>[...s].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));
+w(0,'RIFF');h.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,rate,true);h.setUint32(28,rate*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,'data');h.setUint32(40,n*2,true);
+return URL.createObjectURL(new Blob([h,data],{type:'audio/wav'}))}
 let picking='';const upload=async(name,body)=>{const r=await fetch('/api/asset/'+name,{method:'POST',headers:{'X-Key':K},body});if(!r.ok)alert(t('File not accepted.'));assets()};
 all('[data-pick]').forEach(b=>b.onclick=()=>{picking=b.dataset.pick;$('file').accept=picking==='music'?'audio/mpeg,audio/ogg':'image/png,image/jpeg';$('file').click()});
 all('[data-clear]').forEach(b=>b.onclick=()=>upload(b.dataset.clear,''));
@@ -179,7 +201,7 @@ $('file').onchange=()=>{if($('file').files[0])upload(picking,$('file').files[0])
 $('lang').onchange=()=>{prefs.lang=$('lang').value;savePrefs();translate()};
 $('music').onchange=()=>{prefs.music=$('music').checked;savePrefs();playMusic()};
 $('vol').oninput=()=>{prefs.vol=+$('vol').value;playMusic()};$('vol').onchange=savePrefs;
-document.addEventListener('pointerdown',playMusic,{once:true});
+document.addEventListener('pointerdown',playMusic);$('bplay').onclick=()=>api('bedrock');$('bstore').onclick=()=>api('bedrock/store');
 $('play').onclick=()=>api('play',{version:$('ver').value,ram:+$('ram').value,fullscreen:$('full').checked,profile:chosen});
 $('login').onclick=()=>api('login',{clientID:$('cid').value});$('logout').onclick=()=>api('logout');
 $('account').onchange=()=>api('account/select',{account:$('account').value});$('folder').onclick=()=>api('folder',{profile:chosen});

@@ -173,10 +173,14 @@ func modrinthJSON(path string, q url.Values, out any) error {
 }
 
 type hit struct {
-	ID          string `json:"project_id"`
-	Title       string `json:"title"`
-	Description string `json:"description"`
-	Icon        string `json:"icon_url"`
+	ID          string   `json:"project_id"`
+	Title       string   `json:"title"`
+	Description string   `json:"description"`
+	Icon        string   `json:"icon_url"`
+	Author      string   `json:"author"`
+	Downloads   int      `json:"downloads"`
+	Follows     int      `json:"follows"`
+	Categories  []string `json:"categories"`
 }
 
 func search(kind, query, game string) ([]hit, error) {

@@ -183,7 +183,7 @@ func main() {
 				http.Error(w, "forbidden", 403)
 				return
 			}
-			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data: https://cdn.modrinth.com; font-src 'self'; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data: https://cdn.modrinth.com; font-src 'self'; media-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
 			w.Header().Set("Referrer-Policy", "no-referrer")
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			fmt.Fprint(w, strings.ReplaceAll(page, "__KEY__", key))
@@ -241,6 +241,10 @@ func main() {
 			}
 			json.NewEncoder(w).Encode(v)
 			return
+		case "/api/bedrock":
+			browse("minecraft://")
+		case "/api/bedrock/store":
+			browse("ms-windows-store://pdp/?productid=9NBLGGH2JHXJ")
 		case "/api/prefs":
 			mu.Lock()
 			cfg.Prefs = in.Prefs
