@@ -284,6 +284,9 @@ func main() {
 			return
 		case "/api/skins/delete":
 			os.Remove(skinFile(in.Name))
+		case "/api/skins/game":
+			json.NewEncoder(w).Encode(gameSkins())
+			return
 		case "/api/skins":
 			json.NewEncoder(w).Encode(savedSkins())
 			return
