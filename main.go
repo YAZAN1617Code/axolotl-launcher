@@ -23,6 +23,9 @@ import (
 //go:embed ui.html
 var page string
 
+//go:embed icon.png
+var icon []byte
+
 //go:embed logo.png
 var logo []byte
 
@@ -185,6 +188,11 @@ func main() {
 		}
 		if name, ok := strings.CutPrefix(r.URL.Path, "/asset/"); ok && r.URL.Query().Get("k") == key && assets[name] > 0 {
 			http.ServeFile(w, r, filepath.Join(root(), name))
+			return
+		}
+		if r.URL.Path == "/icon.png" && r.URL.Query().Get("k") == key {
+			w.Header().Set("Content-Type", "image/png")
+			w.Write(icon)
 			return
 		}
 		if r.URL.Path == "/logo.png" && r.URL.Query().Get("k") == key {
