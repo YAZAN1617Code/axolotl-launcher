@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"os"
@@ -176,7 +177,7 @@ func main() {
 				http.Error(w, "forbidden", 403)
 				return
 			}
-			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data: https://cdn.modrinth.com; font-src 'self'; media-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; img-src 'self' data: blob: https://cdn.modrinth.com https://textures.minecraft.net; font-src 'self'; media-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'")
 			w.Header().Set("Referrer-Policy", "no-referrer")
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			fmt.Fprint(w, strings.ReplaceAll(page, "__KEY__", key))
@@ -203,9 +204,22 @@ func main() {
 		mu.Lock()
 		lastSeen = time.Now()
 		mu.Unlock()
+		if r.URL.Path == "/api/skin" {
+			data, err := io.ReadAll(io.LimitReader(r.Body, 200<<10+1))
+			if err == nil {
+				var t string
+				if t, err = token(); err == nil {
+					err = setSkin(t, r.URL.Query().Get("variant"), data)
+				}
+			}
+			if err != nil {
+				http.Error(w, err.Error(), 400)
+			}
+			return
+		}
 		var in struct {
-			Name, Profile, Query, Project, File, Account, Kind, Title, Prefs, Server, Address string
-			Client                                                                            bool
+			Name, Profile, Query, Project, File, Account, Kind, Title, Prefs, Server, Address, Cape string
+			Client                                                                                  bool
 
 			Version, ClientID string
 			RAM               int
@@ -233,6 +247,27 @@ func main() {
 				http.Error(w, err.Error(), 400)
 				return
 			}
+		case "/api/capes", "/api/cape":
+			t, err := token()
+			if err == nil && r.URL.Path == "/api/cape" {
+				err = setCape(t, in.Cape)
+			}
+			var list []Cape
+			if err == nil {
+				list, err = capes(t)
+			}
+			if err != nil {
+				http.Error(w, err.Error(), 400)
+				return
+			}
+			json.NewEncoder(w).Encode(list)
+			return
+		case "/api/namemc":
+			page := "minecraft-servers"
+			if in.Kind == "skins" {
+				page = "minecraft-skins"
+			}
+			browse("https://namemc.com/" + page)
 		case "/api/server/remove":
 			removeServer(in.Address)
 		case "/api/bedrock/store":

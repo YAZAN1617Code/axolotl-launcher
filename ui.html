@@ -57,6 +57,7 @@ main{flex:1;min-width:0;position:relative}
 <button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who">Player</span></button>
 <button class="on" data-page="home">&#9638; <span data-t="Home"></span></button>
 <button data-page="library">&#9874; <span data-t="Library"></span></button>
+<button data-page="skins">&#9787; <span data-t="Skins &amp; capes"></span></button>
 <button id="gear" data-page="settings"><canvas id="cog" width="11" height="11" style="width:22px;height:22px"></canvas><span data-t="Settings"></span></button><small id="build"></small></nav>
 <main>
 <section class="page" id="home">
@@ -69,12 +70,19 @@ main{flex:1;min-width:0;position:relative}
 </section>
 <section class="page" id="library" hidden><div class="card">
 <div class="line tabs"><button class="on" data-kind="mod" data-t="Mods"></button><button data-kind="resourcepack" data-t="Resource packs"></button><button data-kind="shader" data-t="Shaders"></button><button data-kind="modpack" data-t="Modpacks"></button><button data-kind="servers" data-t="Servers"></button></div>
-<div id="servers" hidden><div class="line"><input id="sname" data-p="Server name" maxlength="40"><input id="saddr" class="grow" data-p="Server address"><button id="sadd" data-t="Add"></button></div><div id="slist"></div></div>
+<div id="servers" hidden><div class="line"><input id="sname" data-p="Server name" maxlength="40"><input id="saddr" class="grow" data-p="Server address"><button id="sadd" data-t="Add"></button></div><div class="line"><button id="morewebs" data-t="More servers on NameMC"></button></div><div id="slist"></div></div>
 <div id="content">
 <div class="line"><input id="q" class="grow" data-p="Search Modrinth"><button id="find" data-t="Search"></button></div>
 <div class="line"><b class="grow" id="current"></b><button id="pdel" data-t="Remove profile"></button></div>
 <details><summary data-t="New profile"></summary><div class="line"><input id="pname" class="grow" maxlength="30" data-p="New profile name"><select id="pver"></select><button id="pnew" data-t="Create profile"></button></div></details>
 <p id="libstatus"></p><b id="havetitle" data-t="Installed"></b><div id="have"></div><div id="results"></div></div></div></section>
+<section class="page" id="skins" hidden><div class="card">
+<p id="skinmsg"></p>
+<div class="line"><canvas id="doll" width="16" height="32" style="width:128px;height:256px" hidden></canvas>
+<div class="grow"><div class="line"><button id="skinpick" data-t="Choose a skin file"></button><select id="variant"><option value="classic">Classic</option><option value="slim">Slim</option></select><button id="skinuse" data-t="Use this skin" disabled></button></div>
+<div class="line"><button id="skinweb" data-t="Find skins on NameMC"></button></div></div></div>
+<input type="file" id="skinfile" accept="image/png" hidden>
+<b data-t="Your capes"></b><div id="capes" class="line"></div></div></section>
 <section class="page" id="settings" hidden><div class="card">
 <div class="line"><span class="grow" data-t="Language"></span><select id="lang"><option value="en">English</option><option value="ar">&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</option></select></div>
 <div class="line"><span class="grow" data-t="Account"></span><select id="account"></select></div>
@@ -133,7 +141,7 @@ function frame(t){scene(t);requestAnimationFrame(frame)}requestAnimationFrame(fr
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
 
-const AR={'Add the Violet Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
+const AR={'Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Violet Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
 'New profile name':'اسم البروفايل الجديد','Create profile':'إنشاء بروفايل','Remove profile':'حذف البروفايل','Search Modrinth':'ابحث في Modrinth','Search':'بحث','Installed':'المثبتة','Install':'تثبيت','Remove':'حذف',
 'Language':'اللغة','Account':'الحساب','App ID (one-time setup)':'رقم App ID (مرة واحدة)','Add Microsoft account':'إضافة حساب مايكروسوفت','Remove this account':'حذف هذا الحساب','Memory':'الذاكرة','Game full screen':'اللعبة بملء الشاشة',
 'Music':'الموسيقى','Volume':'الصوت','Choose music':'اختر موسيقى','Choose title picture':'اختر صورة العنوان','Choose background':'اختر خلفية','Remove music':'حذف الموسيقى','Default title':'العنوان الأصلي','Default background':'الخلفية الأصلية',
@@ -163,7 +171,10 @@ $('lang').value=prefs.lang;$('music').checked=prefs.music;$('vol').value=prefs.v
 if(wasBusy&&!s.busy)installed();wasBusy=s.busy;playMusic()}
 let listed='';
 function servers(s){const sig=JSON.stringify(s.servers);if(sig===listed)return;listed=sig;
-$('slist').replaceChildren(...(s.servers||[]).map(v=>{const d=row(v.Name,v.Address,t('Join'),()=>{page('home');launch(v.Address)});const x=document.createElement('button');x.textContent=t('Remove');x.onclick=()=>api('server/remove',{address:v.Address});d.append(x);return d}))}
+const mine=s.servers||[],have=new Set(mine.map(v=>v.Address));
+const make=(v,own)=>{const d=row(v.Name,v.Address,t('Join'),()=>{page('home');launch(v.Address)});if(own){const x=document.createElement('button');x.textContent=t('Remove');x.onclick=()=>api('server/remove',{address:v.Address});d.append(x)}return d};
+$('slist').replaceChildren(...mine.map(v=>make(v,true)),...POPULAR.filter(p=>!have.has(p[1])).map(p=>make({Name:p[0],Address:p[1]},false)))}
+const POPULAR=[['Hypixel','mc.hypixel.net'],['CubeCraft','play.cubecraft.net'],['DonutSMP','donutsmp.net'],['Wynncraft','play.wynncraft.com'],['MCC Island','play.mccisland.net'],['ManaCube','play.manacube.com'],['Minemen Club','minemen.club'],['2b2t','2b2t.org']];
 function launch(server){return api('play',{version:$('ver').value,ram:+$('ram').value,fullscreen:$('full').checked,profile:chosen,server})}
 function accounts(s){const sig=JSON.stringify([s.accounts,s.account]);if(sig===people)return;people=sig;
 $('account').length=0;$('account').add(new Option(t('No account (free demo)'),''));for(const a of s.accounts)$('account').add(new Option(a.name,a.id));$('account').value=s.account}
@@ -195,10 +206,10 @@ const side=el('div','nums'),b=el('button','',t('Install'));b.onclick=click;side.
 d.append(img,mid,side);d.style.animationDelay=i*30+'ms';return d}
 let edition='java';
 function pick(e){edition=e;const bed=e==='bedrock';$('edition').hidden=!bed;$('javaver').hidden=bed;$('bstore').hidden=!bed;if(state.status)show(state);all('[data-edition]').forEach(b=>b.classList.toggle('on',b.dataset.edition===e));
-document.querySelector('[data-page=library]').hidden=e!=='java';page('home')}
+document.querySelector('[data-page=library]').hidden=document.querySelector('[data-page=skins]').hidden=e!=='java';page('home')}
 function page(n){all('.page').forEach(p=>p.hidden=p.id!==n);all('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===n))}
 all('[data-edition]').forEach(b=>b.onclick=()=>pick(b.dataset.edition));
-all('nav [data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.dataset.page==='library'){installed();find()}});$('profile').onclick=()=>page('settings');
+all('nav [data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.dataset.page==='library'){installed();find()}if(b.dataset.page==='skins')wardrobe()});$('profile').onclick=()=>page('settings');
 all('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;$('servers').hidden=kind!=='servers';$('content').hidden=kind==='servers';all('[data-kind]').forEach(x=>x.classList.toggle('on',x===b));$('results').replaceChildren();$('have').replaceChildren();$('q').value='';installed();find()});
 for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
 function picture(name,show){const i=new Image();i.onload=()=>show(i.src);i.onerror=()=>show('');i.src='/asset/'+name+'?k='+K+'&t='+Date.now()}
@@ -230,6 +241,22 @@ const sp=$('sparks'),pen=sp.getContext('2d'),dots=Array.from({length:35},()=>({x
 function sparkle(now){if(sp.width!==innerWidth||sp.height!==innerHeight){sp.width=innerWidth;sp.height=innerHeight}pen.clearRect(0,0,sp.width,sp.height);
 for(const d of dots){d.y-=d.v;if(d.y<0){d.y=1;d.x=Math.random()}pen.globalAlpha=.15+.25*(1+Math.sin(now/700+d.p))/2;pen.fillStyle='#d8b4fe';
 pen.fillRect((d.x+Math.sin(now/2000+d.p)*.01)*sp.width,d.y*sp.height,d.s,d.s)}requestAnimationFrame(sparkle)}requestAnimationFrame(sparkle);
+let skin=null;
+function doll(img){const c=$('doll').getContext('2d'),slim=$('variant').value==='slim',a=slim?3:4,old=img.height===32;c.imageSmoothingEnabled=false;c.clearRect(0,0,16,32);
+const d=(sx,sy,w,h,x,y)=>c.drawImage(img,sx,sy,w,h,x,y,w,h);d(8,8,8,8,4,0);d(40,8,8,8,4,0);d(20,20,8,12,4,8);d(44,20,a,12,4-a,8);
+d(old?44:36,old?20:52,a,12,12,8);d(4,20,4,12,4,20);d(old?4:20,old?20:52,4,12,8,20);$('doll').hidden=false}
+let preview=null;
+function showCapes(list){const none=document.createElement('button');none.textContent=t('No cape');none.onclick=()=>cape('');
+$('capes').replaceChildren(none,...list.map(c=>{const b=document.createElement('button'),v=document.createElement('canvas'),g=v.getContext('2d'),img=new Image();v.width=10;v.height=16;v.style.cssText='width:40px;height:64px;display:block;margin:auto';
+img.onload=()=>g.drawImage(img,1,1,10,16,0,0,10,16);img.src=c.URL;b.append(v,c.Alias+(c.State==='ACTIVE'?' \u2713':''));b.onclick=()=>cape(c.ID);return b}))}
+async function cape(id){const r=await api('cape',{cape:id});if(r.ok)showCapes(await r.json()||[]);else $('skinmsg').textContent=await r.text()}
+async function wardrobe(){$('capes').replaceChildren();if(!state.account){$('skinmsg').textContent=t('Sign in to change your skin or cape.');return}
+$('skinmsg').textContent='';const r=await api('capes');if(r.ok)showCapes(await r.json()||[]);else $('skinmsg').textContent=await r.text()}
+$('skinpick').onclick=()=>$('skinfile').click();$('skinweb').onclick=()=>api('namemc',{kind:'skins'});$('morewebs').onclick=()=>api('namemc',{kind:'servers'});
+$('variant').onchange=()=>{if(preview)doll(preview)};
+$('skinfile').onchange=()=>{const f=$('skinfile').files[0];$('skinfile').value='';if(!f)return;const img=new Image();img.onload=()=>{if(img.width!==64||(img.height!==64&&img.height!==32)){$('skinmsg').textContent=t('A skin must be a 64x64 PNG.');return}
+skin=f;preview=img;doll(img);$('skinuse').disabled=false};img.src=URL.createObjectURL(f)};
+$('skinuse').onclick=async()=>{const r=await fetch('/api/skin?variant='+$('variant').value,{method:'POST',headers:{'X-Key':K},body:skin});$('skinmsg').textContent=r.ok?t('Skin changed.'):await r.text()};
 async function tick(){try{show(await(await api('state')).json())}catch(e){$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,800)}
 async function versions(){const r=await api('versions').catch(()=>null);if(!r||!r.ok){setTimeout(versions,5000);return}
 const list=await r.json();$('ver').length=0;$('pver').length=0;for(const v of list){$('ver').add(new Option(v.ID,v.ID));$('pver').add(new Option(v.ID,v.ID))}
