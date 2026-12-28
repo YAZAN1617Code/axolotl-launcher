@@ -75,8 +75,17 @@ body.low{background:#171218}
 .tile canvas{width:64px;height:128px}
 #welcome{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;background:#000c}
 #welcome .card{flex:0 1 460px;max-height:90vh;text-align:center;gap:16px}#welcome h2{margin:0;font-size:32px}#welcome label{text-align:start}
+body{padding-inline-start:86px}
+nav{position:fixed;z-index:8;top:10px;inset-inline-start:10px;width:66px;height:66px;overflow:hidden;background:#221e2df2;transition:width .4s cubic-bezier(.22,1,.36,1),height .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+nav.open{width:220px;height:calc(100vh - 20px);box-shadow:0 14px 40px #000b}
+nav>*{flex-shrink:0;white-space:nowrap}
+nav>:not(#burger){opacity:0;visibility:hidden;translate:0 -10px;transition:opacity .2s,translate .2s,visibility 0s .2s,transform .15s,background .2s}
+nav.open>:not(#burger){opacity:1;visibility:visible;translate:0 0;transition:opacity .35s .1s,translate .35s .1s,transform .15s,background .2s}
+#burger{padding:0;width:44px;height:44px;background:none;justify-content:center}#burger img{width:44px;height:44px;transition:rotate .4s cubic-bezier(.22,1,.36,1)}
+nav.open #burger img{rotate:360deg}#gear{margin-top:auto}
+body.low nav{transition:none}
 </style></head><body><div id="intro"><img src="/logo.png?k=__KEY__" alt=""></div>
-<nav>
+<nav><button id="burger" aria-label="Menu" aria-expanded="false"><img src="/icon.png?k=__KEY__" alt=""></button>
 <button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who">Player</span></button>
 <button class="on" data-page="home">&#9638; <span data-t="Home"></span></button>
 <button data-page="library">&#9874; <span data-t="Library"></span></button>
@@ -247,17 +256,23 @@ function pick(e){edition=e;const bed=e==='bedrock';$('edition').hidden=!bed;$('j
 document.querySelector('[data-page=library]').hidden=document.querySelector('[data-page=skins]').hidden=e!=='java';page('home')}
 function page(n){all('.page').forEach(p=>p.hidden=p.id!==n);all('nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===n))}
 all('[data-edition]').forEach(b=>b.onclick=()=>pick(b.dataset.edition));
+const menu=open=>{document.querySelector('nav').classList.toggle('open',open);$('burger').setAttribute('aria-expanded',open)};
+$('burger').onclick=()=>menu(!document.querySelector('nav').classList.contains('open'));
+addEventListener('pointerdown',e=>{if(!e.target.closest('nav'))menu(false)});addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('click',e=>{if(e.target.closest('nav [data-page]'))menu(false)});
 all('nav [data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.dataset.page==='library'){installed();find()}if(b.dataset.page==='skins')wardrobe()});$('profile').onclick=()=>page('settings');
 all('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;$('servers').hidden=kind!=='servers';$('content').hidden=kind==='servers';all('[data-kind]').forEach(x=>x.classList.toggle('on',x===b));$('results').replaceChildren();$('have').replaceChildren();$('q').value='';installed();find()});
 for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
 function picture(name,show){const i=new Image();i.onload=()=>show(i.src);i.onerror=()=>show('');i.src='/asset/'+name+'?k='+K+'&t='+Date.now()}
-function assets(){picture('background',u=>{if(u)$('bg').src=u;$('bg').hidden=!u;$('scene').hidden=!!u});const url='/asset/music?k='+K+'&t='+Date.now();
-fetch(url,{method:'HEAD'}).then(r=>{$('song').src=r.ok?url:tune();playMusic()})}
-function tune(){const rate=22050,step=.24,lead=[72,0,76,79,0,76,74,0,69,0,72,76,0,74,72,0,77,0,81,79,0,76,72,0,74,76,79,0,74,0,0,0],bass=[48,45,53,43];
-const n=Math.round(rate*step*lead.length),data=new Int16Array(n),hz=m=>440*2**((m-69)/12);
-const add=(at,len,f,vol,sq)=>{const a=Math.round(at*rate),b=Math.round(len*rate);for(let i=0;i<b&&a+i<n;i++){const x=(i*f/rate)%1,w=sq?(x<.25?1:-.33):Math.abs(x*4-2)-1;
-data[a+i]+=w*vol*Math.min(1,i/200)*(1-i/b)*32767}};
-lead.forEach((m,i)=>{if(m)add(i*step,step*1.8,hz(m),.16,true)});bass.forEach((m,i)=>{for(let j=0;j<8;j+=2)add((i*8+j)*step,step*2,hz(j%4?m+7:m),.3,false)});
+function assets(){picture('background',u=>{if(u)$('bg').src=u;$('bg').hidden=!u;$('scene').hidden=!!u});$('song').src=tune();playMusic()}
+function tune(){const rate=22050,beat=.42,chords=[[48,64,67,71,76],[45,60,64,67,72],[41,60,64,69,72],[43,59,62,67,74],[50,62,65,69,72],[52,64,67,71,74],[41,60,65,69,72],[43,59,62,67,71]],order=[1,3,2,4,3,2,1,2];
+const n=Math.round(rate*beat*8*chords.length),data=new Int16Array(n),mix=new Float32Array(n),hz=m=>440*2**((m-69)/12);
+// a note that rings past the end continues at the start, so the loop has no gap
+const add=(at,len,f,vol,rise,fall)=>{const a=Math.round(at*rate),b=Math.round(len*rate);for(let i=0;i<b;i++){const x=2*Math.PI*f*i/rate,env=Math.min(1,i/(rise*rate))*(fall?Math.exp(-i/(fall*rate)):1)*Math.min(1,(b-i)/(.3*rate));
+mix[(a+i)%n]+=(Math.sin(x)+.25*Math.sin(2*x))*vol*env}};
+chords.forEach((c,bar)=>{const start=bar*8*beat;add(start,8*beat+.6,hz(c[0]),.16,.5,0);for(const m of c.slice(1,4))add(start,8*beat+.6,hz(m),.045,1.2,0);
+order.forEach((k,step)=>{add(start+step*beat,1.6,hz(c[k]+12),.11,.008,.45);if(step%4===2)add(start+step*beat+beat*.75,1.2,hz(c[k]+19),.04,.008,.3)})});
+for(let i=0;i<n;i++)data[i]=Math.max(-1,Math.min(1,mix[i]))*32767;
 const h=new DataView(new ArrayBuffer(44)),w=(o,s)=>[...s].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));
 w(0,'RIFF');h.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,rate,true);h.setUint32(28,rate*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,'data');h.setUint32(40,n*2,true);
 return URL.createObjectURL(new Blob([h,data],{type:'audio/wav'}))}
@@ -273,11 +288,12 @@ $('vol').oninput=()=>{prefs.vol=+$('vol').value;playMusic()};$('vol').onchange=s
 document.addEventListener('pointerdown',playMusic);$('bstore').onclick=()=>api('bedrock/store');
 $('play').onclick=()=>edition==='bedrock'?api('bedrock'):launch('');
 $('client').onchange=$('boost').onchange=()=>api('client',{client:$('client').checked,boost:$('boost').checked});
-// short blocky sounds made on the spot, no sound files
-const SOUNDS={click:[[520,.05]],page:[[440,.05],[660,.06]],play:[[392,.08],[523,.08],[784,.16]],done:[[660,.08],[880,.14]],bad:[[220,.12],[160,.2]]};let audio=null;
+// soft bubble sounds made on the spot: [from Hz, to Hz, seconds]
+const SOUNDS={click:[[380,760,.08]],page:[[300,620,.09],[520,900,.09]],play:[[262,523,.14],[392,784,.14],[523,1046,.3]],done:[[660,880,.12],[880,1320,.22]],bad:[[330,180,.18],[240,120,.3]]};let audio=null;
 function sfx(name){if(!prefs.sfx||!prefs.sfxvol)return;audio=audio||new AudioContext();audio.resume();let at=audio.currentTime;
-for(const[f,len] of SOUNDS[name]){const o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(prefs.sfxvol/100*.18,at);g.gain.exponentialRampToValueAtTime(.001,at+len);
-o.connect(g).connect(audio.destination);o.start(at);o.stop(at+len);at+=len*.8}}
+for(const[from,to,len] of SOUNDS[name]){const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(from,at);o.frequency.exponentialRampToValueAtTime(to,at+len);
+g.gain.setValueAtTime(.001,at);g.gain.linearRampToValueAtTime(prefs.sfxvol/100*.4,at+.008);g.gain.exponentialRampToValueAtTime(.001,at+len);
+o.connect(g).connect(audio.destination);o.start(at);o.stop(at+len);at+=len*.7}}
 addEventListener('click',e=>{const b=e.target.closest('button,summary,input[type=checkbox]');if(b&&!b.disabled)sfx(b.id==='play'?'play':b.closest('nav,.tabs,.editions')?'page':'click')},true);
 $('sfx').onchange=()=>{prefs.sfx=$('sfx').checked;savePrefs();sfx('done')};
 $('sfxvol').oninput=()=>prefs.sfxvol=+$('sfxvol').value;$('sfxvol').onchange=()=>{savePrefs();sfx('done')};
