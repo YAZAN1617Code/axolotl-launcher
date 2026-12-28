@@ -145,7 +145,7 @@ function translate(){document.documentElement.dir=prefs.lang==='ar'?'rtl':'ltr';
 all('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));all('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));known=people='';if(state.status)show(state)}
 function savePrefs(){api('prefs',{prefs:JSON.stringify(prefs)})}
 function playMusic(){const s=$('song');s.volume=prefs.vol/100;if(prefs.music&&state.status!=='Minecraft is running')s.play().catch(()=>{});else s.pause()}
-function show(s){state=s;$('status').textContent=$('libstatus').textContent=tStatus(s.status);$('fill').style.width=s.progress*100+'%';$('build').textContent='v'+s.build;
+function show(s){state=s;$('status').textContent=$('libstatus').textContent=tStatus(s.status);$('fill').style.width=s.progress*100+'%';$('build').textContent='0.8 BETA';
 $('who').textContent=s.name||t('Player');$('play').textContent=t(s.name?'PLAY':'PLAY DEMO');
 accounts(s);profiles(s);$('play').disabled=s.busy||(!chosen&&!$('ver').value);$('login').disabled=$('account').disabled=s.busy;$('cid').hidden=!s.needID;$('logout').hidden=!s.account;
 if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen;if(s.prefs){try{Object.assign(prefs,JSON.parse(s.prefs))}catch(e){}}
