@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "axolotlclient_hud",
+  "version": "1.0.0",
+  "name": "Axolotl Client",
+  "description": "FPS, CPS, keystrokes and coordinates on screen. Right Shift opens the menu.",
+  "authors": ["Axolotl Launcher"],
+  "environment": "client",
+  "mixins": ["axolotl.mixins.json"],
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "1.21.11", "java": ">=21" }
+}

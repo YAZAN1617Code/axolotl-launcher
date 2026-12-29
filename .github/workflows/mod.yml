@@ -1,0 +1,35 @@
+# Builds the Axolotl Client mod and saves the result on this branch.
+name: build mod
+on:
+  push:
+    branches: [mod]
+    paths: ['mod/**', '.github/workflows/mod.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.4'
+      - name: build
+        working-directory: mod
+        run: |
+          set -o pipefail
+          mkdir -p out
+          if gradle build --stacktrace 2>&1 | tee out/log.txt; then
+            cp build/libs/axolotl-client-1.0.0.jar out/
+          fi
+      - name: save the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f mod/out
+          git commit -m "Built mod"
+          git push
