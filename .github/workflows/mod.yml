@@ -31,7 +31,7 @@ jobs:
         run: |
           : > out/api.txt
           for jar in $(find . "$HOME/.gradle/caches/fabric-loom" -name '*minecraft*.jar' | grep -iv sources); do
-            for c in net.minecraft.client.renderer.ItemInHandRenderer net.minecraft.client.renderer.GameRenderer net.minecraft.client.gui.Gui; do
+            for c in net.minecraft.client.renderer.ItemInHandRenderer net.minecraft.client.renderer.GameRenderer net.minecraft.client.gui.Gui net.minecraft.client.renderer.ScreenEffectRenderer net.minecraft.client.Minecraft net.minecraft.client.gui.screens.TitleScreen; do
               unzip -l "$jar" | grep -q "$(echo $c | tr . /).class" || continue
               echo "== $c in $(basename $jar)" >> out/api.txt
               javap -p -s -classpath "$jar" $c | grep -A1 -E " (renderArmWithItem|getFov|render)\(" >> out/api.txt || true

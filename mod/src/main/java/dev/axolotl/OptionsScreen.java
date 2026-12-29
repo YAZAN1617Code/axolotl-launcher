@@ -33,6 +33,9 @@ public class OptionsScreen extends Screen {
 		} else if (module == Module.ZOOM) {
 			option(() -> "Zoom: " + Settings.number("zoom.power", 4) + "x",
 					() -> Settings.set("zoom.power", Settings.number("zoom.power", 4) >= 8 ? 2 : Settings.number("zoom.power", 4) * 2));
+		} else if (module == Module.LOWFIRE) {
+			option(() -> "Lower by: " + Settings.number("lowfire.height", 2),
+					() -> Settings.set("lowfire.height", Settings.number("lowfire.height", 2) % 3 + 1));
 		} else if (module == Module.BOOST) {
 			for (int i = 0; i < Booster.PARTS.length; i++) {
 				String part = Booster.PARTS[i], name = Booster.NAMES[i];

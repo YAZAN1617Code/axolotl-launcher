@@ -4,17 +4,20 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /** A card for every module, opened with Right Shift. */
 public class MenuScreen extends Screen {
-	private static final int CARD_W = 118, CARD_H = 62, GAP = 6;
+	private static final int CARD_W = 74, CARD_H = 66, GAP = 6;
 
 	public MenuScreen() {
 		super(Component.literal("Axolotl Client"));
 	}
 
 	private int columns() {
-		return Math.max(2, Math.min(4, (width - 20) / (CARD_W + GAP)));
+		return Math.max(2, Math.min(5, (width - 20) / (CARD_W + GAP)));
 	}
 
 	private int rows() {
@@ -37,9 +40,9 @@ public class MenuScreen extends Screen {
 			addRenderableWidget(Button.builder(state(m), button -> {
 				m.toggle();
 				button.setMessage(state(m));
-			}).bounds(x + 6, y + CARD_H - 22, CARD_W - 40, 18).build());
+			}).bounds(x + 4, y + CARD_H - 22, CARD_W - 30, 18).build());
 			addRenderableWidget(Button.builder(Component.literal("..."), button -> minecraft.setScreen(new OptionsScreen(m)))
-					.bounds(x + CARD_W - 30, y + CARD_H - 22, 24, 18).build());
+					.bounds(x + CARD_W - 24, y + CARD_H - 22, 20, 18).build());
 		}
 		int y = top() + rows() * (CARD_H + GAP) + 2;
 		addRenderableWidget(Button.builder(Component.literal("Move HUD"), button -> minecraft.setScreen(new MoveScreen()))
@@ -61,17 +64,36 @@ public class MenuScreen extends Screen {
 			g.fill(x, y, x + CARD_W, y + 2, m.on() ? 0xFFF0B4DC : 0xFF4A4458);
 		}
 		super.render(g, mouseX, mouseY, delta);
-		g.drawCenteredString(font, "§lAXOLOTL CLIENT", width / 2, top() - 16, 0xFFF0B4DC);
+		String header = "§lAXOLOTL CLIENT";
 		for (Module m : Module.values()) {
 			int x = left() + m.ordinal() % columns() * (CARD_W + GAP);
 			int y = top() + m.ordinal() / columns() * (CARD_H + GAP);
-			g.drawCenteredString(font, m.title, x + CARD_W / 2, y + 9, 0xFFFFFFFF);
+			// the picture stands for the module; its name shows while pointing at it
 			g.pose().pushMatrix();
-			g.pose().translate(x + CARD_W / 2f, y + 24);
-			g.pose().scale(0.75f, 0.75f);
-			g.drawCenteredString(font, m.about, 0, 0, 0xFFB8B0C8);
+			g.pose().translate(x + CARD_W / 2f - 16, y + 8);
+			g.pose().scale(2, 2);
+			g.renderItem(new ItemStack(icon(m)), 0, 0);
 			g.pose().popMatrix();
+			if (mouseX >= x && mouseX < x + CARD_W && mouseY >= y && mouseY < y + CARD_H) {
+				header = m.title + " - " + m.about;
+			}
 		}
+		g.drawCenteredString(font, header, width / 2, top() - 16, 0xFFF0B4DC);
+	}
+
+	private static Item icon(Module m) {
+		return switch (m) {
+			case FPS -> Items.CLOCK;
+			case CPS -> Items.IRON_SWORD;
+			case COORDS -> Items.COMPASS;
+			case KEYS -> Items.STONE_BUTTON;
+			case SHIELD -> Items.SHIELD;
+			case ZOOM -> Items.SPYGLASS;
+			case SPRINT -> Items.FEATHER;
+			case BOOST -> Items.FIREWORK_ROCKET;
+			case HURTCAM -> Items.REDSTONE;
+			case LOWFIRE -> Items.FLINT_AND_STEEL;
+		};
 	}
 
 	@Override

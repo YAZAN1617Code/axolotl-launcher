@@ -9,7 +9,9 @@ public enum Module {
 	SHIELD("shield", "Shield", "Lower it and see its state", true, 4, 146),
 	ZOOM("zoom", "Zoom", "Hold C to zoom", true, -1, -1),
 	SPRINT("sprint", "Toggle Sprint", "Sprint without holding", false, -1, -1),
-	BOOST("boost", "FPS Booster", "Turns off heavy effects", false, -1, -1);
+	BOOST("boost", "FPS Booster", "Turns off heavy effects", false, -1, -1),
+	HURTCAM("hurtcam", "No Hurtcam", "No camera shake when hit", true, -1, -1),
+	LOWFIRE("lowfire", "Low Fire", "Smaller flames on screen", true, -1, -1);
 
 	public final String id, title, about;
 	private final boolean start;
