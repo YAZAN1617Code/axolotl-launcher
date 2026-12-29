@@ -8,9 +8,8 @@ import java.nio.file.Path;
 import java.util.Properties;
 import net.fabricmc.loader.api.FabricLoader;
 
-/** Which parts are on, kept in config/axolotl.properties. */
+/** Every choice, kept in config/axolotl.properties. */
 public final class Settings {
-	public static final String[] NAMES = {"fps", "cps", "keys", "coords"};
 	private static final Properties VALUES = new Properties();
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("axolotl.properties");
 
@@ -18,23 +17,38 @@ public final class Settings {
 		try (Reader in = Files.newBufferedReader(FILE)) {
 			VALUES.load(in);
 		} catch (IOException | IllegalArgumentException ignored) {
-			// first start: everything is on
+			// first start: the defaults are used
 		}
 	}
 
 	private Settings() {
 	}
 
-	public static boolean on(String name) {
-		return !"false".equals(VALUES.getProperty(name));
+	public static String get(String key, String fallback) {
+		return VALUES.getProperty(key, fallback);
 	}
 
-	public static void toggle(String name) {
-		VALUES.setProperty(name, Boolean.toString(!on(name)));
+	public static int number(String key, int fallback) {
+		try {
+			return Integer.parseInt(VALUES.getProperty(key, ""));
+		} catch (NumberFormatException e) {
+			return fallback;
+		}
+	}
+
+	public static boolean flag(String key, boolean fallback) {
+		return Boolean.parseBoolean(get(key, Boolean.toString(fallback)));
+	}
+
+	public static void set(String key, Object value) {
+		VALUES.setProperty(key, String.valueOf(value));
+	}
+
+	public static void save() {
 		try (Writer out = Files.newBufferedWriter(FILE)) {
 			VALUES.store(out, "Axolotl Client");
 		} catch (IOException ignored) {
-			// the choice still holds until the game closes
+			// the choices still hold until the game closes
 		}
 	}
 }

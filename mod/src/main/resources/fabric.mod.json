@@ -3,7 +3,7 @@
   "id": "axolotlclient_hud",
   "version": "1.0.0",
   "name": "Axolotl Client",
-  "description": "FPS, CPS, keystrokes and coordinates on screen. Right Shift opens the menu.",
+  "description": "HUD, zoom, toggle sprint and an FPS booster. Right Shift opens the menu.",
   "authors": ["Axolotl Launcher"],
   "environment": "client",
   "mixins": ["axolotl.mixins.json"],

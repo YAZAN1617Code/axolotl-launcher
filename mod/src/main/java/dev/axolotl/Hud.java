@@ -9,54 +9,109 @@ import org.lwjgl.glfw.GLFW;
 
 /** Draws the on-screen parts once every frame. */
 public final class Hud {
+	public static final int[] COLORS = {0xFFFFFFFF, 0xFFF0B4DC, 0xFFC084FC, 0xFF5EEAD4, 0xFF86EFAC, 0xFFFDE047, 0xFFFB7185};
+	public static final String[] COLOR_NAMES = {"White", "Pink", "Purple", "Aqua", "Green", "Yellow", "Red"};
 	private static final ArrayDeque<Long> LEFT = new ArrayDeque<>();
 	private static final ArrayDeque<Long> RIGHT = new ArrayDeque<>();
-	private static boolean leftWas, rightWas, shiftWas;
+	private static boolean leftWas, rightWas, shiftWas, sprinting;
+	private static int leftCps, rightCps;
 
 	private Hud() {
 	}
 
+	public static boolean held(int key) {
+		return GLFW.glfwGetKey(Minecraft.getInstance().getWindow().handle(), key) == GLFW.GLFW_PRESS;
+	}
+
+	public static boolean mouse(int button) {
+		return GLFW.glfwGetMouseButton(Minecraft.getInstance().getWindow().handle(), button) == GLFW.GLFW_PRESS;
+	}
+
+	/** How much the view is magnified right now. */
+	public static float zoom() {
+		if (Minecraft.getInstance().screen != null || !Module.ZOOM.on() || !held(GLFW.GLFW_KEY_C)) {
+			return 1;
+		}
+		return Settings.number("zoom.power", 4);
+	}
+
 	public static void render(GuiGraphics g) {
 		Minecraft mc = Minecraft.getInstance();
-		long window = mc.getWindow().handle();
 
-		boolean shift = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+		boolean shift = held(GLFW.GLFW_KEY_RIGHT_SHIFT);
 		if (shift && !shiftWas && mc.screen == null) {
 			mc.setScreen(new MenuScreen());
 		}
 		shiftWas = shift;
 
+		if (Module.SPRINT.on() && mc.screen == null && mc.options.keyUp.isDown()) {
+			mc.options.keySprint.setDown(true);
+			sprinting = true;
+		} else if (sprinting) {
+			mc.options.keySprint.setDown(false);
+			sprinting = false;
+		}
+
 		long now = System.currentTimeMillis();
-		boolean left = GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
-		boolean right = GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_RIGHT) == GLFW.GLFW_PRESS;
-		int leftCps = count(LEFT, left && !leftWas && mc.screen == null, now);
-		int rightCps = count(RIGHT, right && !rightWas && mc.screen == null, now);
+		boolean left = mouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+		boolean right = mouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+		leftCps = count(LEFT, left && !leftWas && mc.screen == null, now);
+		rightCps = count(RIGHT, right && !rightWas && mc.screen == null, now);
 		leftWas = left;
 		rightWas = right;
 
-		if (mc.options.hideGui || mc.player == null || mc.getDebugOverlay().showDebugScreen()) {
+		if (mc.options.hideGui || mc.player == null || mc.getDebugOverlay().showDebugScreen() || mc.screen instanceof MoveScreen) {
 			return;
 		}
-		int y = 4;
-		if (Settings.on("fps")) {
-			y = line(g, mc, "FPS " + mc.getFps(), y);
+		draw(g);
+	}
+
+	public static void draw(GuiGraphics g) {
+		Minecraft mc = Minecraft.getInstance();
+		for (Module m : Module.values()) {
+			if (!m.onScreen() || !m.on()) {
+				continue;
+			}
+			int x = m.x(), y = m.y();
+			if (m == Module.KEYS) {
+				key(g, mc, mc.options.keyUp, "W", x + 22, y, 20);
+				key(g, mc, mc.options.keyLeft, "A", x, y + 22, 20);
+				key(g, mc, mc.options.keyDown, "S", x + 22, y + 22, 20);
+				key(g, mc, mc.options.keyRight, "D", x + 44, y + 22, 20);
+				key(g, mc, mc.options.keyAttack, "LMB", x, y + 44, 31);
+				key(g, mc, mc.options.keyUse, "RMB", x + 33, y + 44, 31);
+				key(g, mc, mc.options.keyJump, "---", x, y + 66, 64);
+				continue;
+			}
+			String text = text(mc, m);
+			if (Settings.flag(m.id + ".background", true)) {
+				g.fill(x, y, x + mc.font.width(text) + 6, y + 13, 0x80000000);
+			}
+			g.drawString(mc.font, text, x + 3, y + 3, color(m), true);
 		}
-		if (Settings.on("cps")) {
-			y = line(g, mc, "CPS " + leftCps + " | " + rightCps, y);
+	}
+
+	public static int width(Module m) {
+		return m == Module.KEYS ? 64 : Minecraft.getInstance().font.width(text(Minecraft.getInstance(), m)) + 6;
+	}
+
+	public static int height(Module m) {
+		return m == Module.KEYS ? 86 : 13;
+	}
+
+	private static String text(Minecraft mc, Module m) {
+		if (m == Module.FPS) {
+			return "FPS " + mc.getFps();
 		}
-		if (Settings.on("coords")) {
-			y = line(g, mc, String.format(Locale.ROOT, "XYZ %.0f %.0f %.0f", mc.player.getX(), mc.player.getY(), mc.player.getZ()), y);
+		if (m == Module.CPS) {
+			return "CPS " + leftCps + " | " + rightCps;
 		}
-		if (Settings.on("keys")) {
-			y += 4;
-			key(g, mc, mc.options.keyUp, "W", 26, y, 20);
-			key(g, mc, mc.options.keyLeft, "A", 4, y + 22, 20);
-			key(g, mc, mc.options.keyDown, "S", 26, y + 22, 20);
-			key(g, mc, mc.options.keyRight, "D", 48, y + 22, 20);
-			key(g, mc, mc.options.keyAttack, "LMB", 4, y + 44, 31);
-			key(g, mc, mc.options.keyUse, "RMB", 37, y + 44, 31);
-			key(g, mc, mc.options.keyJump, "---", 4, y + 66, 64);
-		}
+		return mc.player == null ? "XYZ 0 64 0"
+				: String.format(Locale.ROOT, "XYZ %.0f %.0f %.0f", mc.player.getX(), mc.player.getY(), mc.player.getZ());
+	}
+
+	private static int color(Module m) {
+		return COLORS[Math.floorMod(Settings.number(m.id + ".color", 0), COLORS.length)];
 	}
 
 	private static int count(ArrayDeque<Long> clicks, boolean clicked, long now) {
@@ -69,15 +124,11 @@ public final class Hud {
 		return clicks.size();
 	}
 
-	private static int line(GuiGraphics g, Minecraft mc, String text, int y) {
-		g.fill(4, y, 10 + mc.font.width(text), y + 13, 0x80000000);
-		g.drawString(mc.font, text, 7, y + 3, 0xFFFFFFFF, true);
-		return y + 15;
-	}
-
 	private static void key(GuiGraphics g, Minecraft mc, KeyMapping key, String label, int x, int y, int width) {
 		boolean down = key.isDown();
-		g.fill(x, y, x + width, y + 20, down ? 0xC0F0B4DC : 0x80000000);
-		g.drawString(mc.font, label, x + (width - mc.font.width(label)) / 2, y + 6, down ? 0xFF3A1840 : 0xFFFFFFFF, false);
+		if (down || Settings.flag("keys.background", true)) {
+			g.fill(x, y, x + width, y + 20, down ? 0xC0F0B4DC : 0x80000000);
+		}
+		g.drawString(mc.font, label, x + (width - mc.font.width(label)) / 2, y + 6, down ? 0xFF3A1840 : color(Module.KEYS), false);
 	}
 }
