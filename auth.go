@@ -54,7 +54,7 @@ func form(u string, v url.Values, out any) error {
 }
 
 // builtinClientID is the launcher's own Microsoft app ID. Once set, players only press Sign in.
-const builtinClientID = ""
+const builtinClientID = "1ead9a3e-814a-40e8-b5ab-f918ba49ac4d"
 
 var callback = make(chan url.Values, 1)
 var loginState string
