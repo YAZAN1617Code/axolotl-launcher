@@ -2,6 +2,7 @@ package main
 
 import (
 	"archive/zip"
+	"path/filepath"
 	"reflect"
 	"testing"
 )
@@ -28,10 +29,21 @@ func TestClientExtras(t *testing.T) {
 }
 
 func TestManagedProfiles(t *testing.T) {
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	a, x := managedProfile(true, false)
 	b, y := managedProfile(false, true)
 	c, z := managedProfile(true, true)
-	if a == b || b == c || a == c || len(z) != len(x)+len(y) || len(boostMods) != len(y) {
+	if a == b || b == c || a == c || len(x) != 0 || len(y) != len(boostMods) || len(z) != len(y) {
 		t.Fatal("profiles mixed up")
 	}
+	cfg.Profiles = []Profile{{ID: "abc", Version: clientVersion, Client: true}}
+	defer func() { cfg.Profiles = nil }()
+	if err := addOwnClient("abc"); err != nil {
+		t.Fatal(err)
+	}
+	z2, err := zip.OpenReader(filepath.Join(gameDir("abc"), "mods", "axolotl-client.jar"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	z2.Close()
 }

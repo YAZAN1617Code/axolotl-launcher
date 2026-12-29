@@ -4,6 +4,7 @@ package main
 import (
 	"archive/zip"
 	"bytes"
+	_ "embed"
 	"errors"
 	"image"
 	"image/color"
@@ -15,8 +16,12 @@ import (
 	"strings"
 )
 
-// clientMods are Modrinth project names. Each is added only if it exists for the game version.
-var clientMods = []string{"bactromod", "no-hurt-cam", "cpvp", "complete-shield-fixes", "custom-crosshair-mod", "animatium"}
+// The Axolotl Client is our own mod (source in mod/), built for one game version.
+//
+//go:embed axolotl-client.jar
+var clientJar []byte
+
+const clientVersion = "1.21.11"
 
 // addClientMod installs one mod with what it needs, and undoes it all if something is missing.
 func addClientMod(p Profile, name string) error {
@@ -33,20 +38,21 @@ func addClientMod(p Profile, name string) error {
 	return err
 }
 
-// client finds or makes the Axolotl Client profile for a version and fills it with its mods.
 // boostMods raise frame rates; krypton tidies up the game's network code.
 var boostMods = []string{"sodium", "lithium", "ferrite-core", "entityculling", "immediatelyfast", "krypton"}
 
 func managedProfile(client, boost bool) (name string, mods []string) {
 	switch {
 	case client && boost:
-		return "Axolotl Client + Boost", append(slices.Clone(boostMods), clientMods...)
+		return "Axolotl + Boost", boostMods
 	case boost:
 		return "Axolotl Boost", boostMods
 	}
-	return "Axolotl Client", clientMods
+	return "Axolotl", nil
 }
 
+// violetClient finds or makes the launcher's own profile for a version and
+// fills it with the client and boost mods.
 func violetClient(version string, client, boost bool) (string, []string, error) {
 	name, mods := managedProfile(client, boost)
 	mu.Lock()
@@ -67,6 +73,11 @@ func violetClient(version string, client, boost bool) (string, []string, error) 
 		mu.Unlock()
 		save()
 	}
+	if client {
+		if err := addOwnClient(p.ID); err != nil {
+			return "", nil, err
+		}
+	}
 	var skipped []string
 	for _, name := range mods {
 		if err := addClientMod(p, name); err != nil {
@@ -74,6 +85,15 @@ func violetClient(version string, client, boost bool) (string, []string, error) 
 		}
 	}
 	return p.ID, skipped, nil
+}
+
+// addOwnClient writes the current Axolotl Client into a profile's mods folder.
+func addOwnClient(id string) error {
+	dir := filepath.Join(gameDir(id), "mods")
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(dir, "axolotl-client.jar"), clientJar, 0o644)
 }
 
 // bedrockPack writes a resource pack with a violet crosshair, which Bedrock imports when opened.

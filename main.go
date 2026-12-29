@@ -393,6 +393,8 @@ func main() {
 			mu.Unlock()
 			job(func() error {
 				var skipped []string
+				// our client is made for one version; other versions start without it
+				client = client && version == clientVersion
 				if !modded && (client || boost) {
 					var err error
 					if id, skipped, err = violetClient(version, client, boost); err != nil {
