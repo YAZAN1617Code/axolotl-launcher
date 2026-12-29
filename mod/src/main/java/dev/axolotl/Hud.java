@@ -84,10 +84,20 @@ public final class Hud {
 				continue;
 			}
 			String text = text(mc, m);
+			if (m == Module.SHIELD && !(mc.screen instanceof MoveScreen)
+					&& (Shield.state() == null || !Settings.flag("shield.status", true))) {
+				continue;
+			}
 			if (Settings.flag(m.id + ".background", true)) {
 				g.fill(x, y, x + mc.font.width(text) + 6, y + 13, 0x80000000);
 			}
-			g.drawString(mc.font, text, x + 3, y + 3, color(m), true);
+			int color = color(m);
+			if (m == Module.SHIELD && "BLOCKING".equals(Shield.state())) {
+				color = 0xFF86EFAC;
+			} else if (m == Module.SHIELD && "DISABLED".equals(Shield.state())) {
+				color = 0xFFFB7185;
+			}
+			g.drawString(mc.font, text, x + 3, y + 3, color, true);
 		}
 	}
 
@@ -105,6 +115,10 @@ public final class Hud {
 		}
 		if (m == Module.CPS) {
 			return "CPS " + leftCps + " | " + rightCps;
+		}
+		if (m == Module.SHIELD) {
+			String state = Shield.state();
+			return "Shield " + (state == null ? "READY" : state);
 		}
 		return mc.player == null ? "XYZ 0 64 0"
 				: String.format(Locale.ROOT, "XYZ %.0f %.0f %.0f", mc.player.getX(), mc.player.getY(), mc.player.getZ());
