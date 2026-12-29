@@ -1,0 +1,12 @@
+== net.minecraft.client.renderer.ItemInHandRenderer in minecraft-merged-1.21.11-loom.mappings.1_21_11.layered+hash.253056520-v2.jar
+  private void renderArmWithItem(net.minecraft.client.player.AbstractClientPlayer, float, float, net.minecraft.world.InteractionHand, float, net.minecraft.world.item.ItemStack, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int);
+    descriptor: (Lnet/minecraft/client/player/AbstractClientPlayer;FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V
+== net.minecraft.client.renderer.GameRenderer in minecraft-merged-1.21.11-loom.mappings.1_21_11.layered+hash.253056520-v2.jar
+  private float getFov(net.minecraft.client.Camera, float, boolean);
+    descriptor: (Lnet/minecraft/client/Camera;FZ)F
+--
+  public void render(net.minecraft.client.DeltaTracker, boolean);
+    descriptor: (Lnet/minecraft/client/DeltaTracker;Z)V
+== net.minecraft.client.gui.Gui in minecraft-merged-1.21.11-loom.mappings.1_21_11.layered+hash.253056520-v2.jar
+  public void render(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+    descriptor: (Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V
