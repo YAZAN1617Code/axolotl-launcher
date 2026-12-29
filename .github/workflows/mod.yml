@@ -26,6 +26,17 @@ jobs:
           if gradle build --stacktrace 2>&1 | tee out/log.txt; then
             cp build/libs/axolotl-client-1.0.0.jar out/
           fi
+      - name: list the game methods the mod hooks into
+        working-directory: mod
+        run: |
+          : > out/api.txt
+          for jar in $(find . "$HOME/.gradle/caches/fabric-loom" -name '*minecraft*.jar' | grep -iv sources); do
+            for c in net.minecraft.client.renderer.ItemInHandRenderer net.minecraft.client.renderer.GameRenderer net.minecraft.client.gui.Gui; do
+              unzip -l "$jar" | grep -q "$(echo $c | tr . /).class" || continue
+              echo "== $c in $(basename $jar)" >> out/api.txt
+              javap -p -s -classpath "$jar" $c | grep -A1 -E " (renderArmWithItem|getFov|render)\(" >> out/api.txt || true
+            done
+          done
       - name: save the result
         run: |
           git config user.name "github-actions[bot]"
