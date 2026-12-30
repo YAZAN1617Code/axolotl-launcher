@@ -1,0 +1,10 @@
+Exception: java.lang.RuntimeException: Error creating Mixin config axolotl.mixins.json for mod axolotlclient_hud
+Exception: Caused by: org.spongepowered.asm.launch.MixinInitialisationError: Mixin config #axolotlclient_hud:axolotl.mixins.json specifies compatibility level JAVA_21 which is not recognised
+Exception: java.lang.RuntimeException: Error creating Mixin config axolotl.mixins.json for mod axolotlclient_hud
+Exception: Caused by: org.spongepowered.asm.launch.MixinInitialisationError: Mixin config #axolotlclient_hud:axolotl.mixins.json specifies compatibility level JAVA_21 which is not recognised
+Exception: stuck, log ends: uilt-loader-0.24.0.jar    | /META-INF/jars/mixinextras-fabric-0.3.5.jar |
+[16:09:41] [main/ERROR]: For more details see the full crash report file: /home/runner/.config/VioletLauncher/profiles/check/crash-reports/crash-2026-12-30_16.09.41.6367-quilt_loader.txt
+Port = 44791
+
+FAIL	violet	360.016s
+FAIL
