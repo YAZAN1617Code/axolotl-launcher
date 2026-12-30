@@ -15,7 +15,7 @@ nav button.on{background:linear-gradient(90deg,#ba5ccb,#8c3d9a)}
 main{flex:1;min-width:0;position:relative}
 .page{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;animation:blocks .4s steps(6)}
 @keyframes blocks{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-#swim{position:absolute;bottom:8%;width:150px;height:81px;pointer-events:none;animation:swim 26s linear infinite}
+#swim{position:absolute;bottom:8%;width:150px;height:81px;pointer-events:none;animation:swim 26s steps(130) infinite}
 @keyframes swim{0%{left:100%;transform:scaleX(1)}49.9%{left:-160px;transform:scaleX(1)}50%{left:-160px;transform:scaleX(-1)}99.9%{left:100%;transform:scaleX(-1)}100%{left:100%;transform:scaleX(1)}}
 #swim.bob{margin-bottom:6px}
 .bit{position:fixed;width:6px;height:6px;z-index:30;pointer-events:none;animation:bit .5s steps(5) forwards}
@@ -30,8 +30,8 @@ nav button.on{animation:hop .3s steps(3)}@keyframes hop{50%{transform:translateY
 @keyframes rise{to{transform:translateY(-110vh);opacity:0}}
 .hero{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#a2559f,#35163d)}
 #scene,#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.bubble{position:absolute;bottom:-20px;border-radius:50%;background:#ffffff33;border:1px solid #ffffff66;animation:rise linear infinite}
-.title{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;animation:float 4s ease-in-out infinite;pointer-events:none}
+.bubble{position:absolute;bottom:-20px;border-radius:50%;background:#ffffff33;border:1px solid #ffffff66;animation:rise steps(90) infinite}
+.title{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
 .title img{max-width:44%;max-height:108px;filter:drop-shadow(0 8px 10px #000a)}
 .title h1{margin:0;font-size:64px;letter-spacing:8px;color:#eecef3;text-shadow:0 4px #794382,0 10px 14px #000a}
 #bstore{grid-column:1;justify-self:start}
@@ -40,7 +40,7 @@ nav button.on{animation:hop .3s steps(3)}@keyframes hop{50%{transform:translateY
 #fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#c974d8,#f3ddf7);transition:width .4s}
 .ver{display:flex;flex-direction:column;gap:4px}.ver span{color:#aaa}.ver select{max-width:220px;padding:5px 8px}
 #play{grid-column:2;min-width:260px;height:66px;font-size:32px;border-radius:16px;background:linear-gradient(#ca79d9,#a74ab7);box-shadow:inset 0 3px #e6b6ee,inset 0 -5px #73347e;text-shadow:0 3px #601f6b}
-#play:enabled{animation:glow 2.4s ease-in-out infinite}#play:hover:enabled{background:linear-gradient(#dba0e5,#ba5ccb);transform:scale(1.05)}
+#play:enabled{box-shadow:0 0 14px #c974d888,inset 0 3px #e6b6ee}#play:hover:enabled{background:linear-gradient(#dba0e5,#ba5ccb);transform:scale(1.05)}
 #status{grid-column:3;margin:0;text-align:end;color:#d1c9d3;overflow-wrap:anywhere}
 .card{flex:1;min-height:0;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}.card>*{flex-shrink:0}
 .line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -56,6 +56,8 @@ nav button.on{animation:hop .3s steps(3)}@keyframes hop{50%{transform:translateY
 .nums{text-align:end;color:#d1c9d3;white-space:nowrap}.item .nums button{margin-bottom:6px;background:#ba5ccb}
 .big{font-size:32px;padding:14px 40px;background:#ba5ccb}summary{cursor:pointer}details .line{margin-top:8px}
 .item small{display:block;color:#aaa}
+html[data-away] :is(#swim,.bubble){animation-play-state:paused}
+body.low :is(#swim,#bubbles,#sparks){display:none}
 body.medium :is(#sparks,#bubbles,#swim),body.low :is(#sparks,#bubbles,#swim),.bit:is(body.medium .bit,body.low .bit){display:none}
 body.medium :is(.title,#play,nav button.on){animation:none!important}
 body.low *{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
@@ -134,6 +136,7 @@ h3,p,b,#tag{overflow-wrap:anywhere}#tag{max-width:100%;box-sizing:border-box}#wh
 <input id="cid" data-p="App ID (one-time setup)" hidden>
 <div class="line"><button id="login" data-t="Add Microsoft account"></button><button id="logout" data-t="Remove this account"></button></div>
 <div class="line"><span class="grow" data-t="Memory"></span><select id="ram"></select></div>
+<label class="line"><input type="checkbox" id="shut"><span data-t="Close the launcher while playing"></span></label>
 <label class="line"><input type="checkbox" id="client"><span data-t="Add the Axolotl Client"></span> <small dir="ltr">1.21 – 1.21.11 · Right Shift</small></label>
 <label class="line"><input type="checkbox" id="full"><span data-t="Game full screen"></span></label>
 <div class="line"><button id="win" data-t="Full screen (F11)"></button><button id="folder" data-t="Open game folder"></button></div>
@@ -184,11 +187,11 @@ stroke(sc,pts,3,'#006a57',1);stroke(sc,pts.map(([a,b])=>[a-1,b]),0,'#12906f')});
 for(let i=0;i<9;i++){const y=88-((t/60+i*31)%92);sc.fillStyle='#e5d0e9';sc.fillRect((i*53+17)%224,Math.round(y),2,2)}
 for(let x=0;x<224;x+=12){sc.drawImage(x%60===24?grass:sand,x,82,12,12);sc.fillStyle='#0003';sc.fillRect(x,82,1,12);sc.fillRect(x,82,12,1)}
 sc.drawImage(pet,116,18+Math.round(Math.sin(t/600)*2))}
-let drawn=0;function frame(t){if(!drawn||(document.body.className!=='low'&&!$('scene').hidden&&t-drawn>60)){scene(t);drawn=t||1}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+let drawn=0;function frame(t){if(!drawn||(document.body.className!=='low'&&!away()&&$('scene').offsetParent&&t-drawn>100)){scene(t);drawn=t||1}requestAnimationFrame(frame)}requestAnimationFrame(frame);
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
 
-const AR={'My current skin':'سكني الحالي','Player name':'اسم اللاعب','Top players':'أفضل اللاعبين','No account':'بدون حساب','Welcome!':'أهلاً وسهلاً!','Start':'ابدأ','Sound effects':'المؤثرات الصوتية','Effects volume':'صوت المؤثرات','Play the game once to get Steve, Alex and the other skins.':'العب اللعبة مرة وحدة حتى يطلع ستيف وأليكس وباقي السكنات.','Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
+const AR={'Close the launcher while playing':'سد اللانشر وقت اللعب','My current skin':'سكني الحالي','Player name':'اسم اللاعب','Top players':'أفضل اللاعبين','No account':'بدون حساب','Welcome!':'أهلاً وسهلاً!','Start':'ابدأ','Sound effects':'المؤثرات الصوتية','Effects volume':'صوت المؤثرات','Play the game once to get Steve, Alex and the other skins.':'العب اللعبة مرة وحدة حتى يطلع ستيف وأليكس وباقي السكنات.','Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
 'New profile name':'اسم البروفايل الجديد','Create profile':'إنشاء بروفايل','Remove profile':'حذف البروفايل','Search Modrinth':'ابحث في Modrinth','Search':'بحث','Installed':'المثبتة','Install':'تثبيت','Remove':'حذف',
 'Language':'اللغة','Account':'الحساب','App ID (one-time setup)':'رقم App ID (مرة واحدة)','Add Microsoft account':'إضافة حساب مايكروسوفت','Remove this account':'حذف هذا الحساب','Memory':'الذاكرة','Game full screen':'اللعبة بملء الشاشة',
 'Music':'الموسيقى','Volume':'الصوت','Choose music':'اختر موسيقى','Choose title picture':'اختر صورة العنوان','Choose background':'اختر خلفية','Remove music':'حذف الموسيقى','Default title':'العنوان الأصلي','Default background':'الخلفية الأصلية',
@@ -212,6 +215,14 @@ document.body.style.fontFamily=prefs.lang==='en'||prefs.lang==='ar'?'':'"Segoe U
 all('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));all('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));known=people=listed='';if(state.status)show(state)}
 function savePrefs(){api('prefs',{prefs:JSON.stringify(prefs)})}
 let level='high';
+// nothing moves while another window is in front
+const away=()=>document.hidden||!document.hasFocus(),playing=()=>(state.status||'').startsWith('Minecraft is running');
+function rest(){document.documentElement.toggleAttribute('data-away',away())}
+addEventListener('blur',rest);addEventListener('focus',rest);document.addEventListener('visibilitychange',rest);
+// the window gives its memory back while the game runs; the launcher itself leaves after the game
+let closing=0;
+function leave(){if(!playing()||prefs.close===false){clearTimeout(closing);closing=0;return}
+if(!closing)closing=setTimeout(()=>{if(playing()&&prefs.close!==false)window.close()},20000)}
 function effects(){const want=state.status&&state.status.startsWith('Minecraft is running')?'low':prefs.quality;if(want===level&&document.body.className===want)return;level=want;document.body.className=want}
 const plain=$('face').getContext('2d').getImageData(0,0,10,10);let steve=null,steveAsked=0;
 let worn=null,wornFor='';
@@ -219,12 +230,12 @@ async function head(){const c=$('face'),g=c.getContext('2d'),draw=img=>{g.clearR
 if(state.account){if(wornFor!==state.account){wornFor=state.account;worn=null;g.putImageData(plain,0,0);const who=wornFor,img=await load('/api/face?k='+K+'&who='+who);if(who!==wornFor)return;worn=img;if(!img)setTimeout(()=>{if(wornFor===who)wornFor=''},15000)}if(worn)draw(worn);return}
 wornFor='';if(!steve&&Date.now()-steveAsked>5000){steveAsked=Date.now();const hit=(await(await api('skins/game')).json()).find(x=>x.Name==='Steve');if(hit)steve=await load(hit.Data)}
 if(steve&&!state.account)draw(steve)}
-function show(s){panorama();state=s;effects();$('status').textContent=$('libstatus').textContent=tStatus(s.status);$('fill').style.width=s.progress*100+'%';$('build').textContent='0.8 BETA';
+function show(s){panorama();state=s;effects();leave();$('status').textContent=$('libstatus').textContent=tStatus(s.status);$('fill').style.width=s.progress*100+'%';$('build').textContent='0.8 BETA';
 $('who').textContent=s.name||t('No account');head();$('play').textContent=t(edition==='bedrock'?'Play Bedrock':s.name?'PLAY':'PLAY DEMO');
 $('client').checked=s.client;$('boost').checked=s.boost;servers(s);
 accounts(s);profiles(s);$('play').disabled=edition==='java'&&(s.busy||(!chosen&&!$('ver').value));$('login').disabled=$('account').disabled=s.busy;$('cid').hidden=!s.needID;$('logout').hidden=!s.account;
 if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen;if(s.prefs){try{Object.assign(prefs,JSON.parse(s.prefs))}catch(e){}}
-$('lang').value=prefs.lang;$('quality').value=prefs.quality;effects();if(!prefs.setup)welcome();translate()}
+$('lang').value=prefs.lang;$('quality').value=prefs.quality;$('shut').checked=prefs.close!==false;effects();if(!prefs.setup)welcome();translate()}
 if(wasBusy&&!s.busy)installed();wasBusy=s.busy}
 let listed='';
 function servers(s){const sig=JSON.stringify(s.servers);if(sig===listed)return;listed=sig;
@@ -289,9 +300,10 @@ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,n
 gl.bindTexture(gl.TEXTURE_CUBE_MAP,gl.createTexture());faces.forEach((img,i)=>gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X+i,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img));
 for(const[n,val] of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_CUBE_MAP,n,val);
 const size=gl.getUniformLocation(prog,'size'),yaw=gl.getUniformLocation(prog,'yaw');c.hidden=false;$('scene').style.display=$('bg').style.display='none';
-let turn=0,last=0;const draw=now=>{requestAnimationFrame(draw);if(now-last<33||!c.clientWidth)return;
+let turn=0,last=0,shown='';const draw=now=>{requestAnimationFrame(draw);if(now-last<50||!c.clientWidth||playing())return;
 // only High moves; the others draw a still picture
-if(prefs.quality==='high'&&!(state.status||'').startsWith('Minecraft is running'))turn+=Math.min(now-last,100)*.00007;last=now;
+if(prefs.quality==='high'&&!away())turn+=Math.min(now-last,100)*.00007;last=now;
+const sig=c.clientWidth+'x'+c.clientHeight+' '+turn;if(sig===shown)return;shown=sig;
 if(c.width!==c.clientWidth||c.height!==c.clientHeight){c.width=c.clientWidth;c.height=c.clientHeight}
 gl.viewport(0,0,c.width,c.height);const wide=Math.max(1,c.width/c.height*.7);gl.uniform2f(size,wide,wide*c.height/c.width);gl.uniform1f(yaw,turn);gl.drawArrays(gl.TRIANGLES,0,3)};requestAnimationFrame(draw)}
 function assets(){picture('background',u=>{if(u)$('bg').src=u;$('bg').hidden=!u;$('scene').hidden=!!u});}
@@ -305,6 +317,7 @@ $('lang').onchange=()=>{prefs.lang=$('lang').value;savePrefs();translate()};
 $('bstore').onclick=()=>api('bedrock/store');
 $('play').onclick=()=>edition==='bedrock'?api('bedrock'):launch('');
 $('client').onchange=$('boost').onchange=()=>api('client',{client:$('client').checked,boost:$('boost').checked});
+$('shut').onchange=()=>{prefs.close=$('shut').checked;savePrefs()};
 $('quality').onchange=()=>{prefs.quality=$('quality').value;savePrefs();effects()};
 $('sadd').onclick=async()=>{const r=await api('server/add',{name:$('sname').value,address:$('saddr').value});if(!r.ok)alert(await r.text());else $('sname').value=$('saddr').value=''};
 $('login').onclick=()=>api('login',{clientID:$('cid').value});$('logout').onclick=()=>api('logout');
@@ -315,7 +328,7 @@ $('pdel').onclick=()=>{if(confirm(t('Remove this profile? Its folder stays on yo
 $('win').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 for(let i=0;i<14;i++){const b=document.createElement('i'),s=4+i*5%11;b.className='bubble';b.style.cssText=`left:${i*37%100}%;width:${s}px;height:${s}px;animation-duration:${7+i%6}s;animation-delay:-${i*1.3}s`;$('bubbles').append(b)}
 const sp=$('sparks'),pen=sp.getContext('2d'),dots=Array.from({length:35},()=>({x:Math.random(),y:Math.random(),s:2+Math.random()*3,v:.0002+Math.random()*.0005,p:Math.random()*6}));
-function sparkle(now){if(level!=='high'){setTimeout(()=>requestAnimationFrame(sparkle),500);return}if(sp.width!==innerWidth||sp.height!==innerHeight){sp.width=innerWidth;sp.height=innerHeight}pen.clearRect(0,0,sp.width,sp.height);
+let sparked=0;function sparkle(now){if(level==='high'&&!away()&&now-sparked<90){requestAnimationFrame(sparkle);return}sparked=now;if(level!=='high'||away()){setTimeout(()=>requestAnimationFrame(sparkle),500);return}if(sp.width!==innerWidth||sp.height!==innerHeight){sp.width=innerWidth;sp.height=innerHeight}pen.clearRect(0,0,sp.width,sp.height);
 for(const d of dots){d.y-=d.v;if(d.y<0){d.y=1;d.x=Math.random()}pen.globalAlpha=.15+.25*(1+Math.sin(now/700+d.p))/2;pen.fillStyle='#e9c2f0';
 pen.fillRect((d.x+Math.sin(now/2000+d.p)*.01)*sp.width,d.y*sp.height,d.s,d.s)}requestAnimationFrame(sparkle)}requestAnimationFrame(sparkle);
 const SCALE=9;let look=null,capeImg=null,saved=[],turn=-25,tilt=-8;
@@ -366,7 +379,7 @@ const r=await fetch('/api/skins/add?name='+encodeURIComponent(name),{method:'POS
 $('skindel').onclick=async()=>{if(!look||look.stock||look.own)return;await api('skins/delete',{name:look.name});look=null;skins()};
 $('skinuse').onclick=async()=>{if(!state.account){$('skinmsg').textContent=t('Sign in to change your skin or cape.');return}
 const body=await(await fetch(look.src)).blob(),r=await fetch('/api/skin?variant='+$('variant').value,{method:'POST',headers:{'X-Key':K},body});$('skinmsg').textContent=r.ok?t('Skin changed.'):await r.text()};
-async function tick(){try{show(await(await api('state')).json())}catch(e){$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,800)}
+async function tick(){try{show(await(await api('state')).json())}catch(e){$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,playing()?4000:away()&&!state.busy?2500:800)}
 async function versions(){const r=await api('versions').catch(()=>null);if(!r||!r.ok){setTimeout(versions,5000);return}
 const list=await r.json();$('ver').length=0;$('pver').length=0;for(const v of list){$('ver').add(new Option(v.ID,v.ID));$('pver').add(new Option(v.ID,v.ID))}
 const s=await(await api('state')).json();if(s.version)$('ver').value=s.version;known='';if(!$('library').hidden)find()}

@@ -87,3 +87,4 @@ Sin cuenta
 Nombre del jugador
 Mejores jugadores
 Mi aspecto actual
+Cerrar el launcher mientras juegas

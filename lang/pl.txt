@@ -87,3 +87,4 @@ Brak konta
 Nazwa gracza
 Najlepsi gracze
 Moja obecna skórka
+Zamknij launcher podczas gry

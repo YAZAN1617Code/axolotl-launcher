@@ -87,3 +87,4 @@ Chưa có tài khoản
 Tên người chơi
 Người chơi hàng đầu
 Skin hiện tại của tôi
+Đóng trình khởi chạy khi đang chơi

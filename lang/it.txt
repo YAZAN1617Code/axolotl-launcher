@@ -87,3 +87,4 @@ Nessun account
 Nome giocatore
 Migliori giocatori
 La mia skin attuale
+Chiudi il launcher mentre giochi

@@ -87,3 +87,4 @@ Kein Konto
 Spielername
 Beste Spieler
 Mein aktueller Skin
+Launcher während des Spielens schließen

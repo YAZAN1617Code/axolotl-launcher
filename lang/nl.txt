@@ -87,3 +87,4 @@ Geen account
 Spelernaam
 Topspelers
 Mijn huidige skin
+Launcher sluiten tijdens het spelen

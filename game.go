@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime/debug"
 	"strings"
 	"sync"
 	"time"
@@ -514,6 +515,7 @@ func play(id, profileID, server string, skipped []string) error {
 	} else {
 		say("Minecraft is running", 1)
 	}
+	debug.FreeOSMemory() // the game needs the memory more than we do
 	err = cmd.Wait()
 	log.Close()
 	if err != nil {
