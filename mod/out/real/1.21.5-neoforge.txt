@@ -1,0 +1,16 @@
+    realgame_test.go:35: com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+    realgame_test.go:35: Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+    realgame_test.go:35: [11:37:00] [Render thread/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID c1a0a209-92d0-4017-8e70-d9d1735b7e87
+    realgame_test.go:35: Caused by: java.lang.ClassCastException: class java.util.ArrayList cannot be cast to class org.objectweb.asm.tree.AnnotationNode (java.util.ArrayList is in module java.base of loader 'bootstrap'; org.objectweb.asm.tree.AnnotationNode is in module org.objectweb.asm.tree@9.8 of loader 'app')
+    realgame_test.go:35: [11:37:00] [Render thread/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID c81e938e-f47a-40db-844b-882a8e12f43f
+    realgame_test.go:39: the game closed with an error. See last-game-log.txt
+    realgame_test.go:41: ===========================
+    realgame_test.go:45: MiB): available: 84464.98, total: 147718.61
+        [11:37:00] [Render thread/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID c81e938e-f47a-40db-844b-882a8e12f43f
+    realgame_test.go:46: the client did not pass in the real game
+--- FAIL: TestRealGame (57.19s)
+    realgame_test.go:46: the client did not pass in the real game
+--- FAIL: TestRealGame (57.19s)
+FAIL
+FAIL	violet	57.198s
+FAIL

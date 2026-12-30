@@ -1,0 +1,17 @@
+    realgame_test.go:35: Caused by: java.lang.ClassCastException: class java.util.ArrayList cannot be cast to class org.objectweb.asm.tree.AnnotationNode (java.util.ArrayList is in module java.base of loader 'bootstrap'; org.objectweb.asm.tree.AnnotationNode is in module org.objectweb.asm.tree@9.9.1 of loader jdk.internal.loader.Loader @57e1b0c)
+    realgame_test.go:35: [11:43:33] [Render thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID 3e3d5f56-0e6a-4224-8f71-fa2ac319e66a
+    realgame_test.go:35: Caused by: java.lang.ClassCastException: class java.util.ArrayList cannot be cast to class org.objectweb.asm.tree.AnnotationNode (java.util.ArrayList is in module java.base of loader 'bootstrap'; org.objectweb.asm.tree.AnnotationNode is in module org.objectweb.asm.tree@9.9.1 of loader jdk.internal.loader.Loader @57e1b0c)
+    realgame_test.go:35: Caused by: java.lang.ClassCastException: class java.util.ArrayList cannot be cast to class org.objectweb.asm.tree.AnnotationNode (java.util.ArrayList is in module java.base of loader 'bootstrap'; org.objectweb.asm.tree.AnnotationNode is in module org.objectweb.asm.tree@9.9.1 of loader jdk.internal.loader.Loader @57e1b0c)
+    realgame_test.go:35: [11:43:33] [Render thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID d639ba9f-882f-43c7-b9e3-c98fc137c206
+    realgame_test.go:39: the game closed with an error. See last-game-log.txt
+    realgame_test.go:41: ion.class
+    realgame_test.go:45: tstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+        Caused by: java.lang.ClassCastException: class java.util.ArrayList cannot be cast to class org.objectweb.asm.tree.AnnotationNode (java.util.ArrayList is in module java.base of loader 'bootstrap'; org.objectweb.asm.tree.AnnotationNode is in module org.objectweb.asm.tree@9.9.1 of loader jdk.internal.loader.Loader @57e1b0c)
+        [11:43:33] [Render thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID d639ba9f-882f-43c7-b9e3-c98fc137c206
+    realgame_test.go:46: the client did not pass in the real game
+--- FAIL: TestRealGame (46.19s)
+    realgame_test.go:46: the client did not pass in the real game
+--- FAIL: TestRealGame (46.19s)
+FAIL
+FAIL	violet	46.193s
+FAIL
