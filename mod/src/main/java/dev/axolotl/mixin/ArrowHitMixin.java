@@ -13,7 +13,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ArrowHitMixin {
 	@Inject(method = "handleGameEvent", at = @At("HEAD"))
 	private void axolotl$hit(ClientboundGameEventPacket packet, CallbackInfo info) {
+		//#if MC >= 12105
 		if (packet.getEvent() == ClientboundGameEventPacket.PLAY_ARROW_HIT_SOUND) {
+		//#else
+		if (packet.getEvent() == ClientboundGameEventPacket.ARROW_HIT_PLAYER) {
+		//#endif
 			Extras.arrowHit();
 		}
 	}

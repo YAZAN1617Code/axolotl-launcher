@@ -42,10 +42,11 @@ jobs:
       - name: show the game methods the hooks need
         working-directory: mod
         run: |
-          jar=$(find . "$HOME/.gradle/caches/fabric-loom" -name 'minecraft-merged*.jar' | grep -iv sources | head -1)
-          for c in client.renderer.ItemInHandRenderer client.renderer.ScreenEffectRenderer client.renderer.GameRenderer client.renderer.LightTexture client.KeyboardHandler client.renderer.entity.player.PlayerRenderer client.renderer.entity.player.AvatarRenderer client.renderer.entity.LivingEntityRenderer; do
+          gradle -q classes_ -Pmc=${{ matrix.mc }} > /dev/null 2>&1
+          cp=$(cat out/cp.txt); rm -f out/cp.txt
+          for c in client.renderer.ItemInHandRenderer client.renderer.ScreenEffectRenderer client.renderer.GameRenderer client.renderer.LightTexture client.KeyboardHandler client.renderer.fog.FogRenderer; do
             echo "== $c"
-            javap -p -classpath "$jar" net.minecraft.$c 2>/dev/null | grep -E " (renderArmWithItem|renderFire|renderItemActivationAnimation|getFov|bobHurt|render|renderLevel|updateLightTexture|keyPress|shouldShowName|getNightVisionScale)\("
+            javap -p -classpath "$cp" net.minecraft.$c 2>&1 | grep -E " (renderArmWithItem|renderFire|renderItemActivationAnimation|renderScreenEffect|getFov|bobHurt|render|renderLevel|updateLightTexture|keyPress|getNightVisionScale|setupFog|toggleFog)\(|Error"
           done > out/api.txt
           true
         shell: bash {0}

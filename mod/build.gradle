@@ -73,6 +73,12 @@ dependencies {
 	}
 }
 
+// where the game's own code is, for the build machine to read
+tasks.register('classes_') {
+	def where = sourceSets.main.compileClasspath
+	doLast { file('out/cp.txt').text = where.asPath }
+}
+
 tasks.withType(JavaCompile).configureEach {
 	options.release = 21
 	options.compilerArgs << '-Xmaxerrs' << '200'

@@ -1,8 +1,0 @@
-== client.renderer.ItemInHandRenderer
-== client.renderer.ScreenEffectRenderer
-== client.renderer.GameRenderer
-== client.renderer.LightTexture
-== client.KeyboardHandler
-== client.renderer.entity.player.PlayerRenderer
-== client.renderer.entity.player.AvatarRenderer
-== client.renderer.entity.LivingEntityRenderer

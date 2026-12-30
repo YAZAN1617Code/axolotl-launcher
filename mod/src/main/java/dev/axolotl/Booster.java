@@ -4,7 +4,11 @@ import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
+//#if MC >= 12102
 import net.minecraft.server.level.ParticleStatus;
+//#else
+import net.minecraft.client.ParticleStatus;
+//#endif
 import java.util.function.Function;
 
 /**

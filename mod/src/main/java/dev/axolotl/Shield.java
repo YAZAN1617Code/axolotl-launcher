@@ -34,7 +34,11 @@ public final class Shield {
 			if (!stack.is(Items.SHIELD)) {
 				continue;
 			}
+			//#if MC >= 12102
 			if (player.getCooldowns().isOnCooldown(stack)) {
+			//#else
+			if (player.getCooldowns().isOnCooldown(stack.getItem())) {
+			//#endif
 				return "DISABLED";
 			}
 			if (player.isBlocking()) {
