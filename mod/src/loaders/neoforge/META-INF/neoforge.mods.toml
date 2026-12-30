@@ -1,0 +1,12 @@
+modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="All rights reserved"
+
+[[mods]]
+modId="axolotlclient_hud"
+version="1.0.0"
+displayName="Axolotl Client"
+description="HUD, PvP and visual mods. Right Shift opens the menu."
+
+[[mixins]]
+config="axolotl.mixins.json"

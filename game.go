@@ -18,6 +18,12 @@ import (
 	"time"
 )
 
+// The build machine tries real installs on Linux with its own Java; players are on Windows.
+var (
+	osName       = "windows"
+	javaOverride string
+)
+
 var client = &http.Client{Transport: transport(), Timeout: 15 * time.Minute, CheckRedirect: httpsOnly}
 
 // transport keeps enough connections open for the parallel downloads.
@@ -188,7 +194,7 @@ func allowed(rules []Rule, demo bool) bool {
 	for _, r := range rules {
 		match := true
 		if r.OS != nil {
-			if r.OS.Name != "" && r.OS.Name != "windows" {
+			if r.OS.Name != "" && r.OS.Name != osName {
 				match = false
 			}
 			if r.OS.Arch == "x86" || r.OS.Arch == "arm64" {
@@ -261,6 +267,9 @@ func unzipDLLs(jar, dir string) error {
 }
 
 func java(component string) (string, error) {
+	if javaOverride != "" {
+		return javaOverride, nil
+	}
 	if component == "" {
 		component = "jre-legacy"
 	}
@@ -377,7 +386,7 @@ func play(id, profileID, server string, skipped []string) error {
 			todo = append(todo, task{a.URL, p, a.SHA1})
 			classpath = append(classpath, p)
 		}
-		if key := l.Natives["windows"]; key != "" {
+		if key := l.Natives[osName]; key != "" {
 			if n, ok := l.Downloads.Classifiers[strings.Replace(key, "${arch}", "64", 1)]; ok {
 				p, err := inside(libDir, n.Path)
 				if err != nil {

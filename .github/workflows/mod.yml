@@ -2,7 +2,7 @@ name: build mod
 on:
   push:
     branches: [mod]
-    paths: ['mod/**', '.github/workflows/mod.yml']
+    paths: ['mod/**', '.github/workflows/mod.yml', '*.go']
 permissions:
   contents: write
 jobs:
@@ -25,46 +25,74 @@ jobs:
         working-directory: mod
         run: |
           mkdir -p out
-          gradle build -Pmc=${{ matrix.mc }} --stacktrace > out/log.txt 2>&1
-          if [ $? -eq 0 ]; then cp build/libs/axolotl-client-1.0.0.jar out/client.jar; fi
-          grep -E "error:|symbol:|location:|BUILD|PROBE|What went wrong" -A1 out/log.txt | head -150 > out/errors.txt
+          gradle build neoforgeJar forgeJar -Pmc=${{ matrix.mc }} --stacktrace > out/log.txt 2>&1
+          if [ $? -eq 0 ]; then
+            cp build/libs/axolotl-client-1.0.0.jar out/client.jar
+            cp build/libs/neoforge.jar build/libs/forge.jar out/
+          fi
+          grep -E "error:|symbol:|location:|BUILD|What went wrong" -A1 out/log.txt | head -100 > out/errors.txt
           rm out/log.txt
-        shell: bash {0}
-      - name: start the game and check every hook
-        working-directory: mod
-        run: |
-          [ -f out/client.jar ] || exit 0
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
-          mkdir -p run && printf 'guiScale:2\nonboardAccessibility:false\n' > run/options.txt
-          AXOLOTL_CHECK=1 timeout 600 xvfb-run -a gradle runClient -Pmc=${{ matrix.mc }} --stacktrace > out/run.log 2>&1
-          cp run/screenshots/*.png out/menu.png
-          grep -E "AXOLOTL|apply failed|Invalid descriptor|InjectionError|Mixin.*(ERROR|WARN)|Failed to load post|hader|Incompatible|requires|Critical injection|Caused by" out/run.log | cut -c1-400 | head -40 > out/run.txt
-          rm out/run.log
-        shell: bash {0}
-      - name: show the game methods the hooks need
-        working-directory: mod
-        run: |
-          gradle -q classes_ -Pmc=${{ matrix.mc }} > /dev/null 2>&1
-          cp=$(cat out/cp.txt); rm -f out/cp.txt
-          for c in client.renderer.ItemInHandRenderer client.renderer.ScreenEffectRenderer client.renderer.GameRenderer client.renderer.LightTexture client.KeyboardHandler client.renderer.fog.FogRenderer; do
-            echo "== $c"
-            javap -p -classpath "$cp" net.minecraft.$c 2>&1 | grep -E " (renderArmWithItem|renderFire|renderItemActivationAnimation|renderScreenEffect|getFov|bobHurt|render|renderLevel|updateLightTexture|keyPress|getNightVisionScale|setupFog|toggleFog)\(|Error"
-          done > out/api.txt
-          true
         shell: bash {0}
       - uses: actions/upload-artifact@v4
         with:
           name: mc-${{ matrix.mc }}
           path: mod/out
-  save:
+  real:
     needs: build
+    if: always()
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ['1.21', '1.21.1', '1.21.2', '1.21.3', '1.21.4', '1.21.5', '1.21.6', '1.21.7', '1.21.8', '1.21.9', '1.21.10', '1.21.11']
+        kind: [fabric, quilt, neoforge, forge]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'microsoft'
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: mc-${{ matrix.mc }}
+          path: built
+      - name: install the loader like the launcher does and start the game
+        run: |
+          mkdir -p real
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
+          kind=${{ matrix.kind }}
+          jar=built/$kind.jar
+          [ $kind = fabric -o $kind = quilt ] && jar=built/client.jar
+          [ $kind = fabric ] && kind=
+          AX_VERSION=${{ matrix.mc }} AX_KIND=$kind AX_JAVA=$(which java) AX_CLIENT=$PWD/$jar \
+            timeout 900 xvfb-run -a go test -run TestRealGame -v -timeout 14m . > real/all.txt 2>&1
+          grep -E "AXOLOTL|^--- |apply failed|Caused by|Injection|Exception|FATAL|realgame_test|rror" real/all.txt | cut -c1-350 | head -40 > real/${{ matrix.mc }}-${{ matrix.kind }}.txt
+          tail -5 real/all.txt | cut -c1-300 >> real/${{ matrix.mc }}-${{ matrix.kind }}.txt
+          rm real/all.txt
+        shell: bash {0}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-${{ matrix.mc }}-${{ matrix.kind }}
+          path: real
+  save:
+    needs: [build, real]
     if: always()
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
         with:
+          pattern: mc-*
           path: mod/out
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: real-*
+          path: mod/out/real
+          merge-multiple: true
       - name: save the results
         run: |
           git config user.name "github-actions[bot]"

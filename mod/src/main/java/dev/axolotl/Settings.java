@@ -6,12 +6,11 @@ import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
-import net.fabricmc.loader.api.FabricLoader;
 
 /** Every choice, kept in config/axolotl.properties. */
 public final class Settings {
 	private static final Properties VALUES = new Properties();
-	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("axolotl.properties");
+	private static final Path FILE = Path.of("config", "axolotl.properties").toAbsolutePath();
 
 	static {
 		try (Reader in = Files.newBufferedReader(FILE)) {
@@ -49,7 +48,7 @@ public final class Settings {
 	}
 
 	public static void save() {
-		try (Writer out = Files.newBufferedWriter(FILE)) {
+		try (Writer out = Files.newBufferedWriter(Files.createDirectories(FILE.getParent()).resolve(FILE.getFileName()))) {
 			VALUES.store(out, "Axolotl Client");
 		} catch (IOException ignored) {
 			// the choices still hold until the game closes

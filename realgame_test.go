@@ -1,0 +1,48 @@
+package main
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+// TestRealGame installs a loader the way the launcher does, starts the real
+// game with the client and lets the client check itself. Only the build machine
+// runs it, with AX_VERSION and AX_KIND set.
+func TestRealGame(t *testing.T) {
+	version, kind := os.Getenv("AX_VERSION"), os.Getenv("AX_KIND")
+	if version == "" {
+		t.Skip("only on the build machine")
+	}
+	osName, javaOverride = "linux", os.Getenv("AX_JAVA")
+	cfg.RAM = 3
+	cfg.Profiles = []Profile{{ID: "check", Version: version, Kind: kind}}
+	jar, err := os.ReadFile(os.Getenv("AX_CLIENT"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := gameDir("check")
+	os.MkdirAll(filepath.Join(dir, "mods"), 0o755)
+	os.WriteFile(filepath.Join(dir, "mods", "axolotl-client.jar"), jar, 0o644)
+	os.WriteFile(filepath.Join(dir, "options.txt"), []byte("onboardAccessibility:false\n"), 0o644)
+	os.Setenv("AXOLOTL_CHECK", "1")
+	err = play(version, "check", "", nil)
+	log, _ := os.ReadFile(filepath.Join(root(), "last-game-log.txt"))
+	for _, line := range strings.Split(string(log), "\n") {
+		if strings.Contains(line, "AXOLOTL") || strings.Contains(line, "apply failed") || strings.Contains(line, "Caused by") ||
+			strings.Contains(line, "Injection") || strings.Contains(line, "Exception:") || strings.Contains(line, "/FATAL") {
+			t.Log(line[:min(len(line), 400)])
+		}
+	}
+	if err != nil {
+		t.Log(err)
+		if b, e := os.ReadFile(filepath.Join(root(), "installer-log.txt")); e == nil {
+			t.Log(string(b[max(0, len(b)-1500):]))
+		}
+	}
+	if !strings.Contains(string(log), "AXOLOTL CHECK PASSED") {
+		t.Log(string(log[max(0, len(log)-2500):]))
+		t.Fatal("the client did not pass in the real game")
+	}
+}

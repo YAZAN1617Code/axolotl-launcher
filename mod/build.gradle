@@ -73,6 +73,20 @@ dependencies {
 	}
 }
 
+// NeoForge and Forge run the game under its real names, so the classes go in as compiled
+['neoforge', 'forge'].each { kind ->
+	tasks.register("${kind}Jar", Jar) {
+		dependsOn 'classes'
+		from sourceSets.main.output
+		exclude 'fabric.mod.json'
+		from "src/loaders/$kind"
+		archiveFileName = "${kind}.jar"
+		if (kind == 'forge') {
+			manifest { attributes 'MixinConfigs': 'axolotl.mixins.json' }
+		}
+	}
+}
+
 // where the game's own code is, for the build machine to read
 tasks.register('classes_') {
 	def where = sourceSets.main.compileClasspath
