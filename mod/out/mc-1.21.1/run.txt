@@ -1,4 +1,0 @@
-Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
-[10:19:29] [Render thread/WARN] (Minecraft) Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
-[10:19:36] [Render thread/INFO] (Minecraft) [STDOUT]: AXOLOTL SHOT
-[10:19:46] [Render thread/INFO] (Minecraft) [STDOUT]: AXOLOTL CHECK PASSED

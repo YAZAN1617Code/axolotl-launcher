@@ -8,6 +8,7 @@ import dev.axolotl.MenuScreen;
 import dev.axolotl.MotionBlur;
 import dev.axolotl.Settings;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import org.spongepowered.asm.mixin.Mixin;
@@ -44,7 +45,7 @@ public class MinecraftMixin {
 			//#endif
 			mc.setScreen(new MenuScreen());
 		} else if (axolotl$ticks == 100) {
-			System.out.println("AXOLOTL SHOT");
+			Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), message -> System.out.println("AXOLOTL SHOT"));
 		} else if (axolotl$ticks == 300) {
 			System.out.println("AXOLOTL CHECK PASSED");
 			mc.stop();
