@@ -4,7 +4,7 @@ package main
 import (
 	"archive/zip"
 	"bytes"
-	_ "embed"
+	"embed"
 	"errors"
 	"image"
 	"image/color"
@@ -16,12 +16,25 @@ import (
 	"strings"
 )
 
-// The Axolotl Client is our own mod (source in mod/), built for one game version.
+// The Axolotl Client is our own mod (source in mod/), built once for every game version it supports.
 //
-//go:embed axolotl-client.jar
-var clientJar []byte
+//go:embed clients
+var clientJars embed.FS
 
-const clientVersion = "1.21.11"
+// clientJar returns the client made for a game version, if there is one.
+func clientJar(version string) ([]byte, error) {
+	if !plainVersion.MatchString(version) {
+		return nil, errors.New("the client does not support this version")
+	}
+	return clientJars.ReadFile("clients/" + version + ".jar")
+}
+
+func hasClient(version string) bool {
+	_, err := clientJar(version)
+	return err == nil
+}
+
+var plainVersion = regexp.MustCompile(`^[0-9]+(\.[0-9]+){1,2}$`)
 
 // addClientMod installs one mod with what it needs, and undoes it all if something is missing.
 func addClientMod(p Profile, name string) error {
@@ -74,7 +87,7 @@ func violetClient(version string, client, boost bool) (string, []string, error) 
 		save()
 	}
 	if client {
-		if err := addOwnClient(p.ID); err != nil {
+		if err := addOwnClient(p.ID, version); err != nil {
 			return "", nil, err
 		}
 	}
@@ -88,12 +101,16 @@ func violetClient(version string, client, boost bool) (string, []string, error) 
 }
 
 // addOwnClient writes the current Axolotl Client into a profile's mods folder.
-func addOwnClient(id string) error {
+func addOwnClient(id, version string) error {
+	jar, err := clientJar(version)
+	if err != nil {
+		return err
+	}
 	dir := filepath.Join(gameDir(id), "mods")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(dir, "axolotl-client.jar"), clientJar, 0o644)
+	return os.WriteFile(filepath.Join(dir, "axolotl-client.jar"), jar, 0o644)
 }
 
 // bedrockPack writes a resource pack with a violet crosshair, which Bedrock imports when opened.

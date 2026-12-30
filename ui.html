@@ -134,7 +134,7 @@ h3,p,b,#tag{overflow-wrap:anywhere}#tag{max-width:100%;box-sizing:border-box}#wh
 <input id="cid" data-p="App ID (one-time setup)" hidden>
 <div class="line"><button id="login" data-t="Add Microsoft account"></button><button id="logout" data-t="Remove this account"></button></div>
 <div class="line"><span class="grow" data-t="Memory"></span><select id="ram"></select></div>
-<label class="line"><input type="checkbox" id="client"><span data-t="Add the Axolotl Client"></span> <small dir="ltr">1.21.11 · Right Shift</small></label>
+<label class="line"><input type="checkbox" id="client"><span data-t="Add the Axolotl Client"></span> <small dir="ltr">1.21 – 1.21.11 · Right Shift</small></label>
 <label class="line"><input type="checkbox" id="full"><span data-t="Game full screen"></span></label>
 <div class="line"><button id="win" data-t="Full screen (F11)"></button><button id="folder" data-t="Open game folder"></button></div>
 </div></section>
@@ -229,7 +229,8 @@ if(wasBusy&&!s.busy)installed();wasBusy=s.busy}
 let listed='';
 function servers(s){const sig=JSON.stringify(s.servers);if(sig===listed)return;listed=sig;
 const mine=s.servers||[],have=new Set(mine.map(v=>v.Address));
-const make=(v,own)=>{const d=row(v.Name,v.Address,t('Join'),()=>{page('home');launch(v.Address)});if(own){const x=document.createElement('button');x.textContent=t('Remove');x.onclick=()=>api('server/remove',{address:v.Address});d.append(x)}return d};
+const make=(v,own)=>{const d=row(v.Name,v.Address,t('Join'),()=>{page('home');launch(v.Address)});if(own){const x=document.createElement('button');x.textContent=t('Remove');x.onclick=()=>api('server/remove',{address:v.Address});d.append(x)}// how far each server is from this computer
+api('server/ping',{address:v.Address}).then(async r=>{if(r.ok)d.querySelector('small').textContent=v.Address+' · '+await r.json()+' ms'});return d};
 $('slist').replaceChildren(...mine.map(v=>make(v,true)),...POPULAR.filter(p=>!have.has(p[1])).map(p=>make({Name:p[0],Address:p[1]},false)))}
 const POPULAR=[['Hypixel','mc.hypixel.net'],['CubeCraft','play.cubecraft.net'],['DonutSMP','donutsmp.net'],['Wynncraft','play.wynncraft.com'],['MCC Island','play.mccisland.net'],['ManaCube','play.manacube.com'],['Minemen Club','minemen.club'],['2b2t','2b2t.org']];
 function launch(server){return api('play',{version:$('ver').value,ram:+$('ram').value,fullscreen:$('full').checked,profile:chosen,server})}

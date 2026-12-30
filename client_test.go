@@ -36,9 +36,9 @@ func TestManagedProfiles(t *testing.T) {
 	if a == b || b == c || a == c || len(x) != 0 || len(y) != len(boostMods) || len(z) != len(y) {
 		t.Fatal("profiles mixed up")
 	}
-	cfg.Profiles = []Profile{{ID: "abc", Version: clientVersion, Client: true}}
+	cfg.Profiles = []Profile{{ID: "abc", Version: "1.21.11", Client: true}}
 	defer func() { cfg.Profiles = nil }()
-	if err := addOwnClient("abc"); err != nil {
+	if err := addOwnClient("abc", "1.21.11"); err != nil {
 		t.Fatal(err)
 	}
 	z2, err := zip.OpenReader(filepath.Join(gameDir("abc"), "mods", "axolotl-client.jar"))

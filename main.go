@@ -325,6 +325,14 @@ func main() {
 		case "/api/skins":
 			json.NewEncoder(w).Encode(savedSkins())
 			return
+		case "/api/server/ping":
+			ms, err := ping(in.Address)
+			if err != nil {
+				http.Error(w, err.Error(), 502)
+				return
+			}
+			json.NewEncoder(w).Encode(ms)
+			return
 		case "/api/server/remove":
 			removeServer(in.Address)
 		case "/api/bedrock/store":
@@ -399,8 +407,8 @@ func main() {
 			mu.Unlock()
 			job(func() error {
 				var skipped []string
-				// our client is made for one version; other versions start without it
-				client = client && version == clientVersion
+				// other versions start without our client
+				client = client && hasClient(version)
 				if !modded && (client || boost) {
 					var err error
 					if id, skipped, err = violetClient(version, client, boost); err != nil {
