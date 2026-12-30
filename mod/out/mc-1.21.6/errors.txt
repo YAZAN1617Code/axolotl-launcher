@@ -1,0 +1,5 @@
+PROBE no module fabric-resource-loader-v1 for 1.21.6: Failed to find module version for module: fabric-resource-loader-v1
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+--
+BUILD SUCCESSFUL in 54s
+5 actionable tasks: 5 executed
