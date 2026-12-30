@@ -12,6 +12,8 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -66,13 +68,11 @@ func loaderFiles(p Profile, v Version, released, libDir string) (l loaded, err e
 		if err = getJSON(quiltMeta+url.PathEscape(v.ID), &list); err != nil || len(list) == 0 {
 			return l, errors.New("Quilt does not support Minecraft " + v.ID)
 		}
-		pick := list[0].Loader.Version
-		for _, e := range list {
-			if !strings.Contains(e.Loader.Version, "-") {
-				pick = e.Loader.Version
-				break
-			}
+		all := make([]string, len(list))
+		for i, e := range list {
+			all[i] = e.Loader.Version
 		}
+		pick := newestLoader(all)
 		if err = getJSON(quiltMeta+url.PathEscape(v.ID)+"/"+url.PathEscape(pick)+"/profile/json", &l.fabricProfile); err != nil {
 			return
 		}
@@ -84,6 +84,33 @@ func loaderFiles(p Profile, v Version, released, libDir string) (l loaded, err e
 		l.keys[libKey(lib.Name)] = true
 	}
 	return
+}
+
+// newestLoader picks the highest finished version; the list is not in that order.
+func newestLoader(all []string) string {
+	number := func(v string) (n [3]int) {
+		v, _, _ = strings.Cut(v, "-")
+		for i, part := range strings.SplitN(v, ".", 3) {
+			n[i], _ = strconv.Atoi(part)
+		}
+		return
+	}
+	best := func(betas bool) (pick string) {
+		for _, v := range all {
+			if strings.Contains(v, "-") != betas {
+				continue
+			}
+			a, b := number(v), number(pick)
+			if pick == "" || slices.Compare(a[:], b[:]) > 0 {
+				pick = v
+			}
+		}
+		return
+	}
+	if v := best(false); v != "" {
+		return v
+	}
+	return best(true)
 }
 
 // neoPrefix is how NeoForge version numbers start for a game version.
