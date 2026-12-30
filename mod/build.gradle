@@ -4,14 +4,76 @@ plugins {
 
 version = '1.0.0'
 
+def mc = (findProperty('mc') ?: '1.21.11') as String
+def parts = mc.tokenize('.')
+int code = 12100 + (parts.size() > 2 ? parts[2] as int : 0)
+
+// One source for every game version: lines between //#if MC >= n and //#endif
+// are kept only where the condition holds.
+def gen = layout.buildDirectory.dir("gen/$mc").get().asFile
+delete gen
+def mixins = []
+fileTree('src/main/java').each { File f ->
+	def keep = [true]
+	def out = new StringBuilder()
+	f.eachLine { String line ->
+		def t = line.trim()
+		if (t.startsWith('//#if ')) {
+			def m = (t =~ /MC (>=|<) (\d+)/)
+			boolean hit = m[0][1] == '>=' ? code >= (m[0][2] as int) : code < (m[0][2] as int)
+			keep << (keep.last() && hit)
+		} else if (t == '//#else') {
+			boolean was = keep.removeLast()
+			keep << (keep.last() && !was)
+		} else if (t == '//#endif') {
+			keep.removeLast()
+		} else if (keep.last()) {
+			out << (code < 12111 ? line.replace('Identifier', 'ResourceLocation') : line) << '\n'
+		}
+	}
+	def rel = file('src/main/java').toPath().relativize(f.toPath()).toString()
+	def to = new File(gen, "java/$rel")
+	to.parentFile.mkdirs()
+	to.text = out.toString()
+	if (rel.startsWith('dev/axolotl/mixin/') && out.toString().contains('@Mixin')) {
+		mixins << f.name - '.java'
+	}
+}
+copy {
+	from 'src/main/resources'
+	into new File(gen, 'res')
+	if (code < 12106) {
+		exclude 'assets/**'
+	}
+}
+def list = new File(gen, 'res/axolotl.mixins.json')
+list.text = list.text.replace('"MIXINS"', mixins.sort().collect { "\"$it\"" }.join(', '))
+def about = new File(gen, 'res/fabric.mod.json')
+about.text = about.text.replace('MCVERSION', mc)
+
+sourceSets.main.java.srcDirs = [new File(gen, 'java')]
+sourceSets.main.resources.srcDirs = [new File(gen, 'res')]
+
+// the parts of Fabric API that let the game read the mod's own files (motion blur)
+def fabricApi_ = ['1.21.6': '0.128.2+1.21.6', '1.21.7': '0.129.0+1.21.7', '1.21.8': '0.136.1+1.21.8',
+		'1.21.9': '0.134.1+1.21.9', '1.21.10': '0.138.4+1.21.10', '1.21.11': '0.141.7+1.21.11']
+
 dependencies {
-	minecraft "com.mojang:minecraft:1.21.11"
+	minecraft "com.mojang:minecraft:$mc"
 	mappings loom.officialMojangMappings()
 	modImplementation "net.fabricmc:fabric-loader:0.20.1"
-	// only the part of Fabric API that lets the game read the mod's own files, carried inside the jar
-	['fabric-api-base', 'fabric-resource-loader-v0', 'fabric-resource-loader-v1'].each {
-		include modImplementation(fabricApi.module(it, "0.141.7+1.21.11"))
+	if (code >= 12106) {
+		['fabric-api-base', 'fabric-resource-loader-v0', 'fabric-resource-loader-v1'].each {
+			try {
+				include modImplementation(fabricApi.module(it, fabricApi_[mc]))
+			} catch (Exception e) {
+				println "PROBE no module $it for $mc: $e.message"
+			}
+		}
 	}
 }
 
-tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+tasks.withType(JavaCompile).configureEach {
+	options.release = 21
+	options.compilerArgs << '-Xmaxerrs' << '200'
+}

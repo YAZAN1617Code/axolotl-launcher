@@ -3,7 +3,9 @@ package dev.axolotl;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+//#if MC >= 12106
 import net.minecraft.client.renderer.fog.FogRenderer;
+//#endif
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -28,6 +30,7 @@ public final class Extras {
 
 	/** Only touches the fog when the choice changes. */
 	public static void syncFog() {
+		//#if MC >= 12106
 		boolean wanted = Module.BACTRO.on() && Settings.flag("bactro.nofog", false);
 		if (wanted == fogRemoved) {
 			return;
@@ -36,6 +39,7 @@ public final class Extras {
 			FogRenderer.toggleFog();
 		}
 		fogRemoved = wanted;
+		//#endif
 	}
 
 	public static int count(Item item) {
@@ -103,11 +107,7 @@ public final class Extras {
 		}
 		int x = g.guiWidth() / 2, y = g.guiHeight() / 2;
 		if (Settings.flag("crosshair.elytra", true) && mc.player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)) {
-			g.pose().pushMatrix();
-			g.pose().translate(x - 5, y + 9);
-			g.pose().scale(0.65f, 0.65f);
-			g.renderItem(new ItemStack(Items.ELYTRA), 0, 0);
-			g.pose().popMatrix();
+			Compat.item(g, new ItemStack(Items.ELYTRA), x - 5, y + 9, 0.65f);
 			if (Settings.flag("crosshair.rockets", true)) {
 				g.drawString(mc.font, Integer.toString(count(Items.FIREWORK_ROCKET)), x + 8, y + 11, 0xFFFFFFFF, true);
 			}

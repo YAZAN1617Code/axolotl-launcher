@@ -1,3 +1,4 @@
+//#if MC >= 12106
 package dev.axolotl.mixin;
 
 import com.mojang.blaze3d.resource.CrossFrameResourcePool;
@@ -28,3 +29,4 @@ public class BlurMixin {
 		}
 	}
 }
+//#endif

@@ -81,6 +81,7 @@ public class OptionsScreen extends Screen {
 			}
 			case BLUR -> option(() -> "Strength: " + MotionBlur.STRENGTHS[MotionBlur.strength()],
 					() -> Settings.set("blur.strength", (MotionBlur.strength() + 1) % MotionBlur.STRENGTHS.length));
+			case PING -> toggle("Colour by speed", "ping.shade", true);
 			default -> {
 			}
 		}

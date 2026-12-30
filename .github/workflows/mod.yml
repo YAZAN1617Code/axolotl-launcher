@@ -1,4 +1,3 @@
-# Builds the Axolotl Client mod and saves the result on this branch.
 name: build mod
 on:
   push:
@@ -9,6 +8,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ['1.21', '1.21.1', '1.21.2', '1.21.3', '1.21.4', '1.21.5', '1.21.6', '1.21.7', '1.21.8', '1.21.9', '1.21.10', '1.21.11']
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
@@ -21,18 +24,45 @@ jobs:
       - name: build
         working-directory: mod
         run: |
-          set -o pipefail
           mkdir -p out
-          if gradle build --stacktrace 2>&1 | tee out/log.txt; then
-            cp build/libs/axolotl-client-1.0.0.jar out/
-          fi
+          gradle build -Pmc=${{ matrix.mc }} --stacktrace > out/log.txt 2>&1
+          if [ $? -eq 0 ]; then cp build/libs/axolotl-client-1.0.0.jar out/client.jar; fi
+          grep -E "error:|symbol:|location:|BUILD|PROBE|What went wrong" -A1 out/log.txt | head -150 > out/errors.txt
+          rm out/log.txt
+        shell: bash {0}
       - name: start the game and check every hook
         working-directory: mod
         run: |
+          [ -f out/client.jar ] || exit 0
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
-          AXOLOTL_CHECK=1 timeout 900 xvfb-run -a gradle runClient --stacktrace > out/run.txt 2>&1 || true
-          tail -c 60000 out/run.txt > out/run.tail && mv out/run.tail out/run.txt
-      - name: save the result
+          AXOLOTL_CHECK=1 timeout 600 xvfb-run -a gradle runClient -Pmc=${{ matrix.mc }} --stacktrace > out/run.log 2>&1
+          grep -E "AXOLOTL|apply failed|Invalid descriptor|InjectionError|Mixin.*(ERROR|WARN)|Failed to load post|hader|Incompatible|requires|Critical injection|Caused by" out/run.log | cut -c1-400 | head -40 > out/run.txt
+          rm out/run.log
+        shell: bash {0}
+      - name: show the game methods the hooks need
+        working-directory: mod
+        run: |
+          jar=$(find . "$HOME/.gradle/caches/fabric-loom" -name 'minecraft-merged*.jar' | grep -iv sources | head -1)
+          for c in client.renderer.ItemInHandRenderer client.renderer.ScreenEffectRenderer client.renderer.GameRenderer client.renderer.LightTexture client.KeyboardHandler client.renderer.entity.player.PlayerRenderer client.renderer.entity.player.AvatarRenderer client.renderer.entity.LivingEntityRenderer; do
+            echo "== $c"
+            javap -p -classpath "$jar" net.minecraft.$c 2>/dev/null | grep -E " (renderArmWithItem|renderFire|renderItemActivationAnimation|getFov|bobHurt|render|renderLevel|updateLightTexture|keyPress|shouldShowName|getNightVisionScale)\("
+          done > out/api.txt
+          true
+        shell: bash {0}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mc-${{ matrix.mc }}
+          path: mod/out
+  save:
+    needs: build
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          path: mod/out
+      - name: save the results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

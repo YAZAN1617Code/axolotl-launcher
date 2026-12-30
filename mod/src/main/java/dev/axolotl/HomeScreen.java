@@ -8,7 +8,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -33,7 +32,11 @@ public class HomeScreen extends Screen {
 				logoWidth = image.getWidth();
 				logoHeight = image.getHeight();
 				net.minecraft.client.Minecraft.getInstance().getTextureManager()
+						//#if MC >= 12105
 						.register(LOGO, new DynamicTexture(() -> "axolotl logo", image));
+						//#else
+						.register(LOGO, new DynamicTexture(image));
+						//#endif
 			}
 		} catch (IOException ignored) {
 			// the name is written as text instead
@@ -84,7 +87,7 @@ public class HomeScreen extends Screen {
 			int w = Math.min(192, width - 20);
 			int h = w * logoHeight / logoWidth;
 			int y = Math.max(4, (height / 2 - 12 - h) / 2);
-			g.blit(RenderPipelines.GUI_TEXTURED, LOGO, (width - w) / 2, y, 0, 0, w, h, w, h);
+			Compat.picture(g, LOGO, (width - w) / 2, y, w, h);
 		} else {
 			g.drawCenteredString(font, "§lAXOLOTL CLIENT", width / 2, height / 4, 0xFFF0B4DC);
 		}

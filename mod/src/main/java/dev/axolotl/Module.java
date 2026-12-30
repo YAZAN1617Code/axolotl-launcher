@@ -24,7 +24,8 @@ public enum Module {
 	BACTRO("bactro", "Bactro", "Fullbright, fog, pumpkin, night vision", true, -1, -1),
 	CROSSHAIR("crosshair", "Crosshair Addons", "Elytra, rockets, target, arrow hits", true, -1, -1),
 	NAMETAG("nametag", "NameTag", "See your own name (F5)", true, -1, -1),
-	BLUR("blur", "Motion Blur", "Smooth trail when you turn", false, -1, -1);
+	BLUR("blur", "Motion Blur", "Smooth trail when you turn", false, -1, -1),
+	PING("ping", "Ping", "Your delay to the server", true, 4, 176);
 
 	public final String id, title, about;
 	private final boolean start;
@@ -39,8 +40,17 @@ public enum Module {
 		this.startY = y;
 	}
 
+	/** Whether this game version has what the module needs. */
+	public boolean here() {
+		//#if MC < 12106
+		return this != BLUR;
+		//#else
+		return true;
+		//#endif
+	}
+
 	public boolean on() {
-		return Settings.flag(id + ".on", start);
+		return here() && Settings.flag(id + ".on", start);
 	}
 
 	public void toggle() {

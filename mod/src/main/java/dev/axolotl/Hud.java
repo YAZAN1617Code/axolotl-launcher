@@ -21,11 +21,11 @@ public final class Hud {
 	}
 
 	public static boolean held(int key) {
-		return GLFW.glfwGetKey(Minecraft.getInstance().getWindow().handle(), key) == GLFW.GLFW_PRESS;
+		return GLFW.glfwGetKey(Compat.window(), key) == GLFW.GLFW_PRESS;
 	}
 
 	public static boolean mouse(int button) {
-		return GLFW.glfwGetMouseButton(Minecraft.getInstance().getWindow().handle(), button) == GLFW.GLFW_PRESS;
+		return GLFW.glfwGetMouseButton(Compat.window(), button) == GLFW.GLFW_PRESS;
 	}
 
 	/** How much the view is magnified right now. */
@@ -105,6 +105,9 @@ public final class Hud {
 				g.fill(x, y, x + mc.font.width(text) + 6, y + 13, 0x80000000);
 			}
 			int color = color(m);
+			if (m == Module.PING && Settings.flag("ping.shade", true) && ping() >= 0) {
+				color = ping() < 60 ? 0xFF86EFAC : ping() < 130 ? 0xFFFDE047 : 0xFFFB7185;
+			}
 			if (m == Module.SHIELD && "BLOCKING".equals(Shield.state())) {
 				color = 0xFF86EFAC;
 			} else if (m == Module.SHIELD && "DISABLED".equals(Shield.state())) {
@@ -122,6 +125,16 @@ public final class Hud {
 		return m == Module.KEYS ? 86 : m == Module.ARMOR ? 70 : 13;
 	}
 
+	// what the server measured for this player, or -1 when not connected
+	private static int ping() {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.getConnection() == null || mc.player == null) {
+			return -1;
+		}
+		var info = mc.getConnection().getPlayerInfo(mc.player.getUUID());
+		return info == null ? -1 : info.getLatency();
+	}
+
 	private static String text(Minecraft mc, Module m) {
 		if (m == Module.FPS) {
 			return "FPS " + mc.getFps();
@@ -131,6 +144,10 @@ public final class Hud {
 		}
 		if (m == Module.TOTEM) {
 			return "Totems " + Extras.count(Items.TOTEM_OF_UNDYING);
+		}
+		if (m == Module.PING) {
+			int ping = ping();
+			return "Ping " + (ping < 0 ? "-" : Integer.toString(ping)) + " ms";
 		}
 		if (m == Module.SHIELD) {
 			String state = Shield.state();

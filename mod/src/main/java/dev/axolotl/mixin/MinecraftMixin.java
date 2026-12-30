@@ -1,6 +1,8 @@
 package dev.axolotl.mixin;
 
+//#if MC >= 12106
 import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
+//#endif
 import dev.axolotl.HomeScreen;
 import dev.axolotl.MotionBlur;
 import dev.axolotl.Settings;
@@ -33,9 +35,11 @@ public class MinecraftMixin {
 		}
 		axolotl$checked = true;
 		MixinEnvironment.getCurrentEnvironment().audit();
+		//#if MC >= 12106
 		for (int i = 0; i < MotionBlur.STRENGTHS.length; i++) {
 			System.out.println("AXOLOTL BLUR " + i + " " + MotionBlur.apply(i, GraphicsResourceAllocator.UNPOOLED));
 		}
+		//#endif
 		System.out.println("AXOLOTL CHECK PASSED");
 		mc.stop();
 	}
