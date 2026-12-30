@@ -10,10 +10,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(GameRenderer.class)
 public class ZoomMixin {
 	@Inject(method = "getFov", at = @At("RETURN"), cancellable = true)
+	//#if MC >= 12102
 	private void axolotl$zoom(CallbackInfoReturnable<Float> info) {
+	//#else
+	private void axolotl$zoom(CallbackInfoReturnable<Double> info) {
+	//#endif
 		float power = Hud.zoom();
 		if (power > 1) {
+			//#if MC >= 12102
 			info.setReturnValue(info.getReturnValueF() / power);
+			//#else
+			info.setReturnValue(info.getReturnValueD() / power);
+			//#endif
 		}
 	}
 }

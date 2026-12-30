@@ -25,8 +25,13 @@ public class NameTagMixin {
 	@Inject(method = "shouldShowName(Lnet/minecraft/world/entity/Avatar;D)Z", at = @At("HEAD"), cancellable = true)
 	private void axolotl$own(Avatar entity, double distance, CallbackInfoReturnable<Boolean> info) {
 	//#else
+	//#if MC < 12102
+	@Inject(method = "shouldShowName(Lnet/minecraft/world/entity/LivingEntity;)Z", at = @At("HEAD"), cancellable = true)
+	private void axolotl$own(LivingEntity entity, CallbackInfoReturnable<Boolean> info) {
+	//#else
 	@Inject(method = "shouldShowName(Lnet/minecraft/world/entity/LivingEntity;D)Z", at = @At("HEAD"), cancellable = true)
 	private void axolotl$own(LivingEntity entity, double distance, CallbackInfoReturnable<Boolean> info) {
+	//#endif
 	//#endif
 		Minecraft mc = Minecraft.getInstance();
 		if (Module.NAMETAG.on() && entity == mc.player && !mc.options.hideGui && !mc.options.getCameraType().isFirstPerson()) {
