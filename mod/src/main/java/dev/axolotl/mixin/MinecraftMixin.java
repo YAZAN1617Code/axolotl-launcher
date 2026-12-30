@@ -4,6 +4,7 @@ package dev.axolotl.mixin;
 import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
 //#endif
 import dev.axolotl.HomeScreen;
+import dev.axolotl.MenuScreen;
 import dev.axolotl.MotionBlur;
 import dev.axolotl.Settings;
 import net.minecraft.client.Minecraft;
@@ -24,24 +25,30 @@ public class MinecraftMixin {
 	public Screen screen;
 
 	@Unique
-	private boolean axolotl$checked;
+	private int axolotl$ticks;
 
-	// the build machine starts the game once to prove every hook still fits it
+	// the build machine starts the game once: every hook must fit, and the menu must draw
 	@Inject(method = "tick", at = @At("HEAD"))
 	private void axolotl$check(CallbackInfo info) {
 		Minecraft mc = (Minecraft) (Object) this;
-		if (axolotl$checked || System.getenv("AXOLOTL_CHECK") == null || mc.getOverlay() != null) {
+		if (System.getenv("AXOLOTL_CHECK") == null || mc.getOverlay() != null) {
 			return;
 		}
-		axolotl$checked = true;
-		MixinEnvironment.getCurrentEnvironment().audit();
-		//#if MC >= 12106
-		for (int i = 0; i < MotionBlur.STRENGTHS.length; i++) {
-			System.out.println("AXOLOTL BLUR " + i + " " + MotionBlur.apply(i, GraphicsResourceAllocator.UNPOOLED));
+		axolotl$ticks++;
+		if (axolotl$ticks == 1) {
+			MixinEnvironment.getCurrentEnvironment().audit();
+			//#if MC >= 12106
+			for (int i = 0; i < MotionBlur.STRENGTHS.length; i++) {
+				System.out.println("AXOLOTL BLUR " + i + " " + MotionBlur.apply(i, GraphicsResourceAllocator.UNPOOLED));
+			}
+			//#endif
+			mc.setScreen(new MenuScreen());
+		} else if (axolotl$ticks == 100) {
+			System.out.println("AXOLOTL SHOT");
+		} else if (axolotl$ticks == 300) {
+			System.out.println("AXOLOTL CHECK PASSED");
+			mc.stop();
 		}
-		//#endif
-		System.out.println("AXOLOTL CHECK PASSED");
-		mc.stop();
 	}
 
 	@Inject(method = "setScreen", at = @At("TAIL"))

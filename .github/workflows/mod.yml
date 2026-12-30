@@ -34,8 +34,17 @@ jobs:
         working-directory: mod
         run: |
           [ -f out/client.jar ] || exit 0
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
-          AXOLOTL_CHECK=1 timeout 600 xvfb-run -a gradle runClient -Pmc=${{ matrix.mc }} --stacktrace > out/run.log 2>&1
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri imagemagick > /dev/null
+          Xvfb :99 -screen 0 854x480x24 > /dev/null 2>&1 &
+          export DISPLAY=:99
+          mkdir -p run && printf 'guiScale:2\nonboardAccessibility:false\n' > run/options.txt
+          AXOLOTL_CHECK=1 timeout 600 gradle runClient -Pmc=${{ matrix.mc }} --stacktrace > out/run.log 2>&1 &
+          game=$!
+          while kill -0 $game 2>/dev/null; do
+            if grep -q "AXOLOTL SHOT" out/run.log; then import -window root -resize 854x480 out/menu.png; break; fi
+            sleep 1
+          done
+          wait $game
           grep -E "AXOLOTL|apply failed|Invalid descriptor|InjectionError|Mixin.*(ERROR|WARN)|Failed to load post|hader|Incompatible|requires|Critical injection|Caused by" out/run.log | cut -c1-400 | head -40 > out/run.txt
           rm out/run.log
         shell: bash {0}

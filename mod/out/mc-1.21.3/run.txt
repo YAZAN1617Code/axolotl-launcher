@@ -1,2 +1,0 @@
-Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
-[10:16:49] [Render thread/INFO] (Minecraft) [STDOUT]: AXOLOTL CHECK PASSED
