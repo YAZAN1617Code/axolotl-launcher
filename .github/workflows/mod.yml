@@ -26,24 +26,12 @@ jobs:
           if gradle build --stacktrace 2>&1 | tee out/log.txt; then
             cp build/libs/axolotl-client-1.0.0.jar out/
           fi
-      - name: list the game methods the mod hooks into
+      - name: start the game and check every hook
         working-directory: mod
         run: |
-          : > out/api.txt
-          for jar in $(find . "$HOME/.gradle/caches/fabric-loom" -name 'minecraft-merged*.jar' | grep -iv sources); do
-            for c in client.renderer.ItemInHandRenderer client.renderer.ScreenEffectRenderer client.renderer.GameRenderer client.renderer.LightTexture client.renderer.fog.FogRenderer client.particle.ParticleEngine client.particle.Particle client.renderer.entity.LivingEntityRenderer client.renderer.entity.player.AvatarRenderer client.renderer.entity.EntityRenderDispatcher client.KeyboardHandler client.KeyMapping client.gui.Gui client.multiplayer.ClientPacketListener world.food.FoodProperties world.food.FoodData network.protocol.game.ClientboundGameEventPacket; do
-              c=net.minecraft.$c
-              unzip -l "$jar" | grep -q "$(echo $c | tr . /).class" || continue
-              echo "== $c" >> out/api.txt
-              javap -p -classpath "$jar" $c >> out/api.txt || true
-            done
-            for c in client.renderer.LightTexture client.renderer.ScreenEffectRenderer; do
-              javap -c -p -classpath "$jar" net.minecraft.$c | grep -E "^  [a-zA-Z]|invoke|getfield|getstatic" >> out/api.txt || true
-            done
-            javap -p -classpath "$jar" net.minecraft.client.Options | grep -i hotbar >> out/api.txt || true
-            javap -p -s -classpath "$jar" net.minecraft.client.renderer.entity.player.AvatarRenderer | grep -A1 shouldShowName >> out/api.txt || true
-            break
-          done
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
+          AXOLOTL_CHECK=1 timeout 900 xvfb-run -a gradle runClient --stacktrace > out/run.txt 2>&1 || true
+          tail -c 60000 out/run.txt > out/run.tail && mv out/run.tail out/run.txt
       - name: save the result
         run: |
           git config user.name "github-actions[bot]"
