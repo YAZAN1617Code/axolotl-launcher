@@ -35,8 +35,10 @@ jobs:
       - name: show the game files the blur is built from
         working-directory: mod
         run: |
+          set +e
           jar=$(find . "$HOME/.gradle/caches/fabric-loom" -name 'minecraft-merged*.jar' | grep -iv sources | head -1)
           {
+            unzip -l "$jar" | grep -E "shaders/(post|core/screenquad)|post_effect/" | awk '{print $4}'
             for f in post_effect/creeper.json shaders/post/color_convolve.fsh shaders/post/blit.fsh shaders/core/screenquad.vsh; do
               echo "== $f"; unzip -p "$jar" assets/minecraft/$f
             done
