@@ -409,6 +409,12 @@ func main() {
 				var skipped []string
 				// other versions start without our client
 				client = client && hasClient(version)
+				// the player's own Fabric and Quilt profiles get the client too
+				if modded && (p.Kind == "" || p.Kind == "quilt") {
+					if err := fitClient(p.ID, version, client); err != nil {
+						return err
+					}
+				}
 				if !modded && (client || boost) {
 					var err error
 					if id, skipped, err = violetClient(version, client, boost); err != nil {

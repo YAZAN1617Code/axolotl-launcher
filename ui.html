@@ -179,14 +179,25 @@ for(let y=0;y<54;y++)for(let x=0;x<100;x++)if(!solid(x,y)&&(solid(x+1,y)||solid(
 g.fillStyle='#6e2f66';edge.forEach(([x,y])=>g.fillRect(x,y,1,1));return c}
 function tex(colors,size=16){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d');let n=7;
 for(let y=0;y<size;y++)for(let x=0;x<size;x++){n=(n*75+74)%65537;g.fillStyle=colors[n%colors.length];g.fillRect(x,y,1,1)}return c}
-const sand=tex(['#d9cf9a','#cfc38a','#e3daaa','#c4b77e']),grass=tex(['#6b536f','#785e7c','#614a65']);
+// a block landscape of our own, shown until the game's title background is there
+const earth=tex(['#6e4a37','#7a5540','#604030','#855f48'],8),turf=tex(['#5fa043','#6db34c','#529038','#77bd55'],8),
+leaf=tex(['#3c7a35','#468a3d','#32692d','#529a47'],8),bark=tex(['#5a4128','#6a4d30','#4d3722'],8),
+stone=tex(['#7d7d86','#8a8a93','#6f6f78'],8),sand=tex(['#d9cf9a','#cfc38a','#e3daaa'],8);
 const sc=$('scene').getContext('2d'),pet=axolotl();
-function scene(t){sc.clearRect(0,0,224,92);
-[[34,56],[72,46],[176,50],[208,58]].forEach(([x,h],n)=>{const pts=[];for(let i=0;i<=6;i++)pts.push([x+Math.round(Math.sin(i*1.4+t/700+n)*3*i/6+Math.sin(i+n)*2),92-h*i/6]);
-stroke(sc,pts,3,'#006a57',1);stroke(sc,pts.map(([a,b])=>[a-1,b]),0,'#12906f')});
-for(let i=0;i<9;i++){const y=88-((t/60+i*31)%92);sc.fillStyle='#e5d0e9';sc.fillRect((i*53+17)%224,Math.round(y),2,2)}
-for(let x=0;x<224;x+=12){sc.drawImage(x%60===24?grass:sand,x,82,12,12);sc.fillStyle='#0003';sc.fillRect(x,82,1,12);sc.fillRect(x,82,12,1)}
-sc.drawImage(pet,116,18+Math.round(Math.sin(t/600)*2))}
+const LAND=[6,6,7,7,6,5,4,3,2,2,2,2,2,2,3,4,4,5,5,6,7,8,8,8,7,6,6,5];
+function slab(x,y,w,h,c){sc.fillStyle=c;sc.fillRect(x,y,w,h)}
+function cloud(x,y){slab(x,y,26,6,'#fde8f5');slab(x+6,y-4,14,4,'#fde8f5');slab(x+2,y+6,20,2,'#e8c4e4')}
+function tree(col){const x=col*8,y=92-LAND[col]*8;for(let i=1;i<=2;i++)sc.drawImage(bark,x,y-i*8,8,8);
+for(const[dx,dy]of[[-2,-3],[-1,-3],[0,-3],[1,-3],[2,-3],[-1,-4],[0,-4],[1,-4],[-1,-5],[0,-5],[1,-5]])sc.drawImage(leaf,x+dx*8,y+dy*8,8,8)}
+function scene(t){const sky=sc.createLinearGradient(0,0,0,92);sky.addColorStop(0,'#3d2a7a');sky.addColorStop(.6,'#a85a9e');sky.addColorStop(1,'#f4a582');sc.fillStyle=sky;sc.fillRect(0,0,224,92);
+slab(128,30,14,14,'#ffd98a');slab(130,32,10,10,'#fff0bf');
+for(const[x,y,v]of[[10,16,260],[90,28,340],[190,10,300]])cloud(Math.round((x+t/v)%260)-30,y);
+for(let x=0;x<224;x+=8){const h=24+Math.round(Math.sin(x/23)*2+Math.sin(x/9))*4;slab(x,92-h-16,8,h+16,'#5a3f73')}
+LAND.forEach((h,col)=>{const x=col*8,top=92-h*8;for(let y=top;y<92;y+=8)sc.drawImage(y===top?(h<3?sand:turf):y>top+16?stone:earth,x,y,8,8);
+if(h>2){sc.drawImage(earth,x,top+4,8,4);sc.drawImage(turf,0,0,8,4,x,top,8,4)}});
+slab(64,68,48,8,'#3f7fd0cc');for(let i=0;i<5;i++)slab(66+Math.round((i*11+t/220)%42),69+i%3*2,3,1,'#bfe0ff');
+tree(5);tree(19);
+sc.drawImage(pet,68,54+Math.round(Math.sin(t/600)*2),40,22)}
 let drawn=0;function frame(t){if(!drawn||(document.body.className!=='low'&&!away()&&$('scene').offsetParent&&t-drawn>100)){scene(t);drawn=t||1}requestAnimationFrame(frame)}requestAnimationFrame(frame);
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
@@ -288,11 +299,14 @@ all('nav [data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.datas
 all('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;$('servers').hidden=kind!=='servers';$('content').hidden=kind==='servers';all('[data-kind]').forEach(x=>x.classList.toggle('on',x===b));$('results').replaceChildren();$('have').replaceChildren();$('q').value='';installed();find()});
 for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
 function picture(name,show){const i=new Image();i.onload=()=>show(i.src);i.onerror=()=>show('');i.src='/asset/'+name+'?k='+K+'&t='+Date.now()}
+// a picture of one dull colour is a stand-in, not a background
+function plain_(img){const c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d');g.drawImage(img,0,0,16,16);
+const d=g.getImageData(0,0,16,16).data;let low=765,high=0,tint=0;for(let i=0;i<d.length;i+=4){const sum=d[i]+d[i+1]+d[i+2];low=Math.min(low,sum);high=Math.max(high,sum);tint=Math.max(tint,Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]))}return tint<24||high-low<30}
 // the title screen background of the player's own Minecraft, turning slowly
 let panoTried=0,panoOn=false;
 async function panorama(){if(panoOn||Date.now()-panoTried<5000)return;panoTried=Date.now();
 const faces=await Promise.all([1,3,4,5,0,2].map(i=>new Promise(done=>{const img=new Image();img.onload=()=>done(img);img.onerror=()=>done(null);img.src='/panorama/'+i+'?k='+K})));
-if(panoOn||faces.some(f=>!f))return;const c=$('pano'),gl=c.getContext('webgl');if(!gl)return;panoOn=true;
+if(panoOn||faces.some(f=>!f))return;const c=$('pano'),gl=c.getContext('webgl',{preserveDrawingBuffer:true});if(!gl||faces.every(plain_))return;panoOn=true;
 const prog=gl.createProgram();for(const[type,code] of[[gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0,1);}'],
 [gl.FRAGMENT_SHADER,'precision highp float;varying vec2 v;uniform samplerCube t;uniform vec2 size;uniform float yaw;void main(){vec3 d=vec3(v.x*size.x,v.y*size.y-.08,1.);float s=sin(yaw),k=cos(yaw);gl_FragColor=textureCube(t,vec3(d.x*k+d.z*s,d.y,d.z*k-d.x*s));}']]){
 const sh=gl.createShader(type);gl.shaderSource(sh,code);gl.compileShader(sh);gl.attachShader(prog,sh)}gl.linkProgram(prog);gl.useProgram(prog);

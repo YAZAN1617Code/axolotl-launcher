@@ -100,6 +100,18 @@ func violetClient(version string, client, boost bool) (string, []string, error) 
 	return p.ID, skipped, nil
 }
 
+// fitClient puts the client into a profile, or takes it out when it is not wanted.
+func fitClient(id, version string, want bool) error {
+	if want {
+		return addOwnClient(id, version)
+	}
+	err := os.Remove(filepath.Join(gameDir(id), "mods", "axolotl-client.jar"))
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	return err
+}
+
 // addOwnClient writes the current Axolotl Client into a profile's mods folder.
 func addOwnClient(id, version string) error {
 	jar, err := clientJar(version)

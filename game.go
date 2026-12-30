@@ -449,6 +449,7 @@ func play(id, profileID, server string, skipped []string) error {
 	}
 	game := gameDir(profileID)
 	os.MkdirAll(game, 0o755)
+	share(game, rel.ReleaseTime)
 	name := v.ID
 	if loader.id != "" {
 		name = loader.id
