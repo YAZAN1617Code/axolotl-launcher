@@ -409,9 +409,9 @@ func main() {
 				var skipped []string
 				// other versions start without our client
 				client = client && hasClient(version)
-				// the player's own Fabric and Quilt profiles get the client too
-				if modded && (p.Kind == "" || p.Kind == "quilt") {
-					if err := fitClient(p.ID, version, client); err != nil {
+				// the player's own profiles get the client too, whatever their loader
+				if modded {
+					if err := fitClient(p.ID, p.Kind, version, client); err != nil {
 						return err
 					}
 				}

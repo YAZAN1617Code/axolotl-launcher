@@ -21,16 +21,23 @@ import (
 //go:embed clients
 var clientJars embed.FS
 
-// clientJar returns the client made for a game version, if there is one.
-func clientJar(version string) ([]byte, error) {
+// clientJar returns the client made for a loader and game version, if there is one.
+// Quilt runs the Fabric client; "" is Fabric.
+func clientJar(kind, version string) ([]byte, error) {
 	if !plainVersion.MatchString(version) {
 		return nil, errors.New("the client does not support this version")
 	}
-	return clientJars.ReadFile("clients/" + version + ".jar")
+	switch kind {
+	case "", "quilt":
+		return clientJars.ReadFile("clients/" + version + ".jar")
+	case "forge", "neoforge":
+		return clientJars.ReadFile("clients/" + kind + "/" + version + ".jar")
+	}
+	return nil, errors.New("the client does not support this loader")
 }
 
 func hasClient(version string) bool {
-	_, err := clientJar(version)
+	_, err := clientJar("", version)
 	return err == nil
 }
 
@@ -87,7 +94,7 @@ func violetClient(version string, client, boost bool) (string, []string, error) 
 		save()
 	}
 	if client {
-		if err := addOwnClient(p.ID, version); err != nil {
+		if err := addOwnClient(p.ID, "", version); err != nil {
 			return "", nil, err
 		}
 	}
@@ -101,9 +108,9 @@ func violetClient(version string, client, boost bool) (string, []string, error) 
 }
 
 // fitClient puts the client into a profile, or takes it out when it is not wanted.
-func fitClient(id, version string, want bool) error {
-	if want {
-		return addOwnClient(id, version)
+func fitClient(id, kind, version string, want bool) error {
+	if _, err := clientJar(kind, version); want && err == nil {
+		return addOwnClient(id, kind, version)
 	}
 	err := os.Remove(filepath.Join(gameDir(id), "mods", "axolotl-client.jar"))
 	if errors.Is(err, os.ErrNotExist) {
@@ -113,8 +120,8 @@ func fitClient(id, version string, want bool) error {
 }
 
 // addOwnClient writes the current Axolotl Client into a profile's mods folder.
-func addOwnClient(id, version string) error {
-	jar, err := clientJar(version)
+func addOwnClient(id, kind, version string) error {
+	jar, err := clientJar(kind, version)
 	if err != nil {
 		return err
 	}

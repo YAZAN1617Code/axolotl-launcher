@@ -38,7 +38,7 @@ func TestManagedProfiles(t *testing.T) {
 	}
 	cfg.Profiles = []Profile{{ID: "abc", Version: "1.21.11", Client: true}}
 	defer func() { cfg.Profiles = nil }()
-	if err := addOwnClient("abc", "1.21.11"); err != nil {
+	if err := addOwnClient("abc", "", "1.21.11"); err != nil {
 		t.Fatal(err)
 	}
 	z2, err := zip.OpenReader(filepath.Join(gameDir("abc"), "mods", "axolotl-client.jar"))

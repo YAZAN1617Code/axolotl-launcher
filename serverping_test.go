@@ -31,3 +31,13 @@ func TestClientVersions(t *testing.T) {
 		}
 	}
 }
+
+func TestClientForEveryLoader(t *testing.T) {
+	for _, kind := range loaderKinds {
+		for _, v := range []string{"1.21", "1.21.4", "1.21.11"} {
+			if _, err := clientJar(kind, v); err != nil {
+				t.Fatal("no client for", kind, v)
+			}
+		}
+	}
+}
