@@ -1,0 +1,1490 @@
+== net.minecraft.client.renderer.ItemInHandRenderer
+Compiled from "ItemInHandRenderer.java"
+public class net.minecraft.client.renderer.ItemInHandRenderer {
+  private static final net.minecraft.client.renderer.rendertype.RenderType MAP_BACKGROUND;
+  private static final net.minecraft.client.renderer.rendertype.RenderType MAP_BACKGROUND_CHECKERBOARD;
+  private static final float ITEM_SWING_X_POS_SCALE;
+  private static final float ITEM_SWING_Y_POS_SCALE;
+  private static final float ITEM_SWING_Z_POS_SCALE;
+  private static final float ITEM_HEIGHT_SCALE;
+  private static final float ITEM_POS_X;
+  private static final float ITEM_POS_Y;
+  private static final float ITEM_POS_Z;
+  private static final float ITEM_PRESWING_ROT_Y;
+  private static final float ITEM_SWING_X_ROT_AMOUNT;
+  private static final float ITEM_SWING_Y_ROT_AMOUNT;
+  private static final float ITEM_SWING_Z_ROT_AMOUNT;
+  private static final float EAT_JIGGLE_X_ROT_AMOUNT;
+  private static final float EAT_JIGGLE_Y_ROT_AMOUNT;
+  private static final float EAT_JIGGLE_Z_ROT_AMOUNT;
+  private static final float EAT_JIGGLE_X_POS_SCALE;
+  private static final float EAT_JIGGLE_Y_POS_SCALE;
+  private static final float EAT_JIGGLE_Z_POS_SCALE;
+  private static final double EAT_JIGGLE_EXPONENT;
+  private static final float EAT_EXTRA_JIGGLE_CUTOFF;
+  private static final float EAT_EXTRA_JIGGLE_SCALE;
+  private static final float ARM_SWING_X_POS_SCALE;
+  private static final float ARM_SWING_Y_POS_SCALE;
+  private static final float ARM_SWING_Z_POS_SCALE;
+  private static final float ARM_SWING_Y_ROT_AMOUNT;
+  private static final float ARM_SWING_Z_ROT_AMOUNT;
+  private static final float ARM_HEIGHT_SCALE;
+  private static final float ARM_POS_SCALE;
+  private static final float ARM_POS_X;
+  private static final float ARM_POS_Y;
+  private static final float ARM_POS_Z;
+  private static final float ARM_PRESWING_ROT_Y;
+  private static final float ARM_PREROTATION_X_OFFSET;
+  private static final float ARM_PREROTATION_Y_OFFSET;
+  private static final float ARM_PREROTATION_Z_OFFSET;
+  private static final float ARM_POSTROTATION_X_OFFSET;
+  private static final int ARM_ROT_X;
+  private static final int ARM_ROT_Y;
+  private static final int ARM_ROT_Z;
+  private static final float MAP_SWING_X_POS_SCALE;
+  private static final float MAP_SWING_Z_POS_SCALE;
+  private static final float MAP_HANDS_POS_X;
+  private static final float MAP_HANDS_POS_Y;
+  private static final float MAP_HANDS_POS_Z;
+  private static final float MAP_HANDS_HEIGHT_SCALE;
+  private static final float MAP_HANDS_TILT_SCALE;
+  private static final float MAP_PLAYER_PITCH_SCALE;
+  private static final float MAP_HANDS_Z_ROT_AMOUNT;
+  private static final float MAPHAND_X_ROT_AMOUNT;
+  private static final float MAPHAND_Y_ROT_AMOUNT;
+  private static final float MAPHAND_Z_ROT_AMOUNT;
+  private static final float MAP_HAND_X_POS;
+  private static final float MAP_HAND_Y_POS;
+  private static final float MAP_HAND_Z_POS;
+  private static final float MAP_SWING_X_ROT_AMOUNT;
+  private static final float MAP_PRE_ROT_SCALE;
+  private static final float MAP_GLOBAL_X_POS;
+  private static final float MAP_GLOBAL_Y_POS;
+  private static final float MAP_GLOBAL_Z_POS;
+  private static final float MAP_FINAL_SCALE;
+  private static final int MAP_BORDER;
+  private static final int MAP_HEIGHT;
+  private static final int MAP_WIDTH;
+  private static final float BOW_CHARGE_X_POS_SCALE;
+  private static final float BOW_CHARGE_Y_POS_SCALE;
+  private static final float BOW_CHARGE_Z_POS_SCALE;
+  private static final float BOW_CHARGE_SHAKE_X_SCALE;
+  private static final float BOW_CHARGE_SHAKE_Y_SCALE;
+  private static final float BOW_CHARGE_SHAKE_Z_SCALE;
+  private static final float BOW_CHARGE_Z_SCALE;
+  private static final float BOW_MIN_SHAKE_CHARGE;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final net.minecraft.client.renderer.state.MapRenderState mapRenderState;
+  private net.minecraft.world.item.ItemStack mainHandItem;
+  private net.minecraft.world.item.ItemStack offHandItem;
+  private float mainHandHeight;
+  private float oMainHandHeight;
+  private float offHandHeight;
+  private float oOffHandHeight;
+  private final net.minecraft.client.renderer.entity.EntityRenderDispatcher entityRenderDispatcher;
+  private final net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver;
+  public net.minecraft.client.renderer.ItemInHandRenderer(net.minecraft.client.Minecraft, net.minecraft.client.renderer.entity.EntityRenderDispatcher, net.minecraft.client.renderer.item.ItemModelResolver);
+  public void renderItem(net.minecraft.world.entity.LivingEntity, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemDisplayContext, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int);
+  private float calculateMapTilt(float);
+  private void renderMapHand(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.world.entity.HumanoidArm);
+  private void renderOneHandedMap(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, float, net.minecraft.world.entity.HumanoidArm, float, net.minecraft.world.item.ItemStack);
+  private void renderTwoHandedMap(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, float, float, float);
+  private void renderMap(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.world.item.ItemStack);
+  private void renderPlayerArm(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, float, float, net.minecraft.world.entity.HumanoidArm);
+  private void applyEatTransform(com.mojang.blaze3d.vertex.PoseStack, float, net.minecraft.world.entity.HumanoidArm, net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player);
+  private void applyBrushTransform(com.mojang.blaze3d.vertex.PoseStack, float, net.minecraft.world.entity.HumanoidArm, net.minecraft.world.entity.player.Player);
+  private void applyItemArmAttackTransform(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.entity.HumanoidArm, float);
+  private void applyItemArmTransform(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.entity.HumanoidArm, float);
+  public void renderHandsWithItems(float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.player.LocalPlayer, int);
+  static net.minecraft.client.renderer.ItemInHandRenderer$HandRenderSelection evaluateWhichHandsToRender(net.minecraft.client.player.LocalPlayer);
+  private static net.minecraft.client.renderer.ItemInHandRenderer$HandRenderSelection selectionUsingItemWhileHoldingBowLike(net.minecraft.client.player.LocalPlayer);
+  private static boolean isChargedCrossbow(net.minecraft.world.item.ItemStack);
+  private void renderArmWithItem(net.minecraft.client.player.AbstractClientPlayer, float, float, net.minecraft.world.InteractionHand, float, net.minecraft.world.item.ItemStack, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int);
+  private void swingArm(float, com.mojang.blaze3d.vertex.PoseStack, int, net.minecraft.world.entity.HumanoidArm);
+  private boolean shouldInstantlyReplaceVisibleItem(net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack);
+  public void tick();
+  public void itemUsed(net.minecraft.world.InteractionHand);
+  private static void method_73476(int, com.mojang.blaze3d.vertex.PoseStack$Pose, com.mojang.blaze3d.vertex.VertexConsumer);
+  static {};
+}
+== net.minecraft.client.renderer.ScreenEffectRenderer
+Compiled from "ScreenEffectRenderer.java"
+public class net.minecraft.client.renderer.ScreenEffectRenderer {
+  private static final net.minecraft.resources.Identifier UNDERWATER_LOCATION;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final net.minecraft.client.resources.model.MaterialSet materials;
+  private final net.minecraft.client.renderer.MultiBufferSource bufferSource;
+  public static final int ITEM_ACTIVATION_ANIMATION_LENGTH;
+  private net.minecraft.world.item.ItemStack itemActivationItem;
+  private int itemActivationTicks;
+  private float itemActivationOffX;
+  private float itemActivationOffY;
+  public net.minecraft.client.renderer.ScreenEffectRenderer(net.minecraft.client.Minecraft, net.minecraft.client.resources.model.MaterialSet, net.minecraft.client.renderer.MultiBufferSource);
+  public void tick();
+  public void renderScreenEffect(boolean, float, net.minecraft.client.renderer.SubmitNodeCollector);
+  private void renderItemActivationAnimation(com.mojang.blaze3d.vertex.PoseStack, float, net.minecraft.client.renderer.SubmitNodeCollector);
+  public void resetItemActivation();
+  public void displayItemActivation(net.minecraft.world.item.ItemStack, net.minecraft.util.RandomSource);
+  private static net.minecraft.world.level.block.state.BlockState getViewBlockingState(net.minecraft.world.entity.player.Player);
+  private static void renderTex(net.minecraft.client.renderer.texture.TextureAtlasSprite, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource);
+  private static void renderWater(net.minecraft.client.Minecraft, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource);
+  private static void renderFire(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, net.minecraft.client.renderer.texture.TextureAtlasSprite);
+  static {};
+}
+== net.minecraft.client.renderer.GameRenderer
+Compiled from "GameRenderer.java"
+public class net.minecraft.client.renderer.GameRenderer implements net.minecraft.world.waypoints.TrackedWaypoint$Projector,java.lang.AutoCloseable {
+  private static final net.minecraft.resources.Identifier BLUR_POST_CHAIN_ID;
+  public static final int MAX_BLUR_RADIUS;
+  private static final org.slf4j.Logger LOGGER;
+  public static final float PROJECTION_Z_NEAR;
+  public static final float PROJECTION_3D_HUD_Z_FAR;
+  private static final float PORTAL_SPINNING_SPEED;
+  private static final float NAUSEA_SPINNING_SPEED;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final net.minecraft.util.RandomSource random;
+  private float renderDistance;
+  public final net.minecraft.client.renderer.ItemInHandRenderer itemInHandRenderer;
+  private final net.minecraft.client.renderer.ScreenEffectRenderer screenEffectRenderer;
+  private final net.minecraft.client.renderer.RenderBuffers renderBuffers;
+  private float spinningEffectTime;
+  private float spinningEffectSpeed;
+  private float fovModifier;
+  private float oldFovModifier;
+  private float darkenWorldAmount;
+  private float darkenWorldAmountO;
+  private boolean renderBlockOutline;
+  private long lastScreenshotAttempt;
+  private boolean hasWorldScreenshot;
+  private long lastActiveTime;
+  private final net.minecraft.client.renderer.LightTexture lightTexture;
+  private final net.minecraft.client.renderer.texture.OverlayTexture overlayTexture;
+  private net.minecraft.client.renderer.PanoramicScreenshotParameters panoramicScreenshotParameters;
+  protected final net.minecraft.client.renderer.CubeMap cubeMap;
+  protected final net.minecraft.client.renderer.PanoramaRenderer panorama;
+  private final com.mojang.blaze3d.resource.CrossFrameResourcePool resourcePool;
+  private final net.minecraft.client.renderer.fog.FogRenderer fogRenderer;
+  private final net.minecraft.client.gui.render.GuiRenderer guiRenderer;
+  final net.minecraft.client.gui.render.state.GuiRenderState guiRenderState;
+  private final net.minecraft.client.renderer.state.LevelRenderState levelRenderState;
+  private final net.minecraft.client.renderer.SubmitNodeStorage submitNodeStorage;
+  private final net.minecraft.client.renderer.feature.FeatureRenderDispatcher featureRenderDispatcher;
+  private net.minecraft.resources.Identifier postEffectId;
+  private boolean effectActive;
+  private final net.minecraft.client.Camera mainCamera;
+  private final com.mojang.blaze3d.platform.Lighting lighting;
+  private final net.minecraft.client.renderer.GlobalSettingsUniform globalSettingsUniform;
+  private final net.minecraft.client.renderer.PerspectiveProjectionMatrixBuffer levelProjectionMatrixBuffer;
+  private final net.minecraft.client.renderer.CachedPerspectiveProjectionMatrixBuffer hud3dProjectionMatrixBuffer;
+  public net.minecraft.client.renderer.GameRenderer(net.minecraft.client.Minecraft, net.minecraft.client.renderer.ItemInHandRenderer, net.minecraft.client.renderer.RenderBuffers, net.minecraft.client.renderer.block.BlockRenderDispatcher);
+  public void close();
+  public net.minecraft.client.renderer.SubmitNodeStorage getSubmitNodeStorage();
+  public net.minecraft.client.renderer.feature.FeatureRenderDispatcher getFeatureRenderDispatcher();
+  public net.minecraft.client.renderer.state.LevelRenderState getLevelRenderState();
+  public void setRenderBlockOutline(boolean);
+  public void setPanoramicScreenshotParameters(net.minecraft.client.renderer.PanoramicScreenshotParameters);
+  public net.minecraft.client.renderer.PanoramicScreenshotParameters getPanoramicScreenshotParameters();
+  public boolean isPanoramicMode();
+  public void clearPostEffect();
+  public void togglePostEffect();
+  public void checkEntityPostEffect(net.minecraft.world.entity.Entity);
+  private void setPostEffect(net.minecraft.resources.Identifier);
+  public void processBlurEffect();
+  public void preloadUiShader(net.minecraft.server.packs.resources.ResourceProvider);
+  public void tick();
+  public net.minecraft.resources.Identifier currentPostEffect();
+  public void resize(int, int);
+  public void pick(float);
+  private void tickFov();
+  private float getFov(net.minecraft.client.Camera, float, boolean);
+  private void bobHurt(com.mojang.blaze3d.vertex.PoseStack, float);
+  private void bobView(com.mojang.blaze3d.vertex.PoseStack, float);
+  private void renderItemInHand(float, boolean, org.joml.Matrix4f);
+  public org.joml.Matrix4f getProjectionMatrix(float);
+  public float getDepthFar();
+  public static float getNightVisionScale(net.minecraft.world.entity.LivingEntity, float);
+  public void render(net.minecraft.client.DeltaTracker, boolean);
+  private void renderActiveTextDebug();
+  private void tryTakeScreenshotIfNeeded();
+  private void takeAutoScreenshot(java.nio.file.Path);
+  private boolean shouldRenderBlockOutline();
+  public void updateCamera(net.minecraft.client.DeltaTracker);
+  public void renderLevel(net.minecraft.client.DeltaTracker);
+  private void extractCamera(float);
+  private org.joml.Matrix4f getProjectionMatrixForCulling(float);
+  public void resetData();
+  public void displayItemActivation(net.minecraft.world.item.ItemStack);
+  public net.minecraft.client.Minecraft getMinecraft();
+  public float getDarkenWorldAmount(float);
+  public float getRenderDistance();
+  public net.minecraft.client.Camera getMainCamera();
+  public net.minecraft.client.renderer.LightTexture lightTexture();
+  public net.minecraft.client.renderer.texture.OverlayTexture overlayTexture();
+  public net.minecraft.world.phys.Vec3 projectPointToScreen(net.minecraft.world.phys.Vec3);
+  public double projectHorizonToScreen();
+  public net.minecraft.client.renderer.GlobalSettingsUniform getGlobalSettingsUniform();
+  public com.mojang.blaze3d.platform.Lighting getLighting();
+  public void setLevel(net.minecraft.client.multiplayer.ClientLevel);
+  public net.minecraft.client.renderer.PanoramaRenderer getPanorama();
+  private static void method_68164(java.nio.file.Path, com.mojang.blaze3d.platform.NativeImage);
+  private static void method_3181(com.mojang.blaze3d.platform.NativeImage, java.nio.file.Path);
+  private void method_37474(java.nio.file.Path);
+  private void method_75836(net.minecraft.client.gui.render.state.GuiTextRenderState);
+  private java.lang.String method_37103() throws java.lang.Exception;
+  private java.lang.String method_3205() throws java.lang.Exception;
+  private java.lang.String method_18655() throws java.lang.Exception;
+  private static java.lang.String method_68479(net.minecraft.server.packs.resources.ResourceProvider, net.minecraft.resources.Identifier, com.mojang.blaze3d.shaders.ShaderType);
+  static {};
+}
+== net.minecraft.client.renderer.LightTexture
+Compiled from "LightTexture.java"
+public class net.minecraft.client.renderer.LightTexture implements java.lang.AutoCloseable {
+  public static final int FULL_BRIGHT;
+  public static final int FULL_SKY;
+  public static final int FULL_BLOCK;
+  private static final int TEXTURE_SIZE;
+  private static final int LIGHTMAP_UBO_SIZE;
+  private final com.mojang.blaze3d.textures.GpuTexture texture;
+  private final com.mojang.blaze3d.textures.GpuTextureView textureView;
+  private boolean updateLightTexture;
+  private float blockLightRedFlicker;
+  private final net.minecraft.client.renderer.GameRenderer renderer;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final net.minecraft.client.renderer.MappableRingBuffer ubo;
+  private final net.minecraft.util.RandomSource randomSource;
+  public net.minecraft.client.renderer.LightTexture(net.minecraft.client.renderer.GameRenderer, net.minecraft.client.Minecraft);
+  public com.mojang.blaze3d.textures.GpuTextureView getTextureView();
+  public void close();
+  public void tick();
+  private float calculateDarknessScale(net.minecraft.world.entity.LivingEntity, float, float);
+  public void updateLightTexture(float);
+  public static float getBrightness(net.minecraft.world.level.dimension.DimensionType, int);
+  public static float getBrightness(float, int);
+  public static int pack(int, int);
+  public static int block(int);
+  public static int sky(int);
+  public static int lightCoordsWithEmission(int, int);
+  private static java.lang.String method_71310();
+  private static java.lang.String method_71311();
+  static {};
+}
+== net.minecraft.client.renderer.fog.FogRenderer
+Compiled from "FogRenderer.java"
+public class net.minecraft.client.renderer.fog.FogRenderer implements java.lang.AutoCloseable {
+  public static final int FOG_UBO_SIZE;
+  private static final java.util.List<net.minecraft.client.renderer.fog.environment.FogEnvironment> FOG_ENVIRONMENTS;
+  private static boolean fogEnabled;
+  private final com.mojang.blaze3d.buffers.GpuBuffer emptyBuffer;
+  private final net.minecraft.client.renderer.MappableRingBuffer regularBuffer;
+  public net.minecraft.client.renderer.fog.FogRenderer();
+  public void close();
+  public void endFrame();
+  public com.mojang.blaze3d.buffers.GpuBufferSlice getBuffer(net.minecraft.client.renderer.fog.FogRenderer$FogMode);
+  private org.joml.Vector4f computeFogColor(net.minecraft.client.Camera, float, net.minecraft.client.multiplayer.ClientLevel, int, float);
+  public static boolean toggleFog();
+  public org.joml.Vector4f setupFog(net.minecraft.client.Camera, int, net.minecraft.client.DeltaTracker, float, net.minecraft.client.multiplayer.ClientLevel);
+  private net.minecraft.world.level.material.FogType getFogType(net.minecraft.client.Camera);
+  private void updateBuffer(java.nio.ByteBuffer, int, org.joml.Vector4f, float, float, float, float, float, float);
+  private static java.lang.String method_71111();
+  private static java.lang.String method_71308();
+  static {};
+}
+== net.minecraft.client.particle.ParticleEngine
+Compiled from "ParticleEngine.java"
+public class net.minecraft.client.particle.ParticleEngine {
+  private static final java.util.List<net.minecraft.client.particle.ParticleRenderType> RENDER_ORDER;
+  protected net.minecraft.client.multiplayer.ClientLevel level;
+  private final java.util.Map<net.minecraft.client.particle.ParticleRenderType, net.minecraft.client.particle.ParticleGroup<?>> particles;
+  private final java.util.Queue<net.minecraft.client.particle.TrackingEmitter> trackingEmitters;
+  private final java.util.Queue<net.minecraft.client.particle.Particle> particlesToAdd;
+  private final it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap<net.minecraft.core.particles.ParticleLimit> trackedParticleCounts;
+  private final net.minecraft.client.particle.ParticleResources resourceManager;
+  private final net.minecraft.util.RandomSource random;
+  public net.minecraft.client.particle.ParticleEngine(net.minecraft.client.multiplayer.ClientLevel, net.minecraft.client.particle.ParticleResources);
+  public void createTrackingEmitter(net.minecraft.world.entity.Entity, net.minecraft.core.particles.ParticleOptions);
+  public void createTrackingEmitter(net.minecraft.world.entity.Entity, net.minecraft.core.particles.ParticleOptions, int);
+  public net.minecraft.client.particle.Particle createParticle(net.minecraft.core.particles.ParticleOptions, double, double, double, double, double, double);
+  private <T extends net.minecraft.core.particles.ParticleOptions> net.minecraft.client.particle.Particle makeParticle(T, double, double, double, double, double, double);
+  public void add(net.minecraft.client.particle.Particle);
+  public void tick();
+  private net.minecraft.client.particle.ParticleGroup<?> createParticleGroup(net.minecraft.client.particle.ParticleRenderType);
+  protected void updateCount(net.minecraft.core.particles.ParticleLimit, int);
+  public void extract(net.minecraft.client.renderer.state.ParticlesRenderState, net.minecraft.client.renderer.culling.Frustum, net.minecraft.client.Camera, float);
+  public void setLevel(net.minecraft.client.multiplayer.ClientLevel);
+  public java.lang.String countParticles();
+  private boolean hasSpaceInParticleLimit(net.minecraft.core.particles.ParticleLimit);
+  public void clearParticles();
+  private static void method_74282(net.minecraft.client.particle.ParticleRenderType, net.minecraft.client.particle.ParticleGroup);
+  static {};
+}
+== net.minecraft.client.particle.Particle
+Compiled from "Particle.java"
+public abstract class net.minecraft.client.particle.Particle {
+  private static final net.minecraft.world.phys.AABB INITIAL_AABB;
+  private static final double MAXIMUM_COLLISION_VELOCITY_SQUARED;
+  protected final net.minecraft.client.multiplayer.ClientLevel level;
+  protected double xo;
+  protected double yo;
+  protected double zo;
+  protected double x;
+  protected double y;
+  protected double z;
+  protected double xd;
+  protected double yd;
+  protected double zd;
+  private net.minecraft.world.phys.AABB bb;
+  protected boolean onGround;
+  protected boolean hasPhysics;
+  private boolean stoppedByCollision;
+  protected boolean removed;
+  protected float bbWidth;
+  protected float bbHeight;
+  protected final net.minecraft.util.RandomSource random;
+  protected int age;
+  protected int lifetime;
+  protected float gravity;
+  protected float friction;
+  protected boolean speedUpWhenYMotionIsBlocked;
+  protected net.minecraft.client.particle.Particle(net.minecraft.client.multiplayer.ClientLevel, double, double, double);
+  public net.minecraft.client.particle.Particle(net.minecraft.client.multiplayer.ClientLevel, double, double, double, double, double, double);
+  public net.minecraft.client.particle.Particle setPower(float);
+  public void setParticleSpeed(double, double, double);
+  public net.minecraft.client.particle.Particle scale(float);
+  public void setLifetime(int);
+  public int getLifetime();
+  public void tick();
+  public abstract net.minecraft.client.particle.ParticleRenderType getGroup();
+  public java.lang.String toString();
+  public void remove();
+  protected void setSize(float, float);
+  public void setPos(double, double, double);
+  public void move(double, double, double);
+  protected void setLocationFromBoundingbox();
+  protected int getLightColor(float);
+  public boolean isAlive();
+  public net.minecraft.world.phys.AABB getBoundingBox();
+  public void setBoundingBox(net.minecraft.world.phys.AABB);
+  public java.util.Optional<net.minecraft.core.particles.ParticleLimit> getParticleLimit();
+  static {};
+}
+== net.minecraft.client.renderer.entity.LivingEntityRenderer
+Compiled from "LivingEntityRenderer.java"
+public abstract class net.minecraft.client.renderer.entity.LivingEntityRenderer<T extends net.minecraft.world.entity.LivingEntity, S extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState, M extends net.minecraft.client.model.EntityModel<? super S>> extends net.minecraft.client.renderer.entity.EntityRenderer<T, S> implements net.minecraft.client.renderer.entity.RenderLayerParent<S, M> {
+  private static final float EYE_BED_OFFSET;
+  protected M model;
+  protected final net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver;
+  protected final java.util.List<net.minecraft.client.renderer.entity.layers.RenderLayer<S, M>> layers;
+  public net.minecraft.client.renderer.entity.LivingEntityRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context, M, float);
+  protected final boolean addLayer(net.minecraft.client.renderer.entity.layers.RenderLayer<S, M>);
+  public M getModel();
+  protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(T);
+  public void submit(S, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.CameraRenderState);
+  protected boolean shouldRenderLayers(S);
+  protected int getModelTint(S);
+  public abstract net.minecraft.resources.Identifier getTextureLocation(S);
+  protected net.minecraft.client.renderer.rendertype.RenderType getRenderType(S, boolean, boolean, boolean);
+  public static int getOverlayCoords(net.minecraft.client.renderer.entity.state.LivingEntityRenderState, float);
+  protected boolean isBodyVisible(S);
+  private static float sleepDirectionToRotation(net.minecraft.core.Direction);
+  protected boolean isShaking(S);
+  protected void setupRotations(S, com.mojang.blaze3d.vertex.PoseStack, float, float);
+  protected float getFlipDegrees();
+  protected float getWhiteOverlayProgress(S);
+  protected void scale(S, com.mojang.blaze3d.vertex.PoseStack);
+  protected boolean shouldShowName(T, double);
+  public boolean isEntityUpsideDown(T);
+  protected static boolean isUpsideDownName(java.lang.String);
+  protected float getShadowRadius(S);
+  public void extractRenderState(T, S, float);
+  private static float solveBodyRot(net.minecraft.world.entity.LivingEntity, float, float);
+  public void extractRenderState(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.entity.state.EntityRenderState, float);
+  protected float getShadowRadius(net.minecraft.client.renderer.entity.state.EntityRenderState);
+  protected boolean shouldShowName(net.minecraft.world.entity.Entity, double);
+  public void submit(net.minecraft.client.renderer.entity.state.EntityRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.CameraRenderState);
+  protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(net.minecraft.world.entity.Entity);
+}
+== net.minecraft.client.renderer.entity.player.AvatarRenderer
+Compiled from "AvatarRenderer.java"
+public class net.minecraft.client.renderer.entity.player.AvatarRenderer<AvatarlikeEntity extends net.minecraft.world.entity.Avatar & net.minecraft.client.entity.ClientAvatarEntity> extends net.minecraft.client.renderer.entity.LivingEntityRenderer<AvatarlikeEntity, net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel> {
+  public net.minecraft.client.renderer.entity.player.AvatarRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context, boolean);
+  protected boolean shouldRenderLayers(net.minecraft.client.renderer.entity.state.AvatarRenderState);
+  public net.minecraft.world.phys.Vec3 getRenderOffset(net.minecraft.client.renderer.entity.state.AvatarRenderState);
+  private static net.minecraft.client.model.HumanoidModel$ArmPose getArmPose(net.minecraft.world.entity.Avatar, net.minecraft.world.entity.HumanoidArm);
+  private static net.minecraft.client.model.HumanoidModel$ArmPose getArmPose(net.minecraft.world.entity.Avatar, net.minecraft.world.item.ItemStack, net.minecraft.world.InteractionHand);
+  public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.AvatarRenderState);
+  protected void scale(net.minecraft.client.renderer.entity.state.AvatarRenderState, com.mojang.blaze3d.vertex.PoseStack);
+  protected void submitNameTag(net.minecraft.client.renderer.entity.state.AvatarRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.CameraRenderState);
+  public net.minecraft.client.renderer.entity.state.AvatarRenderState createRenderState();
+  public void extractRenderState(AvatarlikeEntity, net.minecraft.client.renderer.entity.state.AvatarRenderState, float);
+  protected boolean shouldShowName(AvatarlikeEntity, double);
+  private void extractFlightData(AvatarlikeEntity, net.minecraft.client.renderer.entity.state.AvatarRenderState, float);
+  private void extractCapeState(AvatarlikeEntity, net.minecraft.client.renderer.entity.state.AvatarRenderState, float);
+  public void renderRightHand(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.resources.Identifier, boolean);
+  public void renderLeftHand(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.resources.Identifier, boolean);
+  private void renderHand(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.resources.Identifier, net.minecraft.client.model.geom.ModelPart, boolean);
+  protected void setupRotations(net.minecraft.client.renderer.entity.state.AvatarRenderState, com.mojang.blaze3d.vertex.PoseStack, float, float);
+  public boolean isEntityUpsideDown(AvatarlikeEntity);
+  public static boolean isPlayerUpsideDown(net.minecraft.world.entity.player.Player);
+  public void extractRenderState(net.minecraft.world.entity.LivingEntity, net.minecraft.client.renderer.entity.state.LivingEntityRenderState, float);
+  public boolean isEntityUpsideDown(net.minecraft.world.entity.LivingEntity);
+  protected boolean shouldShowName(net.minecraft.world.entity.LivingEntity, double);
+  protected void scale(net.minecraft.client.renderer.entity.state.LivingEntityRenderState, com.mojang.blaze3d.vertex.PoseStack);
+  protected void setupRotations(net.minecraft.client.renderer.entity.state.LivingEntityRenderState, com.mojang.blaze3d.vertex.PoseStack, float, float);
+  public net.minecraft.resources.Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.LivingEntityRenderState);
+  protected boolean shouldRenderLayers(net.minecraft.client.renderer.entity.state.LivingEntityRenderState);
+  public void extractRenderState(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.entity.state.EntityRenderState, float);
+  public net.minecraft.client.renderer.entity.state.EntityRenderState createRenderState();
+  protected void submitNameTag(net.minecraft.client.renderer.entity.state.EntityRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.CameraRenderState);
+  protected boolean shouldShowName(net.minecraft.world.entity.Entity, double);
+  public net.minecraft.world.phys.Vec3 getRenderOffset(net.minecraft.client.renderer.entity.state.EntityRenderState);
+  private static net.minecraft.client.model.player.PlayerModel method_72996(boolean, net.minecraft.client.model.geom.ModelPart);
+}
+== net.minecraft.client.renderer.entity.EntityRenderDispatcher
+Compiled from "EntityRenderDispatcher.java"
+public class net.minecraft.client.renderer.entity.EntityRenderDispatcher implements net.minecraft.server.packs.resources.ResourceManagerReloadListener {
+  private java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.client.renderer.entity.EntityRenderer<?, ?>> renderers;
+  private java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<net.minecraft.client.player.AbstractClientPlayer>> playerRenderers;
+  private java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<net.minecraft.client.entity.ClientMannequin>> mannequinRenderers;
+  public final net.minecraft.client.renderer.texture.TextureManager textureManager;
+  public net.minecraft.client.Camera camera;
+  public net.minecraft.world.entity.Entity crosshairPickEntity;
+  private final net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver;
+  private final net.minecraft.client.renderer.MapRenderer mapRenderer;
+  private final net.minecraft.client.renderer.block.BlockRenderDispatcher blockRenderDispatcher;
+  private final net.minecraft.client.renderer.ItemInHandRenderer itemInHandRenderer;
+  private final net.minecraft.client.resources.model.AtlasManager atlasManager;
+  private final net.minecraft.client.gui.Font font;
+  public final net.minecraft.client.Options options;
+  private final java.util.function.Supplier<net.minecraft.client.model.geom.EntityModelSet> entityModels;
+  private final net.minecraft.client.resources.model.EquipmentAssetManager equipmentAssets;
+  private final net.minecraft.client.renderer.PlayerSkinRenderCache playerSkinRenderCache;
+  public <E extends net.minecraft.world.entity.Entity> int getPackedLightCoords(E, float);
+  public net.minecraft.client.renderer.entity.EntityRenderDispatcher(net.minecraft.client.Minecraft, net.minecraft.client.renderer.texture.TextureManager, net.minecraft.client.renderer.item.ItemModelResolver, net.minecraft.client.renderer.MapRenderer, net.minecraft.client.renderer.block.BlockRenderDispatcher, net.minecraft.client.resources.model.AtlasManager, net.minecraft.client.gui.Font, net.minecraft.client.Options, java.util.function.Supplier<net.minecraft.client.model.geom.EntityModelSet>, net.minecraft.client.resources.model.EquipmentAssetManager, net.minecraft.client.renderer.PlayerSkinRenderCache);
+  public <T extends net.minecraft.world.entity.Entity> net.minecraft.client.renderer.entity.EntityRenderer<? super T, ?> getRenderer(T);
+  public net.minecraft.client.renderer.entity.player.AvatarRenderer<net.minecraft.client.player.AbstractClientPlayer> getPlayerRenderer(net.minecraft.client.player.AbstractClientPlayer);
+  private <T extends net.minecraft.world.entity.Avatar & net.minecraft.client.entity.ClientAvatarEntity> net.minecraft.client.renderer.entity.player.AvatarRenderer<T> getAvatarRenderer(java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<T>>, T);
+  public <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> net.minecraft.client.renderer.entity.EntityRenderer<?, ? super S> getRenderer(S);
+  public void prepare(net.minecraft.client.Camera, net.minecraft.world.entity.Entity);
+  public <E extends net.minecraft.world.entity.Entity> boolean shouldRender(E, net.minecraft.client.renderer.culling.Frustum, double, double, double);
+  public <E extends net.minecraft.world.entity.Entity> net.minecraft.client.renderer.entity.state.EntityRenderState extractEntity(E, float);
+  public <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> void submit(S, net.minecraft.client.renderer.state.CameraRenderState, double, double, double, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector);
+  private <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> net.minecraft.CrashReportCategory fillRendererDetails(net.minecraft.client.renderer.entity.EntityRenderer<?, S>, net.minecraft.CrashReport);
+  public void resetCamera();
+  public double distanceToSqr(net.minecraft.world.entity.Entity);
+  public net.minecraft.client.renderer.ItemInHandRenderer getItemInHandRenderer();
+  public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager);
+}
+== net.minecraft.client.KeyboardHandler
+Compiled from "KeyboardHandler.java"
+public class net.minecraft.client.KeyboardHandler {
+  private static final org.slf4j.Logger LOGGER;
+  public static final int DEBUG_CRASH_TIME;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final com.mojang.blaze3d.platform.ClipboardManager clipboardManager;
+  private long debugCrashKeyTime;
+  private long debugCrashKeyReportedTime;
+  private long debugCrashKeyReportedCount;
+  private boolean usedDebugKeyAsModifier;
+  public net.minecraft.client.KeyboardHandler(net.minecraft.client.Minecraft);
+  private boolean handleChunkDebugKeys(net.minecraft.client.input.KeyEvent);
+  private void debugFeedbackEnabledStatus(java.lang.String, boolean);
+  private void showDebugChat(net.minecraft.network.chat.Component);
+  private static net.minecraft.network.chat.Component decorateDebugComponent(net.minecraft.ChatFormatting, net.minecraft.network.chat.Component);
+  private void debugWarningComponent(net.minecraft.network.chat.Component);
+  private void debugFeedbackComponent(net.minecraft.network.chat.Component);
+  private void debugFeedbackTranslated(java.lang.String, java.lang.Object...);
+  private void debugFeedback(java.lang.String);
+  private boolean handleDebugKeys(net.minecraft.client.input.KeyEvent);
+  private void copyRecreateCommand(boolean, boolean);
+  private void copyCreateBlockCommand(net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos, net.minecraft.nbt.CompoundTag);
+  private void copyCreateEntityCommand(net.minecraft.resources.Identifier, net.minecraft.world.phys.Vec3, net.minecraft.nbt.CompoundTag);
+  private void keyPress(long, int, net.minecraft.client.input.KeyEvent);
+  private void charTyped(long, net.minecraft.client.input.CharacterEvent);
+  public void setup(com.mojang.blaze3d.platform.Window);
+  public java.lang.String getClipboard();
+  public void setClipboard(java.lang.String);
+  public void tick();
+  private void method_1461(int, long);
+  private void method_22675(long, int, int);
+  private void method_22677(long, net.minecraft.client.input.CharacterEvent);
+  private void method_22676(long, int, int, int, int);
+  private void method_22678(long, int, net.minecraft.client.input.KeyEvent);
+  private void method_1463(net.minecraft.network.chat.Component);
+  private void method_1464(net.minecraft.network.chat.Component);
+  private void method_1471(net.minecraft.resources.Identifier, net.minecraft.world.entity.Entity, net.minecraft.nbt.CompoundTag);
+  private void method_1467(net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos, net.minecraft.nbt.CompoundTag);
+  private static net.minecraft.network.chat.Style method_49711(java.nio.file.Path, net.minecraft.network.chat.Style);
+  static {};
+}
+== net.minecraft.client.KeyMapping
+Compiled from "KeyMapping.java"
+public class net.minecraft.client.KeyMapping implements java.lang.Comparable<net.minecraft.client.KeyMapping> {
+  private static final java.util.Map<java.lang.String, net.minecraft.client.KeyMapping> ALL;
+  private static final java.util.Map<com.mojang.blaze3d.platform.InputConstants$Key, java.util.List<net.minecraft.client.KeyMapping>> MAP;
+  private final java.lang.String name;
+  private final com.mojang.blaze3d.platform.InputConstants$Key defaultKey;
+  private final net.minecraft.client.KeyMapping$Category category;
+  protected com.mojang.blaze3d.platform.InputConstants$Key key;
+  private boolean isDown;
+  private int clickCount;
+  private final int order;
+  public static void click(com.mojang.blaze3d.platform.InputConstants$Key);
+  public static void set(com.mojang.blaze3d.platform.InputConstants$Key, boolean);
+  private static void forAllKeyMappings(com.mojang.blaze3d.platform.InputConstants$Key, java.util.function.Consumer<net.minecraft.client.KeyMapping>);
+  public static void setAll();
+  public static void releaseAll();
+  public static void restoreToggleStatesOnScreenClosed();
+  public static void resetToggleKeys();
+  public static void resetMapping();
+  public net.minecraft.client.KeyMapping(java.lang.String, int, net.minecraft.client.KeyMapping$Category);
+  public net.minecraft.client.KeyMapping(java.lang.String, com.mojang.blaze3d.platform.InputConstants$Type, int, net.minecraft.client.KeyMapping$Category);
+  public net.minecraft.client.KeyMapping(java.lang.String, com.mojang.blaze3d.platform.InputConstants$Type, int, net.minecraft.client.KeyMapping$Category, int);
+  public boolean isDown();
+  public net.minecraft.client.KeyMapping$Category getCategory();
+  public boolean consumeClick();
+  protected void release();
+  protected boolean shouldSetOnIngameFocus();
+  public java.lang.String getName();
+  public com.mojang.blaze3d.platform.InputConstants$Key getDefaultKey();
+  public void setKey(com.mojang.blaze3d.platform.InputConstants$Key);
+  public int compareTo(net.minecraft.client.KeyMapping);
+  public static java.util.function.Supplier<net.minecraft.network.chat.Component> createNameSupplier(java.lang.String);
+  public boolean same(net.minecraft.client.KeyMapping);
+  public boolean isUnbound();
+  public boolean matches(net.minecraft.client.input.KeyEvent);
+  public boolean matchesMouse(net.minecraft.client.input.MouseButtonEvent);
+  public net.minecraft.network.chat.Component getTranslatedKeyMessage();
+  public boolean isDefault();
+  public java.lang.String saveString();
+  public void setDown(boolean);
+  private void registerMapping(com.mojang.blaze3d.platform.InputConstants$Key);
+  public static net.minecraft.client.KeyMapping get(java.lang.String);
+  public int compareTo(java.lang.Object);
+  private static java.util.List method_74183(com.mojang.blaze3d.platform.InputConstants$Key);
+  private static net.minecraft.network.chat.Component method_27465(java.lang.String);
+  private static void method_74180(boolean, net.minecraft.client.KeyMapping);
+  private static void method_74182(net.minecraft.client.KeyMapping);
+  static {};
+}
+== net.minecraft.client.gui.Gui
+Compiled from "Gui.java"
+public class net.minecraft.client.gui.Gui {
+  private static final net.minecraft.resources.Identifier CROSSHAIR_SPRITE;
+  private static final net.minecraft.resources.Identifier CROSSHAIR_ATTACK_INDICATOR_FULL_SPRITE;
+  private static final net.minecraft.resources.Identifier CROSSHAIR_ATTACK_INDICATOR_BACKGROUND_SPRITE;
+  private static final net.minecraft.resources.Identifier CROSSHAIR_ATTACK_INDICATOR_PROGRESS_SPRITE;
+  private static final net.minecraft.resources.Identifier EFFECT_BACKGROUND_AMBIENT_SPRITE;
+  private static final net.minecraft.resources.Identifier EFFECT_BACKGROUND_SPRITE;
+  private static final net.minecraft.resources.Identifier HOTBAR_SPRITE;
+  private static final net.minecraft.resources.Identifier HOTBAR_SELECTION_SPRITE;
+  private static final net.minecraft.resources.Identifier HOTBAR_OFFHAND_LEFT_SPRITE;
+  private static final net.minecraft.resources.Identifier HOTBAR_OFFHAND_RIGHT_SPRITE;
+  private static final net.minecraft.resources.Identifier HOTBAR_ATTACK_INDICATOR_BACKGROUND_SPRITE;
+  private static final net.minecraft.resources.Identifier HOTBAR_ATTACK_INDICATOR_PROGRESS_SPRITE;
+  private static final net.minecraft.resources.Identifier ARMOR_EMPTY_SPRITE;
+  private static final net.minecraft.resources.Identifier ARMOR_HALF_SPRITE;
+  private static final net.minecraft.resources.Identifier ARMOR_FULL_SPRITE;
+  private static final net.minecraft.resources.Identifier FOOD_EMPTY_HUNGER_SPRITE;
+  private static final net.minecraft.resources.Identifier FOOD_HALF_HUNGER_SPRITE;
+  private static final net.minecraft.resources.Identifier FOOD_FULL_HUNGER_SPRITE;
+  private static final net.minecraft.resources.Identifier FOOD_EMPTY_SPRITE;
+  private static final net.minecraft.resources.Identifier FOOD_HALF_SPRITE;
+  private static final net.minecraft.resources.Identifier FOOD_FULL_SPRITE;
+  private static final net.minecraft.resources.Identifier AIR_SPRITE;
+  private static final net.minecraft.resources.Identifier AIR_POPPING_SPRITE;
+  private static final net.minecraft.resources.Identifier AIR_EMPTY_SPRITE;
+  private static final net.minecraft.resources.Identifier HEART_VEHICLE_CONTAINER_SPRITE;
+  private static final net.minecraft.resources.Identifier HEART_VEHICLE_FULL_SPRITE;
+  private static final net.minecraft.resources.Identifier HEART_VEHICLE_HALF_SPRITE;
+  private static final net.minecraft.resources.Identifier VIGNETTE_LOCATION;
+  public static final net.minecraft.resources.Identifier NAUSEA_LOCATION;
+  private static final net.minecraft.resources.Identifier SPYGLASS_SCOPE_LOCATION;
+  private static final net.minecraft.resources.Identifier POWDER_SNOW_OUTLINE_LOCATION;
+  private static final java.util.Comparator<net.minecraft.world.scores.PlayerScoreEntry> SCORE_DISPLAY_ORDER;
+  private static final net.minecraft.network.chat.Component DEMO_EXPIRED_TEXT;
+  private static final net.minecraft.network.chat.Component SAVING_TEXT;
+  private static final float MIN_CROSSHAIR_ATTACK_SPEED;
+  private static final int EXPERIENCE_BAR_DISPLAY_TICKS;
+  private static final int NUM_HEARTS_PER_ROW;
+  private static final int LINE_HEIGHT;
+  private static final java.lang.String SPACER;
+  private static final float PORTAL_OVERLAY_ALPHA_MIN;
+  private static final int HEART_SIZE;
+  private static final int HEART_SEPARATION;
+  private static final int NUM_AIR_BUBBLES;
+  private static final int AIR_BUBBLE_SIZE;
+  private static final int AIR_BUBBLE_SEPERATION;
+  private static final int AIR_BUBBLE_POPPING_DURATION;
+  private static final int EMPTY_AIR_BUBBLE_DELAY_DURATION;
+  private static final float AIR_BUBBLE_POP_SOUND_VOLUME_BASE;
+  private static final float AIR_BUBBLE_POP_SOUND_VOLUME_INCREMENT;
+  private static final float AIR_BUBBLE_POP_SOUND_PITCH_BASE;
+  private static final float AIR_BUBBLE_POP_SOUND_PITCH_INCREMENT;
+  private static final int NUM_AIR_BUBBLE_POPPED_BEFORE_SOUND_VOLUME_INCREASE;
+  private static final int NUM_AIR_BUBBLE_POPPED_BEFORE_SOUND_PITCH_INCREASE;
+  private static final float AUTOSAVE_FADE_SPEED_FACTOR;
+  private static final int SAVING_INDICATOR_WIDTH_PADDING_RIGHT;
+  private static final int SAVING_INDICATOR_HEIGHT_PADDING_BOTTOM;
+  private final net.minecraft.util.RandomSource random;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final net.minecraft.client.gui.components.ChatComponent chat;
+  private int tickCount;
+  private net.minecraft.network.chat.Component overlayMessageString;
+  private int overlayMessageTime;
+  private boolean animateOverlayMessageColor;
+  private boolean chatDisabledByPlayerShown;
+  public float vignetteBrightness;
+  private int toolHighlightTimer;
+  private net.minecraft.world.item.ItemStack lastToolHighlight;
+  private final net.minecraft.client.gui.components.DebugScreenOverlay debugOverlay;
+  private final net.minecraft.client.gui.components.SubtitleOverlay subtitleOverlay;
+  private final net.minecraft.client.gui.components.spectator.SpectatorGui spectatorGui;
+  private final net.minecraft.client.gui.components.PlayerTabOverlay tabList;
+  private final net.minecraft.client.gui.components.BossHealthOverlay bossOverlay;
+  private int titleTime;
+  private net.minecraft.network.chat.Component title;
+  private net.minecraft.network.chat.Component subtitle;
+  private int titleFadeInTime;
+  private int titleStayTime;
+  private int titleFadeOutTime;
+  private int lastHealth;
+  private int displayHealth;
+  private long lastHealthTime;
+  private long healthBlinkTime;
+  private int lastBubblePopSoundPlayed;
+  private java.lang.Runnable deferredSubtitles;
+  private float autosaveIndicatorValue;
+  private float lastAutosaveIndicatorValue;
+  private org.apache.commons.lang3.tuple.Pair<net.minecraft.client.gui.Gui$ContextualInfo, net.minecraft.client.gui.contextualbar.ContextualBarRenderer> contextualInfoBar;
+  private final java.util.Map<net.minecraft.client.gui.Gui$ContextualInfo, java.util.function.Supplier<net.minecraft.client.gui.contextualbar.ContextualBarRenderer>> contextualInfoBarRenderers;
+  private float scopeScale;
+  public net.minecraft.client.gui.Gui(net.minecraft.client.Minecraft);
+  public void resetTitleTimes();
+  public void render(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private void renderBossOverlay(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  public void renderDebugOverlay(net.minecraft.client.gui.GuiGraphics);
+  private void renderSubtitleOverlay(net.minecraft.client.gui.GuiGraphics, boolean);
+  public void renderDeferredSubtitles();
+  private void renderCameraOverlays(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private void renderSleepOverlay(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private void renderOverlayMessage(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private void renderTitle(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private void renderChat(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private void renderScoreboardSidebar(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private void renderTabList(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private void renderCrosshair(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private boolean canRenderCrosshairForSpectator(net.minecraft.world.phys.HitResult);
+  private void renderEffects(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  public static net.minecraft.resources.Identifier getMobEffectSprite(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>);
+  private void renderHotbarAndDecorations(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private void renderItemHotbar(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private void renderSelectedItemName(net.minecraft.client.gui.GuiGraphics);
+  private void renderDemoOverlay(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private void displayScoreboardSidebar(net.minecraft.client.gui.GuiGraphics, net.minecraft.world.scores.Objective);
+  private net.minecraft.world.entity.player.Player getCameraPlayer();
+  private net.minecraft.world.entity.LivingEntity getPlayerVehicleWithHealth();
+  private int getVehicleMaxHearts(net.minecraft.world.entity.LivingEntity);
+  private int getVisibleVehicleHeartRows(int);
+  private void renderPlayerHealth(net.minecraft.client.gui.GuiGraphics);
+  private static void renderArmor(net.minecraft.client.gui.GuiGraphics, net.minecraft.world.entity.player.Player, int, int, int, int);
+  private void renderHearts(net.minecraft.client.gui.GuiGraphics, net.minecraft.world.entity.player.Player, int, int, int, int, float, int, int, int, boolean);
+  private void renderHeart(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.gui.Gui$HeartType, int, int, boolean, boolean, boolean);
+  private void renderAirBubbles(net.minecraft.client.gui.GuiGraphics, net.minecraft.world.entity.player.Player, int, int, int);
+  private int getAirBubbleYLine(int, int);
+  private static int getCurrentAirSupplyBubble(int, int, int);
+  private static int getEmptyBubbleDelayDuration(int, boolean);
+  private void playAirBubblePoppedSound(int, net.minecraft.world.entity.player.Player, int);
+  private void renderFood(net.minecraft.client.gui.GuiGraphics, net.minecraft.world.entity.player.Player, int, int);
+  private void renderVehicleHealth(net.minecraft.client.gui.GuiGraphics);
+  private void renderTextureOverlay(net.minecraft.client.gui.GuiGraphics, net.minecraft.resources.Identifier, float);
+  private void renderSpyglassOverlay(net.minecraft.client.gui.GuiGraphics, float);
+  private void updateVignetteBrightness(net.minecraft.world.entity.Entity);
+  private void renderVignette(net.minecraft.client.gui.GuiGraphics, net.minecraft.world.entity.Entity);
+  private void renderPortalOverlay(net.minecraft.client.gui.GuiGraphics, float);
+  private void renderConfusionOverlay(net.minecraft.client.gui.GuiGraphics, float);
+  private void renderSlot(net.minecraft.client.gui.GuiGraphics, int, int, net.minecraft.client.DeltaTracker, net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack, int);
+  public void tick(boolean);
+  private void tick();
+  private void tickAutosaveIndicator();
+  public void setNowPlaying(net.minecraft.network.chat.Component);
+  public void setOverlayMessage(net.minecraft.network.chat.Component, boolean);
+  public void setChatDisabledByPlayerShown(boolean);
+  public boolean isShowingChatDisabledByPlayer();
+  public void setTimes(int, int, int);
+  public void setSubtitle(net.minecraft.network.chat.Component);
+  public void setTitle(net.minecraft.network.chat.Component);
+  public void clearTitles();
+  public net.minecraft.client.gui.components.ChatComponent getChat();
+  public int getGuiTicks();
+  public net.minecraft.client.gui.Font getFont();
+  public net.minecraft.client.gui.components.spectator.SpectatorGui getSpectatorGui();
+  public net.minecraft.client.gui.components.PlayerTabOverlay getTabList();
+  public void onDisconnected();
+  public net.minecraft.client.gui.components.BossHealthOverlay getBossOverlay();
+  public net.minecraft.client.gui.components.DebugScreenOverlay getDebugOverlay();
+  public void clearCache();
+  public void renderSavingIndicator(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.DeltaTracker);
+  private boolean willPrioritizeExperienceInfo();
+  private boolean willPrioritizeJumpInfo();
+  private net.minecraft.client.gui.Gui$ContextualInfo nextContextualInfoState();
+  private static net.minecraft.client.gui.Gui$1DisplayEntry[] method_55441(int);
+  private net.minecraft.client.gui.Gui$1DisplayEntry method_55439(net.minecraft.world.scores.Scoreboard, net.minecraft.network.chat.numbers.NumberFormat, net.minecraft.world.scores.PlayerScoreEntry);
+  private static boolean method_1751(net.minecraft.world.scores.PlayerScoreEntry);
+  private static net.minecraft.resources.Identifier method_71643(net.minecraft.resources.Identifier);
+  private static java.lang.String method_65023(java.lang.String);
+  private void method_72739(net.minecraft.client.gui.GuiGraphics);
+  private static net.minecraft.client.gui.contextualbar.ContextualBarRenderer method_70832(net.minecraft.client.Minecraft);
+  private static net.minecraft.client.gui.contextualbar.ContextualBarRenderer method_70835(net.minecraft.client.Minecraft);
+  private static net.minecraft.client.gui.contextualbar.ContextualBarRenderer method_70836(net.minecraft.client.Minecraft);
+  private static net.minecraft.client.gui.contextualbar.ContextualBarRenderer method_70843();
+  static {};
+}
+== net.minecraft.client.multiplayer.ClientPacketListener
+Compiled from "ClientPacketListener.java"
+public class net.minecraft.client.multiplayer.ClientPacketListener extends net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl implements net.minecraft.network.protocol.game.ClientGamePacketListener,net.minecraft.network.TickablePacketListener {
+  private static final org.slf4j.Logger LOGGER;
+  private static final net.minecraft.network.chat.Component UNSECURE_SERVER_TOAST_TITLE;
+  private static final net.minecraft.network.chat.Component UNSERURE_SERVER_TOAST;
+  private static final net.minecraft.network.chat.Component INVALID_PACKET;
+  private static final net.minecraft.network.chat.Component RECONFIGURE_SCREEN_MESSAGE;
+  private static final net.minecraft.network.chat.Component BAD_CHAT_INDEX;
+  private static final net.minecraft.network.chat.Component COMMAND_SEND_CONFIRM_TITLE;
+  private static final net.minecraft.network.chat.Component BUTTON_RUN_COMMAND;
+  private static final net.minecraft.network.chat.Component BUTTON_SUGGEST_COMMAND;
+  private static final int PENDING_OFFSET_THRESHOLD;
+  public static final int TELEPORT_INTERPOLATION_THRESHOLD;
+  private static final net.minecraft.server.permissions.Permission RESTRICTED_COMMAND;
+  static final net.minecraft.server.permissions.PermissionCheck RESTRICTED_COMMAND_CHECK;
+  private static final net.minecraft.server.permissions.PermissionSet ALLOW_RESTRICTED_COMMANDS;
+  private static final net.minecraft.network.protocol.game.ClientboundCommandsPacket$NodeBuilder<net.minecraft.client.multiplayer.ClientSuggestionProvider> COMMAND_NODE_BUILDER;
+  private final com.mojang.authlib.GameProfile localGameProfile;
+  private net.minecraft.client.multiplayer.ClientLevel level;
+  private net.minecraft.client.multiplayer.ClientLevel$ClientLevelData levelData;
+  private final java.util.Map<java.util.UUID, net.minecraft.client.multiplayer.PlayerInfo> playerInfoMap;
+  private final java.util.Set<net.minecraft.client.multiplayer.PlayerInfo> listedPlayers;
+  private final net.minecraft.client.multiplayer.ClientAdvancements advancements;
+  private final net.minecraft.client.multiplayer.ClientSuggestionProvider suggestionsProvider;
+  private final net.minecraft.client.multiplayer.ClientSuggestionProvider restrictedSuggestionsProvider;
+  private final net.minecraft.client.DebugQueryHandler debugQueryHandler;
+  private int serverChunkRadius;
+  private int serverSimulationDistance;
+  private final net.minecraft.util.RandomSource random;
+  private com.mojang.brigadier.CommandDispatcher<net.minecraft.client.multiplayer.ClientSuggestionProvider> commands;
+  private net.minecraft.client.multiplayer.ClientRecipeContainer recipes;
+  private final java.util.UUID id;
+  private java.util.Set<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>> levels;
+  private final net.minecraft.core.RegistryAccess$Frozen registryAccess;
+  private final net.minecraft.world.flag.FeatureFlagSet enabledFeatures;
+  private final net.minecraft.world.item.alchemy.PotionBrewing potionBrewing;
+  private net.minecraft.world.level.block.entity.FuelValues fuelValues;
+  private final net.minecraft.network.HashedPatchMap$HashGenerator decoratedHashOpsGenerator;
+  private java.util.OptionalInt removedPlayerVehicleId;
+  private net.minecraft.network.chat.LocalChatSession chatSession;
+  private net.minecraft.network.chat.SignedMessageChain$Encoder signedMessageEncoder;
+  private int nextChatIndex;
+  private net.minecraft.network.chat.LastSeenMessagesTracker lastSeenMessages;
+  private net.minecraft.network.chat.MessageSignatureCache messageSignatureCache;
+  private java.util.concurrent.CompletableFuture<java.util.Optional<net.minecraft.world.entity.player.ProfileKeyPair>> keyPairFuture;
+  private net.minecraft.server.level.ClientInformation remoteClientInformation;
+  private final net.minecraft.client.multiplayer.ChunkBatchSizeCalculator chunkBatchSizeCalculator;
+  private final net.minecraft.client.multiplayer.PingDebugMonitor pingDebugMonitor;
+  private final net.minecraft.client.multiplayer.ClientDebugSubscriber debugSubscriber;
+  private net.minecraft.client.multiplayer.LevelLoadTracker levelLoadTracker;
+  private boolean serverEnforcesSecureChat;
+  private volatile boolean closed;
+  private final net.minecraft.world.scores.Scoreboard scoreboard;
+  private final net.minecraft.client.waypoints.ClientWaypointManager waypointManager;
+  private final net.minecraft.client.multiplayer.SessionSearchTrees searchTrees;
+  private final java.util.List<java.lang.ref.WeakReference<net.minecraft.client.multiplayer.CacheSlot<?, ?>>> cacheSlots;
+  private boolean clientLoaded;
+  public net.minecraft.client.multiplayer.ClientPacketListener(net.minecraft.client.Minecraft, net.minecraft.network.Connection, net.minecraft.client.multiplayer.CommonListenerCookie);
+  public net.minecraft.client.multiplayer.ClientSuggestionProvider getSuggestionsProvider();
+  public void close();
+  public void clearLevel();
+  private void clearCacheSlots();
+  public net.minecraft.world.item.crafting.RecipeAccess recipes();
+  public void handleLogin(net.minecraft.network.protocol.game.ClientboundLoginPacket);
+  public void handleAddEntity(net.minecraft.network.protocol.game.ClientboundAddEntityPacket);
+  private net.minecraft.world.entity.Entity createEntityFromPacket(net.minecraft.network.protocol.game.ClientboundAddEntityPacket);
+  private void postAddEntitySoundInstance(net.minecraft.world.entity.Entity);
+  public void handleSetEntityMotion(net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket);
+  public void handleSetEntityData(net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket);
+  public void handleEntityPositionSync(net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket);
+  public void handleTeleportEntity(net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket);
+  public void handleTickingState(net.minecraft.network.protocol.game.ClientboundTickingStatePacket);
+  public void handleTickingStep(net.minecraft.network.protocol.game.ClientboundTickingStepPacket);
+  public void handleSetHeldSlot(net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket);
+  public void handleMoveEntity(net.minecraft.network.protocol.game.ClientboundMoveEntityPacket);
+  public void handleMinecartAlongTrack(net.minecraft.network.protocol.game.ClientboundMoveMinecartPacket);
+  public void handleRotateMob(net.minecraft.network.protocol.game.ClientboundRotateHeadPacket);
+  public void handleRemoveEntities(net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket);
+  public void handleMovePlayer(net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket);
+  private static boolean setValuesFromPositionPacket(net.minecraft.world.entity.PositionMoveRotation, java.util.Set<net.minecraft.world.entity.Relative>, net.minecraft.world.entity.Entity, boolean);
+  public void handleRotatePlayer(net.minecraft.network.protocol.game.ClientboundPlayerRotationPacket);
+  public void handleChunkBlocksUpdate(net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket);
+  public void handleLevelChunkWithLight(net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket);
+  public void handleChunksBiomes(net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket);
+  private void updateLevelChunk(int, int, net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData);
+  private void enableChunkLight(net.minecraft.world.level.chunk.LevelChunk, int, int);
+  public void handleForgetLevelChunk(net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket);
+  private void queueLightRemoval(net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket);
+  public void handleBlockUpdate(net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket);
+  public void handleConfigurationStart(net.minecraft.network.protocol.game.ClientboundStartConfigurationPacket);
+  public void handleTakeItemEntity(net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket);
+  public void handleSystemChat(net.minecraft.network.protocol.game.ClientboundSystemChatPacket);
+  public void handlePlayerChat(net.minecraft.network.protocol.game.ClientboundPlayerChatPacket);
+  public void handleDisguisedChat(net.minecraft.network.protocol.game.ClientboundDisguisedChatPacket);
+  public void handleDeleteChat(net.minecraft.network.protocol.game.ClientboundDeleteChatPacket);
+  public void handleAnimate(net.minecraft.network.protocol.game.ClientboundAnimatePacket);
+  public void handleHurtAnimation(net.minecraft.network.protocol.game.ClientboundHurtAnimationPacket);
+  public void handleSetTime(net.minecraft.network.protocol.game.ClientboundSetTimePacket);
+  public void handleSetSpawn(net.minecraft.network.protocol.game.ClientboundSetDefaultSpawnPositionPacket);
+  public void handleSetEntityPassengersPacket(net.minecraft.network.protocol.game.ClientboundSetPassengersPacket);
+  public void handleEntityLinkPacket(net.minecraft.network.protocol.game.ClientboundSetEntityLinkPacket);
+  private static net.minecraft.world.item.ItemStack findTotem(net.minecraft.world.entity.player.Player);
+  public void handleEntityEvent(net.minecraft.network.protocol.game.ClientboundEntityEventPacket);
+  public void handleDamageEvent(net.minecraft.network.protocol.game.ClientboundDamageEventPacket);
+  public void handleSetHealth(net.minecraft.network.protocol.game.ClientboundSetHealthPacket);
+  public void handleSetExperience(net.minecraft.network.protocol.game.ClientboundSetExperiencePacket);
+  public void handleRespawn(net.minecraft.network.protocol.game.ClientboundRespawnPacket);
+  private net.minecraft.client.gui.screens.LevelLoadingScreen$Reason determineLevelLoadingReason(boolean, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>);
+  public void handleExplosion(net.minecraft.network.protocol.game.ClientboundExplodePacket);
+  public void handleMountScreenOpen(net.minecraft.network.protocol.game.ClientboundMountScreenOpenPacket);
+  public void handleOpenScreen(net.minecraft.network.protocol.game.ClientboundOpenScreenPacket);
+  public void handleContainerSetSlot(net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket);
+  public void handleSetCursorItem(net.minecraft.network.protocol.game.ClientboundSetCursorItemPacket);
+  public void handleSetPlayerInventory(net.minecraft.network.protocol.game.ClientboundSetPlayerInventoryPacket);
+  public void handleContainerContent(net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket);
+  public void handleOpenSignEditor(net.minecraft.network.protocol.game.ClientboundOpenSignEditorPacket);
+  public void handleBlockEntityData(net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket);
+  public void handleContainerSetData(net.minecraft.network.protocol.game.ClientboundContainerSetDataPacket);
+  public void handleSetEquipment(net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket);
+  public void handleContainerClose(net.minecraft.network.protocol.game.ClientboundContainerClosePacket);
+  public void handleBlockEvent(net.minecraft.network.protocol.game.ClientboundBlockEventPacket);
+  public void handleBlockDestruction(net.minecraft.network.protocol.game.ClientboundBlockDestructionPacket);
+  public void handleGameEvent(net.minecraft.network.protocol.game.ClientboundGameEventPacket);
+  private void startWaitingForNewLevel(net.minecraft.client.player.LocalPlayer, net.minecraft.client.multiplayer.ClientLevel, net.minecraft.client.gui.screens.LevelLoadingScreen$Reason);
+  public void handleMapItemData(net.minecraft.network.protocol.game.ClientboundMapItemDataPacket);
+  public void handleLevelEvent(net.minecraft.network.protocol.game.ClientboundLevelEventPacket);
+  public void handleUpdateAdvancementsPacket(net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket);
+  public void handleSelectAdvancementsTab(net.minecraft.network.protocol.game.ClientboundSelectAdvancementsTabPacket);
+  public void handleCommands(net.minecraft.network.protocol.game.ClientboundCommandsPacket);
+  public void handleStopSoundEvent(net.minecraft.network.protocol.game.ClientboundStopSoundPacket);
+  public void handleCommandSuggestions(net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket);
+  public void handleUpdateRecipes(net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket);
+  public void handleLookAt(net.minecraft.network.protocol.game.ClientboundPlayerLookAtPacket);
+  public void handleTagQueryPacket(net.minecraft.network.protocol.game.ClientboundTagQueryPacket);
+  public void handleAwardStats(net.minecraft.network.protocol.game.ClientboundAwardStatsPacket);
+  public void handleRecipeBookAdd(net.minecraft.network.protocol.game.ClientboundRecipeBookAddPacket);
+  public void handleRecipeBookRemove(net.minecraft.network.protocol.game.ClientboundRecipeBookRemovePacket);
+  public void handleRecipeBookSettings(net.minecraft.network.protocol.game.ClientboundRecipeBookSettingsPacket);
+  private void refreshRecipeBook(net.minecraft.client.ClientRecipeBook);
+  public void handleUpdateMobEffect(net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket);
+  private <T> net.minecraft.core.Registry$PendingTags<T> updateTags(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<? extends T>>, net.minecraft.tags.TagNetworkSerialization$NetworkPayload);
+  public void handleUpdateTags(net.minecraft.network.protocol.common.ClientboundUpdateTagsPacket);
+  public void handlePlayerCombatEnd(net.minecraft.network.protocol.game.ClientboundPlayerCombatEndPacket);
+  public void handlePlayerCombatEnter(net.minecraft.network.protocol.game.ClientboundPlayerCombatEnterPacket);
+  public void handlePlayerCombatKill(net.minecraft.network.protocol.game.ClientboundPlayerCombatKillPacket);
+  public void handleChangeDifficulty(net.minecraft.network.protocol.game.ClientboundChangeDifficultyPacket);
+  public void handleSetCamera(net.minecraft.network.protocol.game.ClientboundSetCameraPacket);
+  public void handleInitializeBorder(net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket);
+  public void handleSetBorderCenter(net.minecraft.network.protocol.game.ClientboundSetBorderCenterPacket);
+  public void handleSetBorderLerpSize(net.minecraft.network.protocol.game.ClientboundSetBorderLerpSizePacket);
+  public void handleSetBorderSize(net.minecraft.network.protocol.game.ClientboundSetBorderSizePacket);
+  public void handleSetBorderWarningDistance(net.minecraft.network.protocol.game.ClientboundSetBorderWarningDistancePacket);
+  public void handleSetBorderWarningDelay(net.minecraft.network.protocol.game.ClientboundSetBorderWarningDelayPacket);
+  public void handleTitlesClear(net.minecraft.network.protocol.game.ClientboundClearTitlesPacket);
+  public void handleServerData(net.minecraft.network.protocol.game.ClientboundServerDataPacket);
+  public void handleCustomChatCompletions(net.minecraft.network.protocol.game.ClientboundCustomChatCompletionsPacket);
+  public void setActionBarText(net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket);
+  public void setTitleText(net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket);
+  public void setSubtitleText(net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket);
+  public void setTitlesAnimation(net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket);
+  public void handleTabListCustomisation(net.minecraft.network.protocol.game.ClientboundTabListPacket);
+  public void handleRemoveMobEffect(net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket);
+  public void handlePlayerInfoRemove(net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket);
+  public void handlePlayerInfoUpdate(net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket);
+  private void applyPlayerInfoUpdate(net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket$Action, net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket$Entry, net.minecraft.client.multiplayer.PlayerInfo);
+  private void initializeChatSession(net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket$Entry, net.minecraft.client.multiplayer.PlayerInfo);
+  private boolean enforcesSecureChat();
+  public void handlePlayerAbilities(net.minecraft.network.protocol.game.ClientboundPlayerAbilitiesPacket);
+  public void handleSoundEvent(net.minecraft.network.protocol.game.ClientboundSoundPacket);
+  public void handleSoundEntityEvent(net.minecraft.network.protocol.game.ClientboundSoundEntityPacket);
+  public void handleBossUpdate(net.minecraft.network.protocol.game.ClientboundBossEventPacket);
+  public void handleItemCooldown(net.minecraft.network.protocol.game.ClientboundCooldownPacket);
+  public void handleMoveVehicle(net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket);
+  public void handleOpenBook(net.minecraft.network.protocol.game.ClientboundOpenBookPacket);
+  public void handleCustomPayload(net.minecraft.network.protocol.common.custom.CustomPacketPayload);
+  private void handleUnknownCustomPayload(net.minecraft.network.protocol.common.custom.CustomPacketPayload);
+  public void handleAddObjective(net.minecraft.network.protocol.game.ClientboundSetObjectivePacket);
+  public void handleSetScore(net.minecraft.network.protocol.game.ClientboundSetScorePacket);
+  public void handleResetScore(net.minecraft.network.protocol.game.ClientboundResetScorePacket);
+  public void handleSetDisplayObjective(net.minecraft.network.protocol.game.ClientboundSetDisplayObjectivePacket);
+  public void handleSetPlayerTeamPacket(net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacket);
+  public void handleParticleEvent(net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket);
+  public void handleUpdateAttributes(net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket);
+  public void handlePlaceRecipe(net.minecraft.network.protocol.game.ClientboundPlaceGhostRecipePacket);
+  public void handleLightUpdatePacket(net.minecraft.network.protocol.game.ClientboundLightUpdatePacket);
+  private void applyLightData(int, int, net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData, boolean);
+  public void handleMerchantOffers(net.minecraft.network.protocol.game.ClientboundMerchantOffersPacket);
+  public void handleSetChunkCacheRadius(net.minecraft.network.protocol.game.ClientboundSetChunkCacheRadiusPacket);
+  public void handleSetSimulationDistance(net.minecraft.network.protocol.game.ClientboundSetSimulationDistancePacket);
+  public void handleSetChunkCacheCenter(net.minecraft.network.protocol.game.ClientboundSetChunkCacheCenterPacket);
+  public void handleBlockChangedAck(net.minecraft.network.protocol.game.ClientboundBlockChangedAckPacket);
+  public void handleBundlePacket(net.minecraft.network.protocol.game.ClientboundBundlePacket);
+  public void handleProjectilePowerPacket(net.minecraft.network.protocol.game.ClientboundProjectilePowerPacket);
+  public void handleChunkBatchStart(net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket);
+  public void handleChunkBatchFinished(net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket);
+  public void handleDebugSample(net.minecraft.network.protocol.game.ClientboundDebugSamplePacket);
+  public void handlePongResponse(net.minecraft.network.protocol.ping.ClientboundPongResponsePacket);
+  public void handleTestInstanceBlockStatus(net.minecraft.network.protocol.game.ClientboundTestInstanceBlockStatus);
+  public void handleWaypoint(net.minecraft.network.protocol.game.ClientboundTrackedWaypointPacket);
+  public void handleDebugChunkValue(net.minecraft.network.protocol.game.ClientboundDebugChunkValuePacket);
+  public void handleDebugBlockValue(net.minecraft.network.protocol.game.ClientboundDebugBlockValuePacket);
+  public void handleDebugEntityValue(net.minecraft.network.protocol.game.ClientboundDebugEntityValuePacket);
+  public void handleDebugEvent(net.minecraft.network.protocol.game.ClientboundDebugEventPacket);
+  public void handleGameTestHighlightPos(net.minecraft.network.protocol.game.ClientboundGameTestHighlightPosPacket);
+  private void readSectionList(int, int, net.minecraft.world.level.lighting.LevelLightEngine, net.minecraft.world.level.LightLayer, java.util.BitSet, java.util.BitSet, java.util.Iterator<byte[]>, boolean);
+  public net.minecraft.network.Connection getConnection();
+  public boolean isAcceptingMessages();
+  public java.util.Collection<net.minecraft.client.multiplayer.PlayerInfo> getListedOnlinePlayers();
+  public java.util.Collection<net.minecraft.client.multiplayer.PlayerInfo> getOnlinePlayers();
+  public java.util.Collection<java.util.UUID> getOnlinePlayerIds();
+  public net.minecraft.client.multiplayer.PlayerInfo getPlayerInfo(java.util.UUID);
+  public net.minecraft.client.multiplayer.PlayerInfo getPlayerInfo(java.lang.String);
+  public java.util.Map<java.util.UUID, net.minecraft.client.multiplayer.PlayerInfo> getSeenPlayers();
+  public net.minecraft.client.multiplayer.PlayerInfo getPlayerInfoIgnoreCase(java.lang.String);
+  public com.mojang.authlib.GameProfile getLocalGameProfile();
+  public net.minecraft.client.multiplayer.ClientAdvancements getAdvancements();
+  public com.mojang.brigadier.CommandDispatcher<net.minecraft.client.multiplayer.ClientSuggestionProvider> getCommands();
+  public net.minecraft.client.multiplayer.ClientLevel getLevel();
+  public net.minecraft.client.DebugQueryHandler getDebugQueryHandler();
+  public java.util.UUID getId();
+  public java.util.Set<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>> levels();
+  public net.minecraft.core.RegistryAccess$Frozen registryAccess();
+  public void markMessageAsProcessed(net.minecraft.network.chat.MessageSignature, boolean);
+  private void sendChatAcknowledgement();
+  public void sendChat(java.lang.String);
+  public void sendCommand(java.lang.String);
+  public void sendUnattendedCommand(java.lang.String, net.minecraft.client.gui.screens.Screen);
+  private net.minecraft.client.multiplayer.ClientPacketListener$CommandCheckResult verifyCommand(java.lang.String);
+  private static boolean isValidCommand(com.mojang.brigadier.ParseResults<?>);
+  private void openSendConfirmationWindow(java.lang.String, java.lang.String, net.minecraft.network.chat.Component, java.lang.Runnable);
+  private void openCommandSendConfirmationWindow(java.lang.String, java.lang.String, net.minecraft.client.gui.screens.Screen);
+  private void openSignedCommandSendConfirmationWindow(java.lang.String, java.lang.String, net.minecraft.client.gui.screens.Screen);
+  public void broadcastClientInformation(net.minecraft.server.level.ClientInformation);
+  public void tick();
+  private void notifyPlayerLoaded();
+  public void prepareKeyPair();
+  private void setKeyPair(net.minecraft.world.entity.player.ProfileKeyPair);
+  protected net.minecraft.client.gui.screens.dialog.DialogConnectionAccess createDialogAccess();
+  public net.minecraft.client.multiplayer.ServerData getServerData();
+  public net.minecraft.world.flag.FeatureFlagSet enabledFeatures();
+  public boolean isFeatureEnabled(net.minecraft.world.flag.FeatureFlagSet);
+  public net.minecraft.world.scores.Scoreboard scoreboard();
+  public net.minecraft.world.item.alchemy.PotionBrewing potionBrewing();
+  public net.minecraft.world.level.block.entity.FuelValues fuelValues();
+  public void updateSearchTrees();
+  public net.minecraft.client.multiplayer.SessionSearchTrees searchTrees();
+  public void registerForCleaning(net.minecraft.client.multiplayer.CacheSlot<?, ?>);
+  public net.minecraft.network.HashedPatchMap$HashGenerator decoratedHashOpsGenenerator();
+  public net.minecraft.client.waypoints.ClientWaypointManager getWaypointManager();
+  public net.minecraft.util.debug.DebugValueAccess createDebugValueAccess();
+  public boolean hasClientLoaded();
+  private void setClientLoaded(boolean);
+  private void method_73232(boolean, java.lang.String, net.minecraft.client.gui.screens.Screen);
+  private void method_71928(java.lang.String, net.minecraft.client.gui.screens.Screen);
+  private void method_73230(java.lang.Runnable, net.minecraft.client.gui.screens.Screen, boolean);
+  private net.minecraft.network.chat.MessageSignature method_45722(java.time.Instant, long, net.minecraft.network.chat.LastSeenMessagesTracker$Update, java.lang.String);
+  private void method_38545(int, int, net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData);
+  private static void method_34010(net.minecraft.world.scores.PlayerTeam, net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacket$Parameters);
+  private void method_62150(boolean, java.util.List, net.minecraft.resources.ResourceKey, net.minecraft.tags.TagNetworkSerialization$NetworkPayload);
+  private void method_34018();
+  private static void method_34008(net.minecraft.world.entity.LivingEntity, com.mojang.datafixers.util.Pair);
+  private void method_38542(net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket, net.minecraft.world.level.block.entity.BlockEntity);
+  private void method_51685(net.minecraft.world.level.ChunkPos);
+  private void method_51769(int, int, net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData);
+  private void method_34007(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+  private void method_64896(int);
+  private static boolean method_75405(net.minecraft.client.Minecraft, net.minecraft.server.permissions.Permission);
+  private static java.lang.Integer method_68824(net.minecraft.resources.RegistryOps, net.minecraft.core.component.TypedDataComponent);
+  private static java.lang.IllegalArgumentException method_68825(net.minecraft.core.component.TypedDataComponent, java.lang.String);
+  private static boolean method_75404(net.minecraft.server.permissions.Permission);
+  static {};
+}
+== net.minecraft.world.food.FoodProperties
+Compiled from "FoodProperties.java"
+public final class net.minecraft.world.food.FoodProperties extends java.lang.Record implements net.minecraft.world.item.component.ConsumableListener {
+  private final int nutrition;
+  private final float saturation;
+  private final boolean canAlwaysEat;
+  public static final com.mojang.serialization.Codec<net.minecraft.world.food.FoodProperties> DIRECT_CODEC;
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.world.food.FoodProperties> DIRECT_STREAM_CODEC;
+  public net.minecraft.world.food.FoodProperties(int, float, boolean);
+  public void onConsume(net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity, net.minecraft.world.item.ItemStack, net.minecraft.world.item.component.Consumable);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public int nutrition();
+  public float saturation();
+  public boolean canAlwaysEat();
+  private static com.mojang.datafixers.kinds.App method_58400(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+  static {};
+}
+== net.minecraft.world.food.FoodData
+Compiled from "FoodData.java"
+public class net.minecraft.world.food.FoodData {
+  private static final int DEFAULT_TICK_TIMER;
+  private static final float DEFAULT_EXHAUSTION_LEVEL;
+  private int foodLevel;
+  private float saturationLevel;
+  private float exhaustionLevel;
+  private int tickTimer;
+  public net.minecraft.world.food.FoodData();
+  private void add(int, float);
+  public void eat(int, float);
+  public void eat(net.minecraft.world.food.FoodProperties);
+  public void tick(net.minecraft.server.level.ServerPlayer);
+  public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput);
+  public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput);
+  public int getFoodLevel();
+  public boolean hasEnoughFood();
+  public boolean needsFood();
+  public void addExhaustion(float);
+  public float getSaturationLevel();
+  public void setFoodLevel(int);
+  public void setSaturation(float);
+}
+== net.minecraft.network.protocol.game.ClientboundGameEventPacket
+Compiled from "ClientboundGameEventPacket.java"
+public class net.minecraft.network.protocol.game.ClientboundGameEventPacket implements net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> {
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.FriendlyByteBuf, net.minecraft.network.protocol.game.ClientboundGameEventPacket> STREAM_CODEC;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type NO_RESPAWN_BLOCK_AVAILABLE;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type START_RAINING;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type STOP_RAINING;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type CHANGE_GAME_MODE;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type WIN_GAME;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type DEMO_EVENT;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type PLAY_ARROW_HIT_SOUND;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type RAIN_LEVEL_CHANGE;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type THUNDER_LEVEL_CHANGE;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type PUFFER_FISH_STING;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type GUARDIAN_ELDER_EFFECT;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type IMMEDIATE_RESPAWN;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type LIMITED_CRAFTING;
+  public static final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type LEVEL_CHUNKS_LOAD_START;
+  public static final int DEMO_PARAM_INTRO;
+  public static final int DEMO_PARAM_HINT_1;
+  public static final int DEMO_PARAM_HINT_2;
+  public static final int DEMO_PARAM_HINT_3;
+  public static final int DEMO_PARAM_HINT_4;
+  private final net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type event;
+  private final float param;
+  public net.minecraft.network.protocol.game.ClientboundGameEventPacket(net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type, float);
+  private net.minecraft.network.protocol.game.ClientboundGameEventPacket(net.minecraft.network.FriendlyByteBuf);
+  private void write(net.minecraft.network.FriendlyByteBuf);
+  public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.game.ClientboundGameEventPacket> type();
+  public void handle(net.minecraft.network.protocol.game.ClientGamePacketListener);
+  public net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type getEvent();
+  public float getParam();
+  public void handle(net.minecraft.network.PacketListener);
+  static {};
+}
+  public static final int FULL_BRIGHT;
+  public static final int FULL_SKY;
+  public static final int FULL_BLOCK;
+  private static final int TEXTURE_SIZE;
+  private static final int LIGHTMAP_UBO_SIZE;
+  private final com.mojang.blaze3d.textures.GpuTexture texture;
+  private final com.mojang.blaze3d.textures.GpuTextureView textureView;
+  private boolean updateLightTexture;
+  private float blockLightRedFlicker;
+  private final net.minecraft.client.renderer.GameRenderer renderer;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final net.minecraft.client.renderer.MappableRingBuffer ubo;
+  private final net.minecraft.util.RandomSource randomSource;
+  public net.minecraft.client.renderer.LightTexture(net.minecraft.client.renderer.GameRenderer, net.minecraft.client.Minecraft);
+         1: invokespecial #53                 // Method java/lang/Object."<init>":()V
+         5: invokestatic  #59                 // InterfaceMethod net/minecraft/util/RandomSource.create:()Lnet/minecraft/util/RandomSource;
+        21: invokestatic  #71                 // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/blaze3d/systems/GpuDevice;
+        31: getstatic     #79                 // Field com/mojang/blaze3d/textures/TextureFormat.RGBA8:Lcom/mojang/blaze3d/textures/TextureFormat;
+        40: invokeinterface #85,  8           // InterfaceMethod com/mojang/blaze3d/systems/GpuDevice.createTexture:(Ljava/lang/String;ILcom/mojang/blaze3d/textures/TextureFormat;IIII)Lcom/mojang/blaze3d/textures/GpuTexture;
+        51: getfield      #87                 // Field texture:Lcom/mojang/blaze3d/textures/GpuTexture;
+        54: invokeinterface #91,  2           // InterfaceMethod com/mojang/blaze3d/systems/GpuDevice.createTextureView:(Lcom/mojang/blaze3d/textures/GpuTexture;)Lcom/mojang/blaze3d/textures/GpuTextureView;
+        63: invokeinterface #97,  1           // InterfaceMethod com/mojang/blaze3d/systems/GpuDevice.createCommandEncoder:()Lcom/mojang/blaze3d/systems/CommandEncoder;
+        69: getfield      #87                 // Field texture:Lcom/mojang/blaze3d/textures/GpuTexture;
+        73: invokeinterface #103,  3          // InterfaceMethod com/mojang/blaze3d/systems/CommandEncoder.clearColorTexture:(Lcom/mojang/blaze3d/textures/GpuTexture;I)V
+        83: invokedynamic #124,  0            // InvokeDynamic #0:get:()Ljava/util/function/Supplier;
+        91: getstatic     #126                // Field LIGHTMAP_UBO_SIZE:I
+        94: invokespecial #129                // Method net/minecraft/client/renderer/MappableRingBuffer."<init>":(Ljava/util/function/Supplier;II)V
+  public com.mojang.blaze3d.textures.GpuTextureView getTextureView();
+         1: getfield      #93                 // Field textureView:Lcom/mojang/blaze3d/textures/GpuTextureView;
+  public void close();
+         1: getfield      #87                 // Field texture:Lcom/mojang/blaze3d/textures/GpuTexture;
+         4: invokevirtual #142                // Method com/mojang/blaze3d/textures/GpuTexture.close:()V
+         8: getfield      #93                 // Field textureView:Lcom/mojang/blaze3d/textures/GpuTextureView;
+        11: invokevirtual #145                // Method com/mojang/blaze3d/textures/GpuTextureView.close:()V
+        15: getfield      #131                // Field ubo:Lnet/minecraft/client/renderer/MappableRingBuffer;
+        18: invokevirtual #146                // Method net/minecraft/client/renderer/MappableRingBuffer.close:()V
+  public void tick();
+         2: getfield      #149                // Field blockLightRedFlicker:F
+         6: getfield      #61                 // Field randomSource:Lnet/minecraft/util/RandomSource;
+         9: invokeinterface #153,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+        15: getfield      #61                 // Field randomSource:Lnet/minecraft/util/RandomSource;
+        18: invokeinterface #153,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+        25: getfield      #61                 // Field randomSource:Lnet/minecraft/util/RandomSource;
+        28: invokeinterface #153,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+        35: getfield      #61                 // Field randomSource:Lnet/minecraft/util/RandomSource;
+        38: invokeinterface #153,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+        53: getfield      #149                // Field blockLightRedFlicker:F
+  private float calculateDarknessScale(net.minecraft.world.entity.LivingEntity, float, float);
+         8: getfield      #168                // Field net/minecraft/world/entity/LivingEntity.tickCount:I
+        21: invokestatic  #176                // Method net/minecraft/util/Mth.cos:(D)F
+        27: invokestatic  #182                // Method java/lang/Math.max:(FF)F
+  public void updateLightTexture(float);
+         1: getfield      #157                // Field updateLightTexture:Z
+        13: invokestatic  #192                // Method net/minecraft/util/profiling/Profiler.get:()Lnet/minecraft/util/profiling/ProfilerFiller;
+        20: invokeinterface #200,  2          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V
+        26: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        29: getfield      #206                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+        39: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        42: getfield      #210                // Field net/minecraft/client/Minecraft.gameRenderer:Lnet/minecraft/client/renderer/GameRenderer;
+        45: invokevirtual #216                // Method net/minecraft/client/renderer/GameRenderer.getMainCamera:()Lnet/minecraft/client/Camera;
+        52: invokevirtual #222                // Method net/minecraft/client/Camera.attributeProbe:()Lnet/minecraft/world/attribute/EnvironmentAttributeProbe;
+        55: getstatic     #228                // Field net/minecraft/world/attribute/EnvironmentAttributes.SKY_LIGHT_COLOR:Lnet/minecraft/world/attribute/EnvironmentAttribute;
+        59: invokevirtual #234                // Method net/minecraft/world/attribute/EnvironmentAttributeProbe.getValue:(Lnet/minecraft/world/attribute/EnvironmentAttribute;F)Ljava/lang/Object;
+        65: invokevirtual #240                // Method java/lang/Integer.intValue:()I
+        71: invokevirtual #244                // Method net/minecraft/client/multiplayer/ClientLevel.dimensionType:()Lnet/minecraft/world/level/dimension/DimensionType;
+        74: invokevirtual #249                // Method net/minecraft/world/level/dimension/DimensionType.ambientLight:()F
+        81: invokevirtual #222                // Method net/minecraft/client/Camera.attributeProbe:()Lnet/minecraft/world/attribute/EnvironmentAttributeProbe;
+        84: getstatic     #252                // Field net/minecraft/world/attribute/EnvironmentAttributes.SKY_LIGHT_FACTOR:Lnet/minecraft/world/attribute/EnvironmentAttribute;
+        88: invokevirtual #234                // Method net/minecraft/world/attribute/EnvironmentAttributeProbe.getValue:(Lnet/minecraft/world/attribute/EnvironmentAttribute;F)Ljava/lang/Object;
+        94: invokevirtual #257                // Method java/lang/Float.floatValue:()F
+       100: invokevirtual #261                // Method net/minecraft/client/multiplayer/ClientLevel.endFlashState:()Lnet/minecraft/client/renderer/EndFlashState;
+       121: invokespecial #268                // Method org/joml/Vector3f."<init>":(FFF)V
+       127: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       130: getfield      #272                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+       133: invokevirtual #278                // Method net/minecraft/client/Options.hideLightningFlash:()Lnet/minecraft/client/OptionInstance;
+       136: invokevirtual #282                // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+       142: invokevirtual #288                // Method java/lang/Boolean.booleanValue:()Z
+       151: invokevirtual #294                // Method net/minecraft/client/renderer/EndFlashState.getIntensity:(F)F
+       157: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       160: getfield      #298                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+       163: invokevirtual #304                // Method net/minecraft/client/gui/Gui.getBossOverlay:()Lnet/minecraft/client/gui/components/BossHealthOverlay;
+       166: invokevirtual #309                // Method net/minecraft/client/gui/components/BossHealthOverlay.shouldCreateWorldFog:()Z
+       203: invokespecial #268                // Method org/joml/Vector3f."<init>":(FFF)V
+       209: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       212: getfield      #272                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+       215: invokevirtual #313                // Method net/minecraft/client/Options.darknessEffectScale:()Lnet/minecraft/client/OptionInstance;
+       218: invokevirtual #282                // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+       224: invokevirtual #316                // Method java/lang/Double.floatValue:()F
+       230: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       233: getfield      #320                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       236: getstatic     #326                // Field net/minecraft/world/effect/MobEffects.DARKNESS:Lnet/minecraft/core/Holder;
+       240: invokevirtual #332                // Method net/minecraft/client/player/LocalPlayer.getEffectBlendFactor:(Lnet/minecraft/core/Holder;F)F
+       250: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       253: getfield      #320                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       259: invokevirtual #334                // Method calculateDarknessScale:(Lnet/minecraft/world/entity/LivingEntity;FF)F
+       268: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       271: getfield      #320                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       274: invokevirtual #337                // Method net/minecraft/client/player/LocalPlayer.getWaterVision:()F
+       280: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       283: getfield      #320                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       286: getstatic     #340                // Field net/minecraft/world/effect/MobEffects.NIGHT_VISION:Lnet/minecraft/core/Holder;
+       289: invokevirtual #344                // Method net/minecraft/client/player/LocalPlayer.hasEffect:(Lnet/minecraft/core/Holder;)Z
+       296: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       299: getfield      #320                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       303: invokestatic  #348                // Method net/minecraft/client/renderer/GameRenderer.getNightVisionScale:(Lnet/minecraft/world/entity/LivingEntity;F)F
+       319: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       322: getfield      #320                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       325: getstatic     #351                // Field net/minecraft/world/effect/MobEffects.CONDUIT_POWER:Lnet/minecraft/core/Holder;
+       328: invokevirtual #344                // Method net/minecraft/client/player/LocalPlayer.hasEffect:(Lnet/minecraft/core/Holder;)Z
+       345: getfield      #149                // Field blockLightRedFlicker:F
+       355: getfield      #65                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       358: getfield      #272                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+       361: invokevirtual #355                // Method net/minecraft/client/Options.gamma:()Lnet/minecraft/client/OptionInstance;
+       364: invokevirtual #282                // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+       370: invokevirtual #316                // Method java/lang/Double.floatValue:()F
+       375: invokestatic  #71                 // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/blaze3d/systems/GpuDevice;
+       378: invokeinterface #97,  1           // InterfaceMethod com/mojang/blaze3d/systems/GpuDevice.createCommandEncoder:()Lcom/mojang/blaze3d/systems/CommandEncoder;
+       388: getfield      #131                // Field ubo:Lnet/minecraft/client/renderer/MappableRingBuffer;
+       391: invokevirtual #359                // Method net/minecraft/client/renderer/MappableRingBuffer.currentBuffer:()Lcom/mojang/blaze3d/buffers/GpuBuffer;
+       396: invokeinterface #363,  4          // InterfaceMethod com/mojang/blaze3d/systems/CommandEncoder.mapBuffer:(Lcom/mojang/blaze3d/buffers/GpuBuffer;ZZ)Lcom/mojang/blaze3d/buffers/GpuBuffer$MappedView;
+       405: invokeinterface #367,  1          // InterfaceMethod com/mojang/blaze3d/buffers/GpuBuffer$MappedView.data:()Ljava/nio/ByteBuffer;
+       410: invokestatic  #373                // Method com/mojang/blaze3d/buffers/Std140Builder.intoBuffer:(Ljava/nio/ByteBuffer;)Lcom/mojang/blaze3d/buffers/Std140Builder;
+       415: invokevirtual #377                // Method com/mojang/blaze3d/buffers/Std140Builder.putFloat:(F)Lcom/mojang/blaze3d/buffers/Std140Builder;
+       420: invokevirtual #377                // Method com/mojang/blaze3d/buffers/Std140Builder.putFloat:(F)Lcom/mojang/blaze3d/buffers/Std140Builder;
+       425: invokevirtual #377                // Method com/mojang/blaze3d/buffers/Std140Builder.putFloat:(F)Lcom/mojang/blaze3d/buffers/Std140Builder;
+       430: invokevirtual #377                // Method com/mojang/blaze3d/buffers/Std140Builder.putFloat:(F)Lcom/mojang/blaze3d/buffers/Std140Builder;
+       435: invokevirtual #377                // Method com/mojang/blaze3d/buffers/Std140Builder.putFloat:(F)Lcom/mojang/blaze3d/buffers/Std140Builder;
+       439: getfield      #63                 // Field renderer:Lnet/minecraft/client/renderer/GameRenderer;
+       443: invokevirtual #380                // Method net/minecraft/client/renderer/GameRenderer.getDarkenWorldAmount:(F)F
+       446: invokevirtual #377                // Method com/mojang/blaze3d/buffers/Std140Builder.putFloat:(F)Lcom/mojang/blaze3d/buffers/Std140Builder;
+       455: invokestatic  #182                // Method java/lang/Math.max:(FF)F
+       458: invokevirtual #377                // Method com/mojang/blaze3d/buffers/Std140Builder.putFloat:(F)Lcom/mojang/blaze3d/buffers/Std140Builder;
+       463: invokestatic  #386                // Method net/minecraft/util/ARGB.vector3fFromRGB24:(I)Lorg/joml/Vector3f;
+       466: invokevirtual #390                // Method com/mojang/blaze3d/buffers/Std140Builder.putVec3:(Lorg/joml/Vector3fc;)Lcom/mojang/blaze3d/buffers/Std140Builder;
+       471: invokevirtual #390                // Method com/mojang/blaze3d/buffers/Std140Builder.putVec3:(Lorg/joml/Vector3fc;)Lcom/mojang/blaze3d/buffers/Std140Builder;
+       482: invokeinterface #391,  1          // InterfaceMethod com/mojang/blaze3d/buffers/GpuBuffer$MappedView.close:()V
+       499: invokeinterface #391,  1          // InterfaceMethod com/mojang/blaze3d/buffers/GpuBuffer$MappedView.close:()V
+       513: invokevirtual #395                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       521: invokedynamic #400,  0            // InvokeDynamic #1:get:()Ljava/util/function/Supplier;
+       527: getfield      #93                 // Field textureView:Lcom/mojang/blaze3d/textures/GpuTextureView;
+       530: invokestatic  #406                // Method java/util/OptionalInt.empty:()Ljava/util/OptionalInt;
+       533: invokeinterface #410,  4          // InterfaceMethod com/mojang/blaze3d/systems/CommandEncoder.createRenderPass:(Ljava/util/function/Supplier;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/OptionalInt;)Lcom/mojang/blaze3d/systems/RenderPass;
+       542: getstatic     #416                // Field net/minecraft/client/renderer/RenderPipelines.LIGHTMAP:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+       545: invokeinterface #422,  2          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.setPipeline:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)V
+       552: invokestatic  #426                // Method com/mojang/blaze3d/systems/RenderSystem.bindDefaultUniforms:(Lcom/mojang/blaze3d/systems/RenderPass;)V
+       561: getfield      #131                // Field ubo:Lnet/minecraft/client/renderer/MappableRingBuffer;
+       564: invokevirtual #359                // Method net/minecraft/client/renderer/MappableRingBuffer.currentBuffer:()Lcom/mojang/blaze3d/buffers/GpuBuffer;
+       567: invokeinterface #432,  3          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.setUniform:(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBuffer;)V
+       576: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.draw:(II)V
+       588: invokeinterface #437,  1          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.close:()V
+       605: invokeinterface #437,  1          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.close:()V
+       619: invokevirtual #395                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       626: getfield      #131                // Field ubo:Lnet/minecraft/client/renderer/MappableRingBuffer;
+       629: invokevirtual #440                // Method net/minecraft/client/renderer/MappableRingBuffer.rotate:()V
+       633: invokeinterface #443,  1          // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V
+  public static float getBrightness(net.minecraft.world.level.dimension.DimensionType, int);
+         1: invokevirtual #249                // Method net/minecraft/world/level/dimension/DimensionType.ambientLight:()F
+         5: invokestatic  #470                // Method getBrightness:(FI)F
+  public static float getBrightness(float, int);
+        22: invokestatic  #477                // Method net/minecraft/util/Mth.lerp:(FFF)F
+  public static int pack(int, int);
+  public static int block(int);
+  public static int sky(int);
+  public static int lightCoordsWithEmission(int, int);
+         7: invokestatic  #485                // Method sky:(I)I
+        11: invokestatic  #487                // Method java/lang/Math.max:(II)I
+        16: invokestatic  #489                // Method block:(I)I
+        20: invokestatic  #487                // Method java/lang/Math.max:(II)I
+        26: invokestatic  #491                // Method pack:(II)I
+  private static java.lang.String method_71310();
+  private static java.lang.String method_71311();
+  static {};
+         4: invokespecial #499                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator."<init>":()V
+         7: invokevirtual #502                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.putFloat:()Lcom/mojang/blaze3d/buffers/Std140SizeCalculator;
+        10: invokevirtual #502                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.putFloat:()Lcom/mojang/blaze3d/buffers/Std140SizeCalculator;
+        13: invokevirtual #502                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.putFloat:()Lcom/mojang/blaze3d/buffers/Std140SizeCalculator;
+        16: invokevirtual #502                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.putFloat:()Lcom/mojang/blaze3d/buffers/Std140SizeCalculator;
+        19: invokevirtual #502                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.putFloat:()Lcom/mojang/blaze3d/buffers/Std140SizeCalculator;
+        22: invokevirtual #502                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.putFloat:()Lcom/mojang/blaze3d/buffers/Std140SizeCalculator;
+        25: invokevirtual #502                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.putFloat:()Lcom/mojang/blaze3d/buffers/Std140SizeCalculator;
+        28: invokevirtual #504                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.putVec3:()Lcom/mojang/blaze3d/buffers/Std140SizeCalculator;
+        31: invokevirtual #504                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.putVec3:()Lcom/mojang/blaze3d/buffers/Std140SizeCalculator;
+        34: invokevirtual #506                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.get:()I
+  private static final net.minecraft.resources.Identifier UNDERWATER_LOCATION;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final net.minecraft.client.resources.model.MaterialSet materials;
+  private final net.minecraft.client.renderer.MultiBufferSource bufferSource;
+  public static final int ITEM_ACTIVATION_ANIMATION_LENGTH;
+  private net.minecraft.world.item.ItemStack itemActivationItem;
+  private int itemActivationTicks;
+  private float itemActivationOffX;
+  private float itemActivationOffY;
+  public net.minecraft.client.renderer.ScreenEffectRenderer(net.minecraft.client.Minecraft, net.minecraft.client.resources.model.MaterialSet, net.minecraft.client.renderer.MultiBufferSource);
+         1: invokespecial #49                 // Method java/lang/Object."<init>":()V
+  public void tick();
+         1: getfield      #60                 // Field itemActivationTicks:I
+         9: getfield      #60                 // Field itemActivationTicks:I
+        18: getfield      #60                 // Field itemActivationTicks:I
+  public void renderScreenEffect(boolean, float, net.minecraft.client.renderer.SubmitNodeCollector);
+         4: invokespecial #68                 // Method com/mojang/blaze3d/vertex/PoseStack."<init>":()V
+        10: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        13: getfield      #74                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        19: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        22: getfield      #78                 // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+        25: invokevirtual #84                 // Method net/minecraft/client/Options.getCameraType:()Lnet/minecraft/client/CameraType;
+        28: invokevirtual #90                 // Method net/minecraft/client/CameraType.isFirstPerson:()Z
+        40: getfield      #96                 // Field net/minecraft/world/entity/player/Player.noPhysics:Z
+        48: invokestatic  #100                // Method getViewBlockingState:(Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/level/block/state/BlockState;
+        59: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        62: invokevirtual #104                // Method net/minecraft/client/Minecraft.getBlockRenderer:()Lnet/minecraft/client/renderer/block/BlockRenderDispatcher;
+        65: invokevirtual #110                // Method net/minecraft/client/renderer/block/BlockRenderDispatcher.getBlockModelShaper:()Lnet/minecraft/client/renderer/block/BlockModelShaper;
+        70: invokevirtual #116                // Method net/minecraft/client/renderer/block/BlockModelShaper.getParticleIcon:(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        76: getfield      #55                 // Field bufferSource:Lnet/minecraft/client/renderer/MultiBufferSource;
+        79: invokestatic  #120                // Method renderTex:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;)V
+        83: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        86: getfield      #74                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        89: invokevirtual #127                // Method net/minecraft/client/player/LocalPlayer.isSpectator:()Z
+        96: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        99: getfield      #74                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       102: getstatic     #133                // Field net/minecraft/tags/FluidTags.WATER:Lnet/minecraft/tags/TagKey;
+       105: invokevirtual #137                // Method net/minecraft/client/player/LocalPlayer.isEyeInFluid:(Lnet/minecraft/tags/TagKey;)Z
+       112: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       118: getfield      #55                 // Field bufferSource:Lnet/minecraft/client/renderer/MultiBufferSource;
+       121: invokestatic  #141                // Method renderWater:(Lnet/minecraft/client/Minecraft;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;)V
+       125: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       128: getfield      #74                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       131: invokevirtual #144                // Method net/minecraft/client/player/LocalPlayer.isOnFire:()Z
+       138: getfield      #53                 // Field materials:Lnet/minecraft/client/resources/model/MaterialSet;
+       141: getstatic     #150                // Field net/minecraft/client/resources/model/ModelBakery.FIRE_1:Lnet/minecraft/client/resources/model/Material;
+       144: invokeinterface #156,  2          // InterfaceMethod net/minecraft/client/resources/model/MaterialSet.get:(Lnet/minecraft/client/resources/model/Material;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       154: getfield      #55                 // Field bufferSource:Lnet/minecraft/client/renderer/MultiBufferSource;
+       159: invokestatic  #160                // Method renderFire:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+       163: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       166: getfield      #78                 // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+       169: getfield      #163                // Field net/minecraft/client/Options.hideGui:Z
+       180: invokevirtual #167                // Method renderItemActivationAnimation:(Lcom/mojang/blaze3d/vertex/PoseStack;FLnet/minecraft/client/renderer/SubmitNodeCollector;)V
+  private void renderItemActivationAnimation(com.mojang.blaze3d.vertex.PoseStack, float, net.minecraft.client.renderer.SubmitNodeCollector);
+         1: getfield      #62                 // Field itemActivationItem:Lnet/minecraft/world/item/ItemStack;
+         8: getfield      #60                 // Field itemActivationTicks:I
+        18: getfield      #60                 // Field itemActivationTicks:I
+        93: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        96: invokevirtual #186                // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+        99: invokevirtual #192                // Method com/mojang/blaze3d/platform/Window.getWidth:()I
+       104: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       107: invokevirtual #186                // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+       110: invokevirtual #195                // Method com/mojang/blaze3d/platform/Window.getHeight:()I
+       118: getfield      #197                // Field itemActivationOffX:F
+       130: getfield      #200                // Field itemActivationOffY:F
+       139: invokevirtual #203                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+       150: invokestatic  #209                // Method net/minecraft/util/Mth.sin:(D)F
+       153: invokestatic  #213                // Method net/minecraft/util/Mth.abs:(F)F
+       164: invokestatic  #209                // Method net/minecraft/util/Mth.sin:(D)F
+       167: invokestatic  #213                // Method net/minecraft/util/Mth.abs:(F)F
+       178: invokestatic  #209                // Method net/minecraft/util/Mth.sin:(D)F
+       183: invokevirtual #219                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       197: invokevirtual #223                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+       201: getstatic     #229                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       209: invokestatic  #209                // Method net/minecraft/util/Mth.sin:(D)F
+       212: invokestatic  #213                // Method net/minecraft/util/Mth.abs:(F)F
+       216: invokeinterface #234,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       221: invokevirtual #238                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       225: getstatic     #241                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+       236: invokestatic  #246                // Method net/minecraft/util/Mth.cos:(D)F
+       240: invokeinterface #234,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       245: invokevirtual #238                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       249: getstatic     #249                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+       260: invokestatic  #246                // Method net/minecraft/util/Mth.cos:(D)F
+       264: invokeinterface #234,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       269: invokevirtual #238                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       273: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       276: getfield      #253                // Field net/minecraft/client/Minecraft.gameRenderer:Lnet/minecraft/client/renderer/GameRenderer;
+       279: invokevirtual #259                // Method net/minecraft/client/renderer/GameRenderer.getLighting:()Lcom/mojang/blaze3d/platform/Lighting;
+       282: getstatic     #263                // Field com/mojang/blaze3d/platform/Lighting$Entry.ITEMS_3D:Lcom/mojang/blaze3d/platform/Lighting$Entry;
+       285: invokevirtual #267                // Method com/mojang/blaze3d/platform/Lighting.setupFor:(Lcom/mojang/blaze3d/platform/Lighting$Entry;)V
+       292: invokespecial #270                // Method net/minecraft/client/renderer/item/ItemStackRenderState."<init>":()V
+       298: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       301: invokevirtual #274                // Method net/minecraft/client/Minecraft.getItemModelResolver:()Lnet/minecraft/client/renderer/item/ItemModelResolver;
+       307: getfield      #62                 // Field itemActivationItem:Lnet/minecraft/world/item/ItemStack;
+       310: getstatic     #280                // Field net/minecraft/world/item/ItemDisplayContext.FIXED:Lnet/minecraft/world/item/ItemDisplayContext;
+       314: getfield      #51                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       317: getfield      #284                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+       322: invokevirtual #290                // Method net/minecraft/client/renderer/item/ItemModelResolver.updateForTopItem:(Lnet/minecraft/client/renderer/item/ItemStackRenderState;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/ItemOwner;I)V
+       332: getstatic     #296                // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+       336: invokevirtual #300                // Method net/minecraft/client/renderer/item/ItemStackRenderState.submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V
+       340: invokevirtual #303                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+  public void resetItemActivation();
+  public void displayItemActivation(net.minecraft.world.item.ItemStack, net.minecraft.util.RandomSource);
+        13: invokeinterface #326,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+        27: invokeinterface #326,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+  private static net.minecraft.world.level.block.state.BlockState getViewBlockingState(net.minecraft.world.entity.player.Player);
+         4: invokespecial #328                // Method net/minecraft/core/BlockPos$MutableBlockPos."<init>":()V
+        17: invokevirtual #332                // Method net/minecraft/world/entity/player/Player.getX:()D
+        31: invokevirtual #336                // Method net/minecraft/world/entity/player/Player.getBbWidth:()F
+        42: invokevirtual #339                // Method net/minecraft/world/entity/player/Player.getEyeY:()D
+        60: invokevirtual #343                // Method net/minecraft/world/entity/player/Player.getScale:()F
+        69: invokevirtual #346                // Method net/minecraft/world/entity/player/Player.getZ:()D
+        83: invokevirtual #336                // Method net/minecraft/world/entity/player/Player.getBbWidth:()F
+       100: invokevirtual #350                // Method net/minecraft/core/BlockPos$MutableBlockPos.set:(DDD)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+       105: invokevirtual #353                // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+       109: invokevirtual #359                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       116: invokevirtual #365                // Method net/minecraft/world/level/block/state/BlockState.getRenderShape:()Lnet/minecraft/world/level/block/RenderShape;
+       119: getstatic     #371                // Field net/minecraft/world/level/block/RenderShape.INVISIBLE:Lnet/minecraft/world/level/block/RenderShape;
+       128: invokevirtual #353                // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+       132: invokevirtual #375                // Method net/minecraft/world/level/block/state/BlockState.isViewBlocking:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+  private static void renderTex(net.minecraft.client.renderer.texture.TextureAtlasSprite, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource);
+        14: invokestatic  #386                // Method net/minecraft/util/ARGB.colorFromFloat:(FFFF)I
+        41: invokevirtual #393                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.getU0:()F
+        47: invokevirtual #396                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.getU1:()F
+        53: invokevirtual #399                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.getV0:()F
+        59: invokevirtual #402                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.getV1:()F
+        65: invokevirtual #406                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+        68: invokevirtual #410                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
+        75: invokevirtual #414                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.atlasLocation:()Lnet/minecraft/resources/Identifier;
+        78: invokestatic  #420                // Method net/minecraft/client/renderer/rendertype/RenderTypes.blockScreenEffect:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        81: invokeinterface #426,  2          // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.getBuffer:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       101: invokeinterface #432,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lorg/joml/Matrix4fc;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       110: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       117: invokeinterface #440,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       134: invokeinterface #432,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lorg/joml/Matrix4fc;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       143: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       150: invokeinterface #440,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       165: invokeinterface #432,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lorg/joml/Matrix4fc;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       174: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       181: invokeinterface #440,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       198: invokeinterface #432,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lorg/joml/Matrix4fc;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       207: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       214: invokeinterface #440,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+  private static void renderWater(net.minecraft.client.Minecraft, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource);
+         1: getfield      #74                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+         4: invokevirtual #445                // Method net/minecraft/client/player/LocalPlayer.getX:()D
+         8: getfield      #74                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        11: invokevirtual #446                // Method net/minecraft/client/player/LocalPlayer.getEyeY:()D
+        15: getfield      #74                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        18: invokevirtual #447                // Method net/minecraft/client/player/LocalPlayer.getZ:()D
+        21: invokestatic  #451                // Method net/minecraft/core/BlockPos.containing:(DDD)Lnet/minecraft/core/BlockPos;
+        26: getfield      #74                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        29: invokevirtual #452                // Method net/minecraft/client/player/LocalPlayer.level:()Lnet/minecraft/world/level/Level;
+        32: invokevirtual #456                // Method net/minecraft/world/level/Level.dimensionType:()Lnet/minecraft/world/level/dimension/DimensionType;
+        36: getfield      #74                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        39: invokevirtual #452                // Method net/minecraft/client/player/LocalPlayer.level:()Lnet/minecraft/world/level/Level;
+        43: invokevirtual #460                // Method net/minecraft/world/level/Level.getMaxLocalRawBrightness:(Lnet/minecraft/core/BlockPos;)I
+        46: invokestatic  #466                // Method net/minecraft/client/renderer/LightTexture.getBrightness:(Lnet/minecraft/world/level/dimension/DimensionType;I)F
+        60: invokestatic  #386                // Method net/minecraft/util/ARGB.colorFromFloat:(FFFF)I
+        91: getfield      #74                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        94: invokevirtual #469                // Method net/minecraft/client/player/LocalPlayer.getYRot:()F
+       105: getfield      #74                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       108: invokevirtual #473                // Method net/minecraft/client/player/LocalPlayer.getXRot:()F
+       118: invokevirtual #406                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+       121: invokevirtual #410                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
+       127: getstatic     #475                // Field UNDERWATER_LOCATION:Lnet/minecraft/resources/Identifier;
+       130: invokestatic  #420                // Method net/minecraft/client/renderer/rendertype/RenderTypes.blockScreenEffect:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       133: invokeinterface #426,  2          // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.getBuffer:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       153: invokeinterface #432,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lorg/joml/Matrix4fc;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       168: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       175: invokeinterface #440,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       192: invokeinterface #432,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lorg/joml/Matrix4fc;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       206: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       213: invokeinterface #440,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       228: invokeinterface #432,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lorg/joml/Matrix4fc;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       241: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       248: invokeinterface #440,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       265: invokeinterface #432,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lorg/joml/Matrix4fc;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       279: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       286: invokeinterface #440,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+  private static void renderFire(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, net.minecraft.client.renderer.texture.TextureAtlasSprite);
+         2: invokevirtual #414                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.atlasLocation:()Lnet/minecraft/resources/Identifier;
+         5: invokestatic  #480                // Method net/minecraft/client/renderer/rendertype/RenderTypes.fireScreenEffect:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+         8: invokeinterface #426,  2          // InterfaceMethod net/minecraft/client/renderer/MultiBufferSource.getBuffer:(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        15: invokevirtual #393                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.getU0:()F
+        21: invokevirtual #396                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.getU1:()F
+        27: invokevirtual #399                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.getV0:()F
+        33: invokevirtual #402                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.getV1:()F
+        51: invokevirtual #203                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        96: invokevirtual #219                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       100: getstatic     #229                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       114: invokeinterface #234,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       119: invokevirtual #238                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       123: invokevirtual #406                // Method com/mojang/blaze3d/vertex/PoseStack.last:()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+       126: invokevirtual #410                // Method com/mojang/blaze3d/vertex/PoseStack$Pose.pose:()Lorg/joml/Matrix4f;
+       143: invokeinterface #432,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lorg/joml/Matrix4fc;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       152: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       163: invokeinterface #487,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(FFFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       181: invokeinterface #432,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lorg/joml/Matrix4fc;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       190: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       201: invokeinterface #487,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(FFFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       219: invokeinterface #432,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lorg/joml/Matrix4fc;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       228: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       239: invokeinterface #487,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(FFFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       257: invokeinterface #432,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lorg/joml/Matrix4fc;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       266: invokeinterface #436,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       277: invokeinterface #487,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(FFFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       284: invokevirtual #303                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+  static {};
+         3: invokestatic  #496                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+  public final net.minecraft.client.KeyMapping[] keyHotbarSlots;
+  public final net.minecraft.client.KeyMapping keySaveHotbarActivator;
+  public final net.minecraft.client.KeyMapping keyLoadHotbarActivator;
+  public final net.minecraft.client.KeyMapping keySpectatorHotbar;
