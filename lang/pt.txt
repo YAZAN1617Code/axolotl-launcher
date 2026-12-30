@@ -86,3 +86,4 @@ Arquivo não aceito.
 Sem conta
 Nome do jogador
 Melhores jogadores
+Minha skin atual

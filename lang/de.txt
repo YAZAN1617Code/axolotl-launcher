@@ -86,3 +86,4 @@ Datei nicht akzeptiert.
 Kein Konto
 Spielername
 Beste Spieler
+Mein aktueller Skin

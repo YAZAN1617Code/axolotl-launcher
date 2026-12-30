@@ -209,10 +209,14 @@ func search(kind, query, game, loader string) ([]hit, error) {
 	facets, _ := json.Marshal(f)
 	var r struct{ Hits []hit }
 	order := "relevance"
-	if query == "" {
+	if len([]rune(query)) < 3 {
 		order = "downloads"
 	}
-	err := modrinthJSON("/search", url.Values{"query": {query}, "facets": {string(facets)}, "limit": {"20"}, "index": {order}}, &r)
+	limit := "20"
+	if query != "" {
+		limit = "100"
+	}
+	err := modrinthJSON("/search", url.Values{"query": {query}, "facets": {string(facets)}, "limit": {limit}, "index": {order}}, &r)
 	return r.Hits, err
 }
 

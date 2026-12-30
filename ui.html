@@ -85,6 +85,13 @@ body.low nav{transition:none}
 h3,p,b,#tag{overflow-wrap:anywhere}#tag{max-width:100%;box-sizing:border-box}#who{min-width:0;overflow:hidden;text-overflow:ellipsis}select{max-width:100%;text-overflow:ellipsis}
 .tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tiers>div{background:#ffffff0d;border-radius:12px;padding:10px;min-width:0}.tiers b{display:block;font-size:22px}
 .rank{display:flex;gap:10px;padding:6px 10px;background:#ffffff0a;border-radius:8px}.rank span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tiers .card{overflow:auto}#tiers .card>*{flex-shrink:0}#ttop{display:flex;flex-direction:column;gap:6px}
+.rank{align-items:center;text-align:start;direction:ltr}.rank .grow{display:flex;flex-direction:column;gap:4px;white-space:normal}
+.pic{width:32px;height:64px;flex-shrink:0;background:#ffffff0d;border-radius:4px}.pic canvas{width:32px;height:64px;image-rendering:pixelated}
+.kits{display:flex;flex-wrap:wrap;gap:4px;white-space:normal}.kit{font-style:normal;font-size:12px;background:#0005;border-radius:6px;padding:1px 6px}
+#twho{display:flex;gap:12px;align-items:center}#twho .pic{width:64px;height:128px}#twho canvas{width:64px;height:128px}
+.stage{overflow-y:auto}.stage>*{flex-shrink:0}
+@media(max-height:680px){#view{height:230px}#model{scale:.68}}
 </style></head><body>
 <nav><button id="burger" aria-label="Menu" aria-expanded="false"><img src="/icon.png?k=__KEY__" alt=""></button>
 <button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who"></span></button>
@@ -110,7 +117,7 @@ h3,p,b,#tag{overflow-wrap:anywhere}#tag{max-width:100%;box-sizing:border-box}#wh
 <details><summary data-t="New profile"></summary><div class="line"><input id="pname" class="grow" maxlength="30" data-p="New profile name"><select id="pkind"><option value="">Fabric</option><option value="quilt">Quilt</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option></select><select id="pver"></select><button id="pnew" data-t="Create profile"></button></div></details>
 <p id="libstatus"></p><b id="havetitle" data-t="Installed"></b><div id="have"></div><div id="results"></div></div></div></section>
 <section class="page" id="tiers" hidden><div class="card"><b>PvPHQ Tiers</b><div class="line"><input id="tname" class="grow" maxlength="16" data-p="Player name"><button id="tgo" data-t="Search"></button></div>
-<p id="tmsg"></p><div id="tstats" class="tiers"></div><div class="line"><b class="grow" data-t="Top players"></b><select id="tmode"></select></div><div id="ttop"></div></div></section>
+<p id="tmsg"></p><div id="twho" dir="ltr"></div><div id="tstats" class="tiers"></div><div class="line"><b class="grow" data-t="Top players"></b><select id="tmode"></select></div><div id="ttop"></div></div></section>
 <section class="page" id="skins" hidden><div class="card wardrobe">
 <div class="stage"><div id="tag"></div><div id="view" dir="ltr"><div id="model"></div></div><p data-t="Drag to rotate"></p>
 <select id="variant"><option value="classic">Classic</option><option value="slim">Slim</option></select>
@@ -181,7 +188,7 @@ let drawn=0;function frame(t){if(!drawn||(document.body.className!=='low'&&!$('s
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
 
-const AR={'Player name':'اسم اللاعب','Top players':'أفضل اللاعبين','No account':'بدون حساب','Welcome!':'أهلاً وسهلاً!','Start':'ابدأ','Sound effects':'المؤثرات الصوتية','Effects volume':'صوت المؤثرات','Play the game once to get Steve, Alex and the other skins.':'العب اللعبة مرة وحدة حتى يطلع ستيف وأليكس وباقي السكنات.','Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
+const AR={'My current skin':'سكني الحالي','Player name':'اسم اللاعب','Top players':'أفضل اللاعبين','No account':'بدون حساب','Welcome!':'أهلاً وسهلاً!','Start':'ابدأ','Sound effects':'المؤثرات الصوتية','Effects volume':'صوت المؤثرات','Play the game once to get Steve, Alex and the other skins.':'العب اللعبة مرة وحدة حتى يطلع ستيف وأليكس وباقي السكنات.','Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
 'New profile name':'اسم البروفايل الجديد','Create profile':'إنشاء بروفايل','Remove profile':'حذف البروفايل','Search Modrinth':'ابحث في Modrinth','Search':'بحث','Installed':'المثبتة','Install':'تثبيت','Remove':'حذف',
 'Language':'اللغة','Account':'الحساب','App ID (one-time setup)':'رقم App ID (مرة واحدة)','Add Microsoft account':'إضافة حساب مايكروسوفت','Remove this account':'حذف هذا الحساب','Memory':'الذاكرة','Game full screen':'اللعبة بملء الشاشة',
 'Music':'الموسيقى','Volume':'الصوت','Choose music':'اختر موسيقى','Choose title picture':'اختر صورة العنوان','Choose background':'اختر خلفية','Remove music':'حذف الموسيقى','Default title':'العنوان الأصلي','Default background':'الخلفية الأصلية',
@@ -244,7 +251,8 @@ $('havetitle').hidden=!list.length;
 $('have').replaceChildren(...list.map(f=>row(f,'',t('Remove'),async()=>{await api('remove',{kind:k,profile:id,file:f});installed()})))}
 async function find(){if(kind==='servers')return;const k=kind,id=chosen,n=++asked,version=k==='modpack'?$('pver').value:$('ver').value;if(!version)return;
 $('results').textContent=t('Searching...');const r=await api('search',{kind:k,profile:id,version,query:$('q').value}).catch(()=>null);if(n!==asked)return;
-if(!r||!r.ok){$('results').textContent=r?await r.text():'';return}const hits=await r.json()||[];if(n!==asked)return;
+if(!r||!r.ok){$('results').textContent=r?await r.text():'';return}let hits=await r.json()||[];if(n!==asked)return;
+const typed=$('q').value.trim().toLowerCase(),starting=hits.filter(h=>h.title.toLowerCase().startsWith(typed));if(typed&&starting.length)hits=starting;
 $('results').replaceChildren(...hits.map((h,i)=>card(h,i,()=>{if(needsProfile()){alert(t('Choose or create a profile first.'));return}
 api('install',{kind:k,profile:id,version,project:h.project_id,title:h.title})})));
 if(!hits.length)$('results').textContent=t('Nothing found.')}
@@ -254,7 +262,7 @@ function card(h,i,click){const d=el('div','item'),img=el(h.icon_url?'img':'span'
 const mid=el('div','grow');mid.dir='ltr';const title=el('h3','',h.title+' ');title.append(el('em','',h.author?'by '+h.author:''));
 const tags=el('div','tags');for(const c of (h.categories||[]).slice(0,4))tags.append(el('i','',c));mid.append(title,el('div','',h.description),tags);
 const side=el('div','nums'),b=el('button','',t('Install'));b.onclick=click;side.append(b,el('div','','\u2193 '+short(h.downloads)),el('div','','\u2665 '+short(h.follows)));
-d.append(img,mid,side);d.style.animationDelay=i*30+'ms';return d}
+d.append(img,mid,side);d.style.animationDelay=Math.min(i,12)*30+'ms';return d}
 let edition='java';
 function pick(e){edition=e;const bed=e==='bedrock';$('edition').hidden=!bed;$('javaver').hidden=bed;$('bstore').hidden=!bed;if(state.status)show(state);all('[data-edition]').forEach(b=>b.classList.toggle('on',b.dataset.edition===e));
 document.querySelector('[data-page=library]').hidden=document.querySelector('[data-page=skins]').hidden=e!=='java';page('home')}
@@ -300,7 +308,7 @@ $('quality').onchange=()=>{prefs.quality=$('quality').value;savePrefs();effects(
 $('sadd').onclick=async()=>{const r=await api('server/add',{name:$('sname').value,address:$('saddr').value});if(!r.ok)alert(await r.text());else $('sname').value=$('saddr').value=''};
 $('login').onclick=()=>api('login',{clientID:$('cid').value});$('logout').onclick=()=>api('logout');
 $('account').onchange=()=>api('account/select',{account:$('account').value});$('folder').onclick=()=>api('folder',{profile:chosen});
-$('find').onclick=find;$('pver').onchange=()=>{if(kind==='modpack')find()};$('q').onkeydown=e=>{if(e.key==='Enter')find()};$('prof').onchange=()=>api('profile/select',{profile:$('prof').value});
+$('find').onclick=find;let typing=0;$('q').oninput=()=>{clearTimeout(typing);typing=setTimeout(find,250)};$('pver').onchange=()=>{if(kind==='modpack')find()};$('q').onkeydown=e=>{if(e.key==='Enter')find()};$('prof').onchange=()=>api('profile/select',{profile:$('prof').value});
 $('pnew').onclick=async()=>{const r=await api('profile/new',{name:$('pname').value,kind:$('pkind').value,version:$('pver').value});if(!r.ok)alert(await r.text());else $('pname').value=''};
 $('pdel').onclick=()=>{if(confirm(t('Remove this profile? Its folder stays on your computer.')))api('profile/delete',{profile:chosen})};
 $('win').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
@@ -339,8 +347,8 @@ function tile(name,img,on,click){const b=document.createElement('button');b.clas
 function choose(entry){look=entry;$('variant').value=isSlim(entry.img)?'slim':'classic';model();shelves()}
 function shelves(){const q=$('skinq').value.toLowerCase(),make=e=>tile(e.name,e.img,look&&look.id===e.id,()=>choose(e)),fits=e=>e.name.toLowerCase().includes(q);
 $('saved').replaceChildren(...saved.filter(e=>!e.stock&&fits(e)).map(make));$('defaults').replaceChildren(...saved.filter(e=>e.stock&&fits(e)).map(make));
-$('skindel').hidden=!look||look.stock;$('skinuse').disabled=!look}
-async function skins(want){const mine=await(await api('skins')).json();const game=await(await api('skins/game')).json();if(!game.length)$('skinmsg').textContent=t('Play the game once to get Steve, Alex and the other skins.');const list=[...mine.map(s=>({id:'m:'+s.Name,name:s.Name,src:s.Data})),...(game.length?game.map(s=>({id:'g:'+s.Name,name:s.Name,src:s.Data,stock:true})):DEFAULTS.map(d=>({id:'d:'+d[0],name:d[0],src:paintSkin(...d.slice(1)),stock:true})))];
+$('skindel').hidden=!look||look.stock||!!look.own;$('skinuse').disabled=!look}
+async function skins(want){const mine=await(await api('skins')).json();const game=await(await api('skins/game')).json();if(!game.length)$('skinmsg').textContent=t('Play the game once to get Steve, Alex and the other skins.');const own=state.account?await load('/api/face?k='+K):null;const list=[...(own?[{id:'own',name:t('My current skin'),src:own.src,stock:false,own:true}]:[]),...mine.map(s=>({id:'m:'+s.Name,name:s.Name,src:s.Data})),...(game.length?game.map(s=>({id:'g:'+s.Name,name:s.Name,src:s.Data,stock:true})):DEFAULTS.map(d=>({id:'d:'+d[0],name:d[0],src:paintSkin(...d.slice(1)),stock:true})))];
 for(const e of list)e.img=await load(e.src);saved=list.filter(e=>e.img);const next=saved.find(e=>e.id===want)||saved.find(e=>look&&e.id===look.id)||saved[0];choose(next)}
 function showCapes(list){const make=(name,img,on,id)=>{const b=document.createElement('button');b.className='tile'+(on?' on':'');const v=document.createElement('canvas');v.width=10;v.height=16;v.style.cssText='width:60px;height:96px';
 if(img)v.getContext('2d').drawImage(img,1,1,10,16,0,0,10,16);const label=document.createElement('span');label.textContent=b.title=name;b.append(v,label);b.onclick=()=>cape(id);return b};
@@ -354,7 +362,7 @@ $('skinpick').onclick=()=>$('skinfile').click();
 $('variant').onchange=()=>{model();shelves()};$('skinq').oninput=shelves;
 $('skinfile').onchange=async()=>{const f=$('skinfile').files[0];$('skinfile').value='';if(!f)return;const name=f.name.replace(/\.png$/i,'').replace(/[^\p{L}\p{N} _-]+/gu,'').trim().slice(0,40)||'skin';
 const r=await fetch('/api/skins/add?name='+encodeURIComponent(name),{method:'POST',headers:{'X-Key':K},body:f});if(!r.ok){$('skinmsg').textContent=t('A skin must be a 64x64 PNG.');return}$('skinmsg').textContent='';skins('m:'+name)};
-$('skindel').onclick=async()=>{if(!look||look.stock)return;await api('skins/delete',{name:look.name});look=null;skins()};
+$('skindel').onclick=async()=>{if(!look||look.stock||look.own)return;await api('skins/delete',{name:look.name});look=null;skins()};
 $('skinuse').onclick=async()=>{if(!state.account){$('skinmsg').textContent=t('Sign in to change your skin or cape.');return}
 const body=await(await fetch(look.src)).blob(),r=await fetch('/api/skin?variant='+$('variant').value,{method:'POST',headers:{'X-Key':K},body});$('skinmsg').textContent=r.ok?t('Skin changed.'):await r.text()};
 async function tick(){try{show(await(await api('state')).json())}catch(e){$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,800)}
@@ -364,16 +372,27 @@ const s=await(await api('state')).json();if(s.version)$('ver').value=s.version;k
 const MODES={overall:'Overall',sword:'Sword',axe:'Axe',uhc:'UHC',vanilla:'Vanilla',mace:'Mace',spear_mace:'Spear Mace',cart:'Cart',pot:'Pot',netherite_pot:'NethPot',smp:'SMP',diamond_smp:'DiamondSMP'};
 $('tmode').append(...Object.entries(MODES).map(([v,n])=>new Option(n,v)));
 const colour=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'';
-async function tiers(name){$('tmsg').textContent=t('Searching...');try{const r=await fetch('/api/tier?name='+encodeURIComponent(name)+'&ladder='+$('tmode').value,{headers:{'X-Key':K}});
+async function tiers(name,page){$('tmsg').textContent=t('Searching...');try{const r=await fetch('/api/tier?name='+encodeURIComponent(name)+'&ladder='+$('tmode').value+'&page='+(page||0),{headers:{'X-Key':K}});
 if(!r.ok){const e=(await r.text()).trim();$('tmsg').textContent=t(e);return null}$('tmsg').textContent='';return await r.json()}catch(e){$('tmsg').textContent=String(e);return null}}
-async function top25(){const d=await tiers('');if(!d)return;const rows=(d.reply.entries||[]).map(e=>{const row=document.createElement('button');row.className='rank';
-for(const[text,cls] of[['#'+e.rank,''],[e.name,'grow'],[e.tier||'-',''],[(e.tr||0)+' TR','']]){const x=document.createElement('span');x.textContent=text;x.className=cls;row.append(x)}
-row.children[2].style.color=colour(e.tierColor);row.onclick=()=>{$('tname').value=e.name;find1()};return row});
-$('ttop').replaceChildren(...rows);if(!rows.length)$('tmsg').textContent=t('Nothing found.')}
-async function find1(){const name=$('tname').value.trim();if(!name)return;$('tstats').replaceChildren();const d=await tiers(name);if(!d)return;
-const cards=Object.entries(d.reply.data||{}).map(([mode,v])=>{const box=document.createElement('div'),key=mode.toLowerCase().replace('ht_cart','cart'),title=document.createElement('span'),tier=document.createElement('b'),info=document.createElement('small');
-title.textContent=MODES[key]||mode;tier.textContent=v.grantedTier||'-';tier.style.color=colour(v.tierColor);info.textContent=(v.tr??v.rating??0)+' TR · '+(v.wins||0)+'W '+(v.losses||0)+'L';box.append(title,tier,info);return box});
-$('tstats').replaceChildren(...cards);$('tmsg').textContent=cards.length?d.name:t('Nothing found.')}
-$('tgo').onclick=find1;$('tname').onkeydown=e=>{if(e.key==='Enter')find1()};$('tmode').onchange=top25;
+const modeName=m=>{const k=String(m).toLowerCase().replace('ht_cart','cart');return MODES[k]||m};
+// the front of a player's skin, or of the launcher's own while it loads
+function picture(id){const box=el('span','pic');load('/api/playerskin?k='+K+'&id='+encodeURIComponent(id||'')).then(img=>{if(img)box.replaceChildren(front(img))});return box}
+function badge(mode,tier,colorText){const b=el('i','kit',modeName(mode)+' '),v=el('b','',tier||'-');v.style.color=colour(colorText);b.append(v);return b}
+let board=[],boardAsk=0;
+function shown(){const q=$('tname').value.trim().toLowerCase(),list=board.filter(p=>p.row.dataset.name.startsWith(q));$('ttop').replaceChildren(...list.map(p=>p.row));
+if(board.length)$('tmsg').textContent=list.length?'':t('Nothing found.')}
+async function top25(){const n=++boardAsk;board=[];$('ttop').replaceChildren();
+for(let page=0;page<4;page++){const d=await tiers('',page);if(n!==boardAsk||!d)return;const entries=d.reply.entries||[];
+for(const e of entries){const row=el('button','rank'),who=el('span','grow'),kits=el('span','kits');row.dataset.name=String(e.name).toLowerCase();
+for(const k of e.tiers||[])kits.append(badge(k.gametype,k.tier,k.tierColor));who.append(el('b','',e.name),kits);
+const total=el('b','',e.tier||'-');total.style.color=colour(e.tierColor);
+row.append(el('span','','#'+e.rank),picture(e.uuid),who,total,el('span','',(e.tr||0)+' TR'));row.onclick=()=>{$('tname').value=e.name;shown();find1()};board.push({row})}
+shown();if(entries.length<25)break}
+if(!board.length)$('tmsg').textContent=t('Nothing found.')}
+async function find1(){const name=$('tname').value.trim();if(!name)return;$('tstats').replaceChildren();$('twho').replaceChildren();const d=await tiers(name);if(!d)return;
+const cards=Object.entries(d.reply.data||{}).map(([mode,v])=>{const box=el('div'),tier=el('b','',v.grantedTier||'-');tier.style.color=colour(v.tierColor);
+box.append(el('span','',modeName(mode)),tier,el('small','',(v.tr??v.rating??0)+' TR · '+(v.wins||0)+'W '+(v.losses||0)+'L'));return box});
+$('tstats').replaceChildren(...cards);if(cards.length)$('twho').replaceChildren(picture(d.id),el('b','',d.name));else $('tmsg').textContent=t('Nothing found.')}
+$('tgo').onclick=find1;$('tname').onkeydown=e=>{if(e.key==='Enter')find1()};$('tname').oninput=()=>{$('tstats').replaceChildren();$('twho').replaceChildren();shown()};$('tmode').onchange=top25;
 translate();assets();versions();tick();
 </script></body></html>

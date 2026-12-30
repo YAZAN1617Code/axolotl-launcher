@@ -15,11 +15,12 @@ import (
 )
 
 var (
-	pvphq      = "https://pvphq.com/api/"
-	nameLookup = "https://api.mojang.com/users/profiles/minecraft/"
-	sessionURL = "https://sessionserver.mojang.com/session/minecraft/profile/"
-	playerName = regexp.MustCompile(`^[A-Za-z0-9_]{1,16}$`)
-	ladders    = []string{"overall", "sword", "axe", "uhc", "vanilla", "mace", "spear_mace", "cart", "pot", "netherite_pot", "smp", "diamond_smp"}
+	pvphq       = "https://pvphq.com/api/"
+	nameLookup  = "https://api.mojang.com/users/profiles/minecraft/"
+	nameLookup2 = "https://api.minecraftservices.com/minecraft/profile/lookup/name/"
+	sessionURL  = "https://sessionserver.mojang.com/session/minecraft/profile/"
+	playerName  = regexp.MustCompile(`^[A-Za-z0-9_]{1,16}$`)
+	ladders     = []string{"overall", "sword", "axe", "uhc", "vanilla", "mace", "spear_mace", "cart", "pot", "netherite_pot", "smp", "diamond_smp"}
 )
 
 func getBytes(u string, limit int64) ([]byte, int, error) {
@@ -40,18 +41,25 @@ func getBytes(u string, limit int64) ([]byte, int, error) {
 
 // tierInfo returns one player's ranked stats, or the top players of a mode
 // when no name is given.
-func tierInfo(name, ladder string) (any, error) {
+func tierInfo(name, ladder, page string) (any, error) {
 	if !slices.Contains(ladders, ladder) {
 		ladder = "overall"
 	}
-	u := pvphq + "v1/leaderboard/ranked/" + ladder + "?page=0&size=25"
-	found := ""
+	if len(page) != 1 || page < "0" || page > "3" {
+		page = "0"
+	}
+	u := pvphq + "v1/leaderboard/ranked/" + ladder + "?page=" + page + "&size=25"
+	found, foundID := "", ""
 	if name != "" {
 		var who struct{ ID, Name string }
 		if !playerName.MatchString(name) {
 			return nil, errors.New("Nothing found.")
 		}
 		b, status, err := getBytes(nameLookup+name, 1<<16)
+		if err != nil || (status != 200 && status != 404) {
+			// Mojang has a second address for the same question
+			b, status, err = getBytes(nameLookup2+name, 1<<16)
+		}
 		if err != nil {
 			return nil, err
 		}
@@ -60,7 +68,7 @@ func tierInfo(name, ladder string) (any, error) {
 		}
 		id := who.ID
 		u = pvphq + "ranked/" + id[:8] + "-" + id[8:12] + "-" + id[12:16] + "-" + id[16:20] + "-" + id[20:]
-		found = who.Name
+		found, foundID = who.Name, id
 	}
 	b, status, err := getBytes(u, 2<<20)
 	if err != nil {
@@ -73,22 +81,22 @@ func tierInfo(name, ladder string) (any, error) {
 	if status != 200 || json.Unmarshal(b, &reply) != nil {
 		return nil, fmt.Errorf("PvPHQ answered %d", status)
 	}
-	return map[string]any{"name": found, "reply": reply}, nil
+	return map[string]any{"name": found, "id": foundID, "reply": reply}, nil
 }
 
-var faces = map[string][]byte{} // by account, guarded by mu
+var faces = map[string][]byte{} // by player id, guarded by mu
 
-// accountSkin downloads the skin the signed-in account is wearing.
-func accountSkin() ([]byte, error) {
+// skinOf downloads the skin a player is wearing.
+func skinOf(id string) ([]byte, error) {
+	id = strings.ReplaceAll(id, "-", "")
+	if len(id) != 32 || strings.Trim(id, "0123456789abcdef") != "" {
+		return nil, errors.New("no player")
+	}
 	mu.Lock()
-	id := cfg.Account
 	have := faces[id]
 	mu.Unlock()
 	if have != nil {
 		return have, nil
-	}
-	if id == "" || strings.Trim(strings.ReplaceAll(id, "-", ""), "0123456789abcdef") != "" {
-		return nil, errors.New("no account")
 	}
 	var p struct {
 		Properties []struct{ Name, Value string }

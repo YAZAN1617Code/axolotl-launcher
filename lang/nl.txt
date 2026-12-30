@@ -86,3 +86,4 @@ Bestand niet geaccepteerd.
 Geen account
 Spelernaam
 Topspelers
+Mijn huidige skin

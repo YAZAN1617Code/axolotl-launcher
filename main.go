@@ -202,6 +202,21 @@ func main() {
 			http.ServeFile(w, r, filepath.Join(root(), name))
 			return
 		}
+		if (r.URL.Path == "/api/face" || r.URL.Path == "/api/playerskin") && r.URL.Query().Get("k") == key {
+			id := r.URL.Query().Get("id")
+			if r.URL.Path == "/api/face" {
+				mu.Lock()
+				id = cfg.Account
+				mu.Unlock()
+			}
+			if b, err := skinOf(id); err == nil {
+				w.Header().Set("Content-Type", "image/png")
+				w.Write(b)
+			} else {
+				http.NotFound(w, r)
+			}
+			return
+		}
 		if r.URL.Path == "/icon.png" && r.URL.Query().Get("k") == key {
 			w.Header().Set("Content-Type", "image/png")
 			w.Write(icon)
@@ -224,18 +239,9 @@ func main() {
 		mu.Lock()
 		lastSeen = time.Now()
 		mu.Unlock()
-		if r.URL.Path == "/api/face" {
-			if b, err := accountSkin(); err == nil {
-				w.Header().Set("Content-Type", "image/png")
-				w.Write(b)
-			} else {
-				http.NotFound(w, r)
-			}
-			return
-		}
 		if r.URL.Path == "/api/tier" {
 			q := r.URL.Query()
-			if v, err := tierInfo(q.Get("name"), q.Get("ladder")); err == nil {
+			if v, err := tierInfo(q.Get("name"), q.Get("ladder"), q.Get("page")); err == nil {
 				json.NewEncoder(w).Encode(v)
 			} else {
 				http.Error(w, err.Error(), 400)

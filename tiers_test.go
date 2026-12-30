@@ -20,16 +20,16 @@ func TestTiers(t *testing.T) {
 		}
 	}))
 	defer s.Close()
-	old, p, n := client.Transport, pvphq, nameLookup
-	client.Transport, pvphq, nameLookup = s.Client().Transport, s.URL+"/", s.URL+"/name/"
-	defer func() { client.Transport, pvphq, nameLookup = old, p, n }()
+	old, p, n, n2 := client.Transport, pvphq, nameLookup, nameLookup2
+	client.Transport, pvphq, nameLookup, nameLookup2 = s.Client().Transport, s.URL+"/", s.URL+"/name/", s.URL+"/name/"
+	defer func() { client.Transport, pvphq, nameLookup, nameLookup2 = old, p, n, n2 }()
 	for _, name := range []string{"", "Steve_1"} {
-		if _, err := tierInfo(name, "../x"); err != nil {
+		if _, err := tierInfo(name, "../x", "9"); err != nil {
 			t.Fatal(name, err)
 		}
 	}
 	for _, name := range []string{"nobody", "../a"} {
-		if _, err := tierInfo(name, "sword"); err == nil {
+		if _, err := tierInfo(name, "sword", ""); err == nil {
 			t.Fatal(name)
 		}
 	}

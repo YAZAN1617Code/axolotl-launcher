@@ -86,3 +86,4 @@ Fichier refusé.
 Aucun compte
 Nom du joueur
 Meilleurs joueurs
+Mon skin actuel

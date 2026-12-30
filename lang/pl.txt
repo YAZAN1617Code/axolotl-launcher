@@ -86,3 +86,4 @@ Plik odrzucony.
 Brak konta
 Nazwa gracza
 Najlepsi gracze
+Moja obecna skórka

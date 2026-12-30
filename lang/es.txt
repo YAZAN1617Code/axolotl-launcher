@@ -86,3 +86,4 @@ Archivo no aceptado.
 Sin cuenta
 Nombre del jugador
 Mejores jugadores
+Mi aspecto actual

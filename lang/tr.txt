@@ -86,3 +86,4 @@ Dosya kabul edilmedi.
 Hesap yok
 Oyuncu adı
 En iyi oyuncular
+Şu anki görünümüm
