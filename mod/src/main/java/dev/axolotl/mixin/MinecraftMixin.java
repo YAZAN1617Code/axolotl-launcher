@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.MixinEnvironment;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -20,19 +21,28 @@ public class MinecraftMixin {
 	@Shadow
 	public Screen screen;
 
+	@Unique
+	private boolean axolotl$checked;
+
+	// the build machine starts the game once to prove every hook still fits it
+	@Inject(method = "tick", at = @At("HEAD"))
+	private void axolotl$check(CallbackInfo info) {
+		Minecraft mc = (Minecraft) (Object) this;
+		if (axolotl$checked || System.getenv("AXOLOTL_CHECK") == null || mc.getOverlay() != null) {
+			return;
+		}
+		axolotl$checked = true;
+		MixinEnvironment.getCurrentEnvironment().audit();
+		for (int i = 0; i < MotionBlur.STRENGTHS.length; i++) {
+			System.out.println("AXOLOTL BLUR " + i + " " + MotionBlur.apply(i, GraphicsResourceAllocator.UNPOOLED));
+		}
+		System.out.println("AXOLOTL CHECK PASSED");
+		mc.stop();
+	}
+
 	@Inject(method = "setScreen", at = @At("TAIL"))
 	private void axolotl$home(Screen next, CallbackInfo info) {
 		Minecraft mc = (Minecraft) (Object) this;
-		// the build machine starts the game once to prove every hook still fits it
-		if (next != null && System.getenv("AXOLOTL_CHECK") != null) {
-			MixinEnvironment.getCurrentEnvironment().audit();
-			for (int i = 0; i < MotionBlur.STRENGTHS.length; i++) {
-				System.out.println("AXOLOTL BLUR " + i + " " + MotionBlur.apply(i, GraphicsResourceAllocator.UNPOOLED));
-			}
-			System.out.println("AXOLOTL CHECK PASSED");
-			mc.stop();
-			return;
-		}
 		if (screen instanceof TitleScreen && !mc.isDemo() && Settings.flag("menu.custom", true)) {
 			mc.setScreen(new HomeScreen());
 		}
