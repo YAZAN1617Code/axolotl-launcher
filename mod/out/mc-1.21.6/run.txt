@@ -1,0 +1,15 @@
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+[10:16:25] [Render thread/ERROR] (Minecraft) Couldn't find source for VERTEX shader (minecraft:core/screenquad)
+[10:16:25] [Render thread/ERROR] (Minecraft) Couldn't compile pipeline axolotl:motion_blur_1/0: vertex shader minecraft:core/screenquad was invalid
+[10:16:25] [Render thread/ERROR] (Minecraft) Couldn't compile pipeline axolotl:motion_blur_1/1: vertex shader minecraft:core/screenquad was invalid
+[10:16:25] [Render thread/ERROR] (Minecraft) Couldn't compile pipeline axolotl:motion_blur_1/2: vertex shader minecraft:core/screenquad was invalid
+[10:16:25] [Render thread/INFO] (Minecraft) [STDOUT]: AXOLOTL BLUR 0 true
+[10:16:25] [Render thread/ERROR] (Minecraft) Couldn't compile pipeline axolotl:motion_blur_2/0: vertex shader minecraft:core/screenquad was invalid
+[10:16:25] [Render thread/ERROR] (Minecraft) Couldn't compile pipeline axolotl:motion_blur_2/1: vertex shader minecraft:core/screenquad was invalid
+[10:16:25] [Render thread/ERROR] (Minecraft) Couldn't compile pipeline axolotl:motion_blur_2/2: vertex shader minecraft:core/screenquad was invalid
+[10:16:25] [Render thread/INFO] (Minecraft) [STDOUT]: AXOLOTL BLUR 1 true
+[10:16:25] [Render thread/ERROR] (Minecraft) Couldn't compile pipeline axolotl:motion_blur_3/0: vertex shader minecraft:core/screenquad was invalid
+[10:16:25] [Render thread/ERROR] (Minecraft) Couldn't compile pipeline axolotl:motion_blur_3/1: vertex shader minecraft:core/screenquad was invalid
+[10:16:25] [Render thread/ERROR] (Minecraft) Couldn't compile pipeline axolotl:motion_blur_3/2: vertex shader minecraft:core/screenquad was invalid
+[10:16:25] [Render thread/INFO] (Minecraft) [STDOUT]: AXOLOTL BLUR 2 true
+[10:16:25] [Render thread/INFO] (Minecraft) [STDOUT]: AXOLOTL CHECK PASSED

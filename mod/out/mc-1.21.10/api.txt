@@ -1,0 +1,19 @@
+== client.renderer.ItemInHandRenderer
+  private void renderArmWithItem(net.minecraft.client.player.AbstractClientPlayer, float, float, net.minecraft.world.InteractionHand, float, net.minecraft.world.item.ItemStack, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int);
+== client.renderer.ScreenEffectRenderer
+  public void renderScreenEffect(boolean, float, net.minecraft.client.renderer.SubmitNodeCollector);
+  private void renderItemActivationAnimation(com.mojang.blaze3d.vertex.PoseStack, float, net.minecraft.client.renderer.SubmitNodeCollector);
+  private static void renderFire(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, net.minecraft.client.renderer.texture.TextureAtlasSprite);
+== client.renderer.GameRenderer
+  private float getFov(net.minecraft.client.Camera, float, boolean);
+  private void bobHurt(com.mojang.blaze3d.vertex.PoseStack, float);
+  public static float getNightVisionScale(net.minecraft.world.entity.LivingEntity, float);
+  public void render(net.minecraft.client.DeltaTracker, boolean);
+  public void renderLevel(net.minecraft.client.DeltaTracker);
+== client.renderer.LightTexture
+  public void updateLightTexture(float);
+== client.KeyboardHandler
+  private void keyPress(long, int, net.minecraft.client.input.KeyEvent);
+== client.renderer.fog.FogRenderer
+  public static boolean toggleFog();
+  public org.joml.Vector4f setupFog(net.minecraft.client.Camera, int, boolean, net.minecraft.client.DeltaTracker, float, net.minecraft.client.multiplayer.ClientLevel);
