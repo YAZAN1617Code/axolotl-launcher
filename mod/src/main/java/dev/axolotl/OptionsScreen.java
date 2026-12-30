@@ -79,6 +79,8 @@ public class OptionsScreen extends Screen {
 				toggle("Target marks", "crosshair.target", true);
 				toggle("Arrow hit mark", "crosshair.hits", true);
 			}
+			case BLUR -> option(() -> "Strength: " + MotionBlur.STRENGTHS[MotionBlur.strength()],
+					() -> Settings.set("blur.strength", (MotionBlur.strength() + 1) % MotionBlur.STRENGTHS.length));
 			default -> {
 			}
 		}

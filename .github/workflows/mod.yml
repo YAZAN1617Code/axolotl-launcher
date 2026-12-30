@@ -32,21 +32,6 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
           AXOLOTL_CHECK=1 timeout 900 xvfb-run -a gradle runClient --stacktrace > out/run.txt 2>&1 || true
           tail -c 60000 out/run.txt > out/run.tail && mv out/run.tail out/run.txt
-      - name: show the game files the blur is built from
-        working-directory: mod
-        run: |
-          set +e
-          jar=$(find . "$HOME/.gradle/caches/fabric-loom" -name 'minecraft-merged*.jar' | grep -iv sources | head -1)
-          {
-            unzip -l "$jar" | grep -E "shaders/(post|core/screenquad)|post_effect/" | awk '{print $4}'
-            for f in post_effect/creeper.json shaders/post/color_convolve.fsh shaders/post/blit.fsh shaders/core/screenquad.vsh; do
-              echo "== $f"; unzip -p "$jar" assets/minecraft/$f
-            done
-            for c in net.minecraft.client.renderer.ShaderManager net.minecraft.client.renderer.PostChain net.minecraft.client.renderer.LevelTargetBundle net.minecraft.client.renderer.GameRenderer; do
-              echo "== $c"; javap -p -classpath "$jar" $c | grep -iE "getPostChain|process|MAIN_TARGETS|resourcePool|render(Level)?\("
-            done
-          } > out/api.txt 2>&1
-          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -o '[0-9.]*+1\.21\.11<' | tail -3 >> out/api.txt
       - name: save the result
         run: |
           git config user.name "github-actions[bot]"

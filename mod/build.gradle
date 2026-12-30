@@ -8,6 +8,10 @@ dependencies {
 	minecraft "com.mojang:minecraft:1.21.11"
 	mappings loom.officialMojangMappings()
 	modImplementation "net.fabricmc:fabric-loader:0.20.1"
+	// only the part of Fabric API that lets the game read the mod's own files, carried inside the jar
+	['fabric-api-base', 'fabric-resource-loader-v0', 'fabric-resource-loader-v1'].each {
+		include modImplementation(fabricApi.module(it, "0.141.7+1.21.11"))
+	}
 }
 
 tasks.withType(JavaCompile).configureEach { it.options.release = 21 }

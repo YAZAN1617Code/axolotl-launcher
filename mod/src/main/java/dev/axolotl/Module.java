@@ -23,7 +23,8 @@ public enum Module {
 	HOTBAR("hotbar", "Hotbar Repeat Fix", "A held number key counts once", true, -1, -1),
 	BACTRO("bactro", "Bactro", "Fullbright, fog, pumpkin, night vision", true, -1, -1),
 	CROSSHAIR("crosshair", "Crosshair Addons", "Elytra, rockets, target, arrow hits", true, -1, -1),
-	NAMETAG("nametag", "NameTag", "See your own name (F5)", true, -1, -1);
+	NAMETAG("nametag", "NameTag", "See your own name (F5)", true, -1, -1),
+	BLUR("blur", "Motion Blur", "Smooth trail when you turn", false, -1, -1);
 
 	public final String id, title, about;
 	private final boolean start;

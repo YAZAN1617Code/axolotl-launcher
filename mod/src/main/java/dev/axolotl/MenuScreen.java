@@ -133,6 +133,7 @@ public class MenuScreen extends Screen {
 			case BACTRO -> Items.LANTERN;
 			case CROSSHAIR -> Items.TARGET;
 			case NAMETAG -> Items.NAME_TAG;
+			case BLUR -> Items.ENDER_PEARL;
 		};
 	}
 

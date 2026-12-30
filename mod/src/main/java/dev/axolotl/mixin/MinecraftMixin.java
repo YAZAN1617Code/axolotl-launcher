@@ -1,6 +1,8 @@
 package dev.axolotl.mixin;
 
+import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
 import dev.axolotl.HomeScreen;
+import dev.axolotl.MotionBlur;
 import dev.axolotl.Settings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -24,6 +26,9 @@ public class MinecraftMixin {
 		// the build machine starts the game once to prove every hook still fits it
 		if (next != null && System.getenv("AXOLOTL_CHECK") != null) {
 			MixinEnvironment.getCurrentEnvironment().audit();
+			for (int i = 0; i < MotionBlur.STRENGTHS.length; i++) {
+				System.out.println("AXOLOTL BLUR " + i + " " + MotionBlur.apply(i, GraphicsResourceAllocator.UNPOOLED));
+			}
 			System.out.println("AXOLOTL CHECK PASSED");
 			mc.stop();
 			return;
