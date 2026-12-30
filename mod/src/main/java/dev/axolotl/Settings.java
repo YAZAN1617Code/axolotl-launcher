@@ -44,6 +44,10 @@ public final class Settings {
 		VALUES.setProperty(key, String.valueOf(value));
 	}
 
+	public static void clear(String key) {
+		VALUES.remove(key);
+	}
+
 	public static void save() {
 		try (Writer out = Files.newBufferedWriter(FILE)) {
 			VALUES.store(out, "Axolotl Client");

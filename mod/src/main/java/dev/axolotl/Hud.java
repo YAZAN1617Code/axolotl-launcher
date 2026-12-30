@@ -5,6 +5,7 @@ import java.util.Locale;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.world.item.Items;
 import org.lwjgl.glfw.GLFW;
 
 /** Draws the on-screen parts once every frame. */
@@ -60,10 +61,14 @@ public final class Hud {
 		leftWas = left;
 		rightWas = right;
 
+		Extras.syncFog();
+
 		if (mc.options.hideGui || mc.player == null || mc.getDebugOverlay().showDebugScreen() || mc.screen instanceof MoveScreen) {
 			return;
 		}
 		draw(g);
+		Extras.food(g);
+		Extras.crosshair(g);
 	}
 
 	public static void draw(GuiGraphics g) {
@@ -81,6 +86,14 @@ public final class Hud {
 				key(g, mc, mc.options.keyAttack, "LMB", x, y + 44, 31);
 				key(g, mc, mc.options.keyUse, "RMB", x + 33, y + 44, 31);
 				key(g, mc, mc.options.keyJump, "---", x, y + 66, 64);
+				continue;
+			}
+			if (m == Module.ARMOR) {
+				Extras.armor(g, x, y, color(m));
+				continue;
+			}
+			if (m == Module.TOTEM && (!Settings.flag("totem.counter", true)
+					|| !(mc.screen instanceof MoveScreen) && Extras.count(Items.TOTEM_OF_UNDYING) == 0)) {
 				continue;
 			}
 			String text = text(mc, m);
@@ -102,11 +115,11 @@ public final class Hud {
 	}
 
 	public static int width(Module m) {
-		return m == Module.KEYS ? 64 : Minecraft.getInstance().font.width(text(Minecraft.getInstance(), m)) + 6;
+		return m == Module.KEYS ? 64 : m == Module.ARMOR ? 44 : Minecraft.getInstance().font.width(text(Minecraft.getInstance(), m)) + 6;
 	}
 
 	public static int height(Module m) {
-		return m == Module.KEYS ? 86 : 13;
+		return m == Module.KEYS ? 86 : m == Module.ARMOR ? 70 : 13;
 	}
 
 	private static String text(Minecraft mc, Module m) {
@@ -115,6 +128,9 @@ public final class Hud {
 		}
 		if (m == Module.CPS) {
 			return "CPS " + leftCps + " | " + rightCps;
+		}
+		if (m == Module.TOTEM) {
+			return "Totems " + Extras.count(Items.TOTEM_OF_UNDYING);
 		}
 		if (m == Module.SHIELD) {
 			String state = Shield.state();

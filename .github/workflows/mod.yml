@@ -41,6 +41,7 @@ jobs:
               javap -c -p -classpath "$jar" net.minecraft.$c | grep -E "^  [a-zA-Z]|invoke|getfield|getstatic" >> out/api.txt || true
             done
             javap -p -classpath "$jar" net.minecraft.client.Options | grep -i hotbar >> out/api.txt || true
+            javap -p -s -classpath "$jar" net.minecraft.client.renderer.entity.player.AvatarRenderer | grep -A1 shouldShowName >> out/api.txt || true
             break
           done
       - name: save the result

@@ -23,26 +23,63 @@ public class OptionsScreen extends Screen {
 			String color = module.id + ".color";
 			option(() -> "Color: " + Hud.COLOR_NAMES[Math.floorMod(Settings.number(color, 0), Hud.COLORS.length)],
 					() -> Settings.set(color, (Settings.number(color, 0) + 1) % Hud.COLORS.length));
-			String background = module.id + ".background";
-			option(() -> "Background: " + onOff(Settings.flag(background, true)),
-					() -> Settings.set(background, !Settings.flag(background, true)));
-			option(() -> "Reset position", module::reset);
-			if (module == Module.SHIELD) {
-				shield();
+			if (module != Module.ARMOR) {
+				toggle("Background", module.id + ".background", true);
 			}
-		} else if (module == Module.ZOOM) {
-			option(() -> "Zoom: " + Settings.number("zoom.power", 4) + "x",
+			option(() -> "Reset position", module::reset);
+		}
+		switch (module) {
+			case SHIELD -> shield();
+			case ZOOM -> option(() -> "Zoom: " + Settings.number("zoom.power", 4) + "x",
 					() -> Settings.set("zoom.power", Settings.number("zoom.power", 4) >= 8 ? 2 : Settings.number("zoom.power", 4) * 2));
-		} else if (module == Module.LOWFIRE) {
-			option(() -> "Lower by: " + Settings.number("lowfire.height", 2),
+			case LOWFIRE -> option(() -> "Lower by: " + Settings.number("lowfire.height", 2),
 					() -> Settings.set("lowfire.height", Settings.number("lowfire.height", 2) % 3 + 1));
-		} else if (module == Module.BOOST) {
-			for (int i = 0; i < Booster.PARTS.length; i++) {
-				String part = Booster.PARTS[i], name = Booster.NAMES[i];
-				option(() -> name + ": " + onOff(Booster.wants(part)), () -> {
-					Settings.set("boost." + part, !Booster.wants(part));
-					Booster.apply();
+			case BOOST -> {
+				for (int i = 0; i < Booster.PARTS.length; i++) {
+					String part = Booster.PARTS[i], name = Booster.NAMES[i];
+					option(() -> name + ": " + onOff(Booster.wants(part)), () -> {
+						Settings.set("boost." + part, !Booster.wants(part));
+						Booster.apply();
+					});
+				}
+			}
+			case CLEAN -> {
+				toggle("Hide my potion swirls", "clean.swirls", true);
+				percent("Totem sparks", "clean.totem", 50);
+				percent("Food crumbs", "clean.crumbs", 50);
+			}
+			case VIEW -> {
+				step("Size %", "view.size", 100, 10, 40, 160);
+				step("Side", "view.side", 0, 1, -10, 10);
+				step("Height", "view.up", 0, 1, -10, 10);
+				step("Distance", "view.away", 0, 1, -10, 10);
+				step("Tilt", "view.rx", 0, 15, -180, 180);
+				step("Turn", "view.ry", 0, 15, -180, 180);
+				step("Roll", "view.rz", 0, 15, -180, 180);
+				option(() -> "Reset", () -> {
+					for (String key : new String[] {"size", "side", "up", "away", "rx", "ry", "rz"}) {
+						Settings.clear("view." + key);
+					}
+					rebuildWidgets();
 				});
+			}
+			case TOTEM -> {
+				toggle("Counter", "totem.counter", true);
+				percent("Pop animation", "totem.pop", 50);
+			}
+			case BACTRO -> {
+				toggle("Fullbright", "bactro.bright", false);
+				toggle("Steady night vision", "bactro.night", true);
+				toggle("No pumpkin blur", "bactro.pumpkin", true);
+				toggle("No fog", "bactro.nofog", false);
+			}
+			case CROSSHAIR -> {
+				toggle("Elytra icon", "crosshair.elytra", true);
+				toggle("Rocket count", "crosshair.rockets", true);
+				toggle("Target marks", "crosshair.target", true);
+				toggle("Arrow hit mark", "crosshair.hits", true);
+			}
+			default -> {
 			}
 		}
 		addRenderableWidget(Button.builder(Component.literal("Back"), button -> onClose())
@@ -67,6 +104,27 @@ public class OptionsScreen extends Screen {
 				() -> Settings.set("shield.side", (Settings.number("shield.side", 0) + 1) % 5));
 	}
 
+	private void toggle(String label, String key, boolean start) {
+		option(() -> label + ": " + onOff(Settings.flag(key, start)), () -> Settings.set(key, !Settings.flag(key, start)));
+	}
+
+	// 100 -> 75 -> 50 -> 25 -> 100
+	private void percent(String label, String key, int start) {
+		option(() -> label + ": " + Settings.number(key, start) + "%", () -> {
+			int now = Settings.number(key, start);
+			Settings.set(key, now <= 25 ? 100 : now - 25);
+		});
+	}
+
+	private void step(String label, String key, int start, int by, int min, int max) {
+		for (int way : new int[] {-by, by}) {
+			option(() -> label + (way < 0 ? " - (" : " + (") + Settings.number(key, start) + ")", () -> {
+				Settings.set(key, Math.max(min, Math.min(max, Settings.number(key, start) + way)));
+				rebuildWidgets();
+			});
+		}
+	}
+
 	private static String onOff(boolean on) {
 		return on ? "ON" : "OFF";
 	}
@@ -74,7 +132,7 @@ public class OptionsScreen extends Screen {
 	// two columns, so that long lists fit a small window
 	private void option(Supplier<String> label, Runnable change) {
 		int x = width / 2 - 154 + row % 2 * 156;
-		int y = 40 + row / 2 * 24;
+		int y = 32 + row / 2 * 22;
 		row++;
 		addRenderableWidget(Button.builder(Component.literal(label.get()), button -> {
 			change.run();
@@ -86,7 +144,7 @@ public class OptionsScreen extends Screen {
 	@Override
 	public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
 		super.render(g, mouseX, mouseY, delta);
-		g.drawCenteredString(font, module.title + (row == 0 ? " has no settings" : " settings"), width / 2, 20, 0xFFF0B4DC);
+		g.drawCenteredString(font, module.title + (row == 0 ? " has no settings" : " settings"), width / 2, 16, 0xFFF0B4DC);
 	}
 
 	@Override
