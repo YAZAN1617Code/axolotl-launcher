@@ -1,0 +1,23 @@
+== client.renderer.ItemInHandRenderer
+  private void renderArmWithItem(net.minecraft.client.player.AbstractClientPlayer, float, float, net.minecraft.world.InteractionHand, float, net.minecraft.world.item.ItemStack, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int);
+== client.renderer.ScreenEffectRenderer
+  private void renderItemActivationAnimation(com.mojang.blaze3d.vertex.PoseStack, float, net.minecraft.client.renderer.SubmitNodeCollector);
+  private static void renderFire(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, net.minecraft.client.renderer.texture.TextureAtlasSprite);
+== client.renderer.GameRenderer
+  private float getFov(net.minecraft.client.Camera, float, boolean);
+  private void bobHurt(com.mojang.blaze3d.vertex.PoseStack, float);
+  public static float getNightVisionScale(net.minecraft.world.entity.LivingEntity, float);
+  public void render(net.minecraft.client.DeltaTracker, boolean);
+  public void renderLevel(net.minecraft.client.DeltaTracker);
+== client.renderer.LightTexture
+  public void updateLightTexture(float);
+== client.KeyboardHandler
+  private void keyPress(long, int, net.minecraft.client.input.KeyEvent);
+== client.renderer.entity.player.PlayerRenderer
+== client.renderer.entity.player.AvatarRenderer
+  protected boolean shouldShowName(AvatarlikeEntity, double);
+  protected boolean shouldShowName(net.minecraft.world.entity.LivingEntity, double);
+  protected boolean shouldShowName(net.minecraft.world.entity.Entity, double);
+== client.renderer.entity.LivingEntityRenderer
+  protected boolean shouldShowName(T, double);
+  protected boolean shouldShowName(net.minecraft.world.entity.Entity, double);

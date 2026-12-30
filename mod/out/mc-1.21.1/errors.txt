@@ -1,0 +1,150 @@
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/ShieldMixin.java:10: error: cannot find symbol
+import net.minecraft.client.renderer.SubmitNodeCollector;
+--
+  symbol:   class SubmitNodeCollector
+  location: package net.minecraft.client.renderer
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/ShieldMixin.java:26: error: cannot find symbol
+			ItemStack stack, float equip, PoseStack pose, SubmitNodeCollector collector, int light, CallbackInfo info) {
+--
+  symbol:   class SubmitNodeCollector
+  location: class ShieldMixin
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/ShieldMixin.java:56: error: cannot find symbol
+			ItemStack stack, float equip, PoseStack pose, SubmitNodeCollector collector, int light, CallbackInfo info) {
+--
+  symbol:   class SubmitNodeCollector
+  location: class ShieldMixin
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/KeyboardMixin.java:7: error: package net.minecraft.client.input does not exist
+import net.minecraft.client.input.KeyEvent;
+--
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/KeyboardMixin.java:18: error: cannot find symbol
+	private void axolotl$once(long window, int action, KeyEvent event, CallbackInfo info) {
+--
+  symbol:   class KeyEvent
+  location: class KeyboardMixin
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/NameTagMixin.java:5: error: cannot find symbol
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+--
+  symbol:   class AvatarRenderer
+  location: package net.minecraft.client.renderer.entity.player
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/NameTagMixin.java:6: error: cannot find symbol
+import net.minecraft.world.entity.Avatar;
+--
+  symbol:   class Avatar
+  location: package net.minecraft.world.entity
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/NameTagMixin.java:16: error: cannot find symbol
+	private void axolotl$own(Avatar entity, double distance, CallbackInfoReturnable<Boolean> info) {
+--
+  symbol:   class Avatar
+  location: class NameTagMixin
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/Booster.java:7: error: cannot find symbol
+import net.minecraft.server.level.ParticleStatus;
+--
+  symbol:   class ParticleStatus
+  location: package net.minecraft.server.level
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/NameTagMixin.java:13: error: cannot find symbol
+@Mixin(AvatarRenderer.class)
+--
+  symbol: class AvatarRenderer
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/ArrowHitMixin.java:16: error: cannot find symbol
+		if (packet.getEvent() == ClientboundGameEventPacket.PLAY_ARROW_HIT_SOUND) {
+--
+  symbol:   variable PLAY_ARROW_HIT_SOUND
+  location: class ClientboundGameEventPacket
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/Shield.java:37: error: incompatible types: ItemStack cannot be converted to Item
+			if (player.getCooldowns().isOnCooldown(stack)) {
+--
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/Booster.java:30: error: cannot find symbol
+		change("particles", on && wants("particles"), o.particles(), ParticleStatus.MINIMAL, ParticleStatus::valueOf);
+--
+  symbol:   variable ParticleStatus
+  location: class Booster
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/Booster.java:30: error: cannot find symbol
+		change("particles", on && wants("particles"), o.particles(), ParticleStatus.MINIMAL, ParticleStatus::valueOf);
+--
+  symbol:   variable ParticleStatus
+  location: class Booster
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+--
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+--
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/ShieldMixin.java:10: error: cannot find symbol
+  import net.minecraft.client.renderer.SubmitNodeCollector;
+--
+    symbol:   class SubmitNodeCollector
+    location: package net.minecraft.client.renderer
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/ShieldMixin.java:26: error: cannot find symbol
+  			ItemStack stack, float equip, PoseStack pose, SubmitNodeCollector collector, int light, CallbackInfo info) {
+--
+    symbol:   class SubmitNodeCollector
+    location: class ShieldMixin
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/ShieldMixin.java:56: error: cannot find symbol
+  			ItemStack stack, float equip, PoseStack pose, SubmitNodeCollector collector, int light, CallbackInfo info) {
+--
+    symbol:   class SubmitNodeCollector
+    location: class ShieldMixin
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/KeyboardMixin.java:7: error: package net.minecraft.client.input does not exist
+  import net.minecraft.client.input.KeyEvent;
+--
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/KeyboardMixin.java:18: error: cannot find symbol
+  	private void axolotl$once(long window, int action, KeyEvent event, CallbackInfo info) {
+--
+    symbol:   class KeyEvent
+    location: class KeyboardMixin
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/NameTagMixin.java:5: error: cannot find symbol
+  import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+--
+    symbol:   class AvatarRenderer
+    location: package net.minecraft.client.renderer.entity.player
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/NameTagMixin.java:6: error: cannot find symbol
+  import net.minecraft.world.entity.Avatar;
+--
+    symbol:   class Avatar
+    location: package net.minecraft.world.entity
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/NameTagMixin.java:16: error: cannot find symbol
+  	private void axolotl$own(Avatar entity, double distance, CallbackInfoReturnable<Boolean> info) {
+--
+    symbol:   class Avatar
+    location: class NameTagMixin
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/Booster.java:7: error: cannot find symbol
+  import net.minecraft.server.level.ParticleStatus;
+--
+    symbol:   class ParticleStatus
+    location: package net.minecraft.server.level
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/NameTagMixin.java:13: error: cannot find symbol
+  @Mixin(AvatarRenderer.class)
+--
+    symbol: class AvatarRenderer
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/ArrowHitMixin.java:16: error: cannot find symbol
+  		if (packet.getEvent() == ClientboundGameEventPacket.PLAY_ARROW_HIT_SOUND) {
+--
+    symbol:   variable PLAY_ARROW_HIT_SOUND
+    location: class ClientboundGameEventPacket
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/Shield.java:37: error: incompatible types: ItemStack cannot be converted to Item
+  			if (player.getCooldowns().isOnCooldown(stack)) {
+--
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/Booster.java:30: error: cannot find symbol
+  		change("particles", on && wants("particles"), o.particles(), ParticleStatus.MINIMAL, ParticleStatus::valueOf);
+--
+    symbol:   variable ParticleStatus
+    location: class Booster
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/Booster.java:30: error: cannot find symbol
+  		change("particles", on && wants("particles"), o.particles(), ParticleStatus.MINIMAL, ParticleStatus::valueOf);
+--
+    symbol:   variable ParticleStatus
+    location: class Booster
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+--
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/ShieldMixin.java:10: error: cannot find symbol
+import net.minecraft.client.renderer.SubmitNodeCollector;
+--
+  symbol:   class SubmitNodeCollector
+  location: package net.minecraft.client.renderer
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/ShieldMixin.java:26: error: cannot find symbol
+			ItemStack stack, float equip, PoseStack pose, SubmitNodeCollector collector, int light, CallbackInfo info) {
+--
+  symbol:   class SubmitNodeCollector
+  location: class ShieldMixin
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.1/java/dev/axolotl/mixin/ShieldMixin.java:56: error: cannot find symbol
+			ItemStack stack, float equip, PoseStack pose, SubmitNodeCollector collector, int light, CallbackInfo info) {
+--
