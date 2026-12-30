@@ -30,12 +30,18 @@ jobs:
         working-directory: mod
         run: |
           : > out/api.txt
-          for jar in $(find . "$HOME/.gradle/caches/fabric-loom" -name '*minecraft*.jar' | grep -iv sources); do
-            for c in net.minecraft.client.renderer.ItemInHandRenderer net.minecraft.client.renderer.GameRenderer net.minecraft.client.gui.Gui net.minecraft.client.renderer.ScreenEffectRenderer net.minecraft.client.Minecraft net.minecraft.client.gui.screens.TitleScreen; do
+          for jar in $(find . "$HOME/.gradle/caches/fabric-loom" -name 'minecraft-merged*.jar' | grep -iv sources); do
+            for c in client.renderer.ItemInHandRenderer client.renderer.ScreenEffectRenderer client.renderer.GameRenderer client.renderer.LightTexture client.renderer.fog.FogRenderer client.particle.ParticleEngine client.particle.Particle client.renderer.entity.LivingEntityRenderer client.renderer.entity.player.AvatarRenderer client.renderer.entity.EntityRenderDispatcher client.KeyboardHandler client.KeyMapping client.gui.Gui client.multiplayer.ClientPacketListener world.food.FoodProperties world.food.FoodData network.protocol.game.ClientboundGameEventPacket; do
+              c=net.minecraft.$c
               unzip -l "$jar" | grep -q "$(echo $c | tr . /).class" || continue
-              echo "== $c in $(basename $jar)" >> out/api.txt
-              javap -p -s -classpath "$jar" $c | grep -A1 -E " (renderArmWithItem|getFov|render|bobHurt|renderFire|setScreen|init)\(" >> out/api.txt || true
+              echo "== $c" >> out/api.txt
+              javap -p -classpath "$jar" $c >> out/api.txt || true
             done
+            for c in client.renderer.LightTexture client.renderer.ScreenEffectRenderer; do
+              javap -c -p -classpath "$jar" net.minecraft.$c | grep -E "^  [a-zA-Z]|invoke|getfield|getstatic" >> out/api.txt || true
+            done
+            javap -p -classpath "$jar" net.minecraft.client.Options | grep -i hotbar >> out/api.txt || true
+            break
           done
       - name: save the result
         run: |
