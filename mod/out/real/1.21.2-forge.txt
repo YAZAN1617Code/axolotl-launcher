@@ -1,9 +1,0 @@
-    realgame_test.go:39: forge does not support Minecraft 1.21.2
-    realgame_test.go:45: 
-    realgame_test.go:46: the client did not pass in the real game
---- FAIL: TestRealGame (0.22s)
-    realgame_test.go:46: the client did not pass in the real game
---- FAIL: TestRealGame (0.22s)
-FAIL
-FAIL	violet	0.222s
-FAIL

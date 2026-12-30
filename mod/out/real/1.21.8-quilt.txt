@@ -1,6 +1,0 @@
-	/home/runner/work/axolotl-launcher/axolotl-launcher/realgame_test.go:30 +0x3f6
-	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195 +0xea
-created by testing.(*T).Run in goroutine 1
-	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2260 +0x4d4
-FAIL	violet	840.018s
-FAIL

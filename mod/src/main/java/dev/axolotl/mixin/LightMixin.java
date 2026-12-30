@@ -1,23 +1,24 @@
 package dev.axolotl.mixin;
 
+import dev.axolotl.Bright;
 import dev.axolotl.Module;
 import dev.axolotl.Settings;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.OptionInstance;
 import net.minecraft.client.renderer.LightTexture;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Fullbright: the game is told the brightness is far above its limit. */
+/** Marks the moment the light table is computed, the only time Fullbright applies. */
 @Mixin(LightTexture.class)
 public class LightMixin {
-	@Redirect(method = "updateLightTexture",
-			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/OptionInstance;get()Ljava/lang/Object;"))
-	private Object axolotl$bright(OptionInstance<?> option) {
-		if (option == Minecraft.getInstance().options.gamma() && Module.BACTRO.on() && Settings.flag("bactro.bright", false)) {
-			return 16.0;
-		}
-		return option.get();
+	@Inject(method = "updateLightTexture", at = @At("HEAD"))
+	private void axolotl$start(float partial, CallbackInfo info) {
+		Bright.now = Module.BACTRO.on() && Settings.flag("bactro.bright", false);
+	}
+
+	@Inject(method = "updateLightTexture", at = @At("RETURN"))
+	private void axolotl$end(float partial, CallbackInfo info) {
+		Bright.now = false;
 	}
 }

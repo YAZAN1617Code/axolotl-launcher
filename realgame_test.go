@@ -1,10 +1,12 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 // TestRealGame installs a loader the way the launcher does, starts the real
@@ -27,6 +29,18 @@ func TestRealGame(t *testing.T) {
 	os.WriteFile(filepath.Join(dir, "mods", "axolotl-client.jar"), jar, 0o644)
 	os.WriteFile(filepath.Join(dir, "options.txt"), []byte("onboardAccessibility:false\n"), 0o644)
 	os.Setenv("AXOLOTL_CHECK", "1")
+	// a loader that stops at an error window would wait forever: show what it said
+	stuck := time.AfterFunc(6*time.Minute, func() {
+		log, _ := os.ReadFile(filepath.Join(root(), "last-game-log.txt"))
+		for _, line := range strings.Split(string(log), "\n") {
+			if strings.Contains(line, "rror") || strings.Contains(line, "Exception") || strings.Contains(line, "Caused by") || strings.Contains(line, "requires") {
+				fmt.Println("Exception:", line[:min(len(line), 340)])
+			}
+		}
+		fmt.Println("Exception: stuck, log ends:", string(log[max(0, len(log)-1200):]))
+		os.Exit(1)
+	})
+	defer stuck.Stop()
 	err = play(version, "check", "", nil)
 	log, _ := os.ReadFile(filepath.Join(root(), "last-game-log.txt"))
 	for _, line := range strings.Split(string(log), "\n") {
