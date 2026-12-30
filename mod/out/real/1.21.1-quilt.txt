@@ -1,9 +1,0 @@
-Exception: -- Error 1 --
-Exception: Axolotl Client requires version [0.18.0, ∞) of fabricloader, which is missing!
-Exception: stuck, log ends: s/org/quiltmc/hashed/1.21.1/hashed-1.21.1.jar!/mappings/mappings.tiny
--- Error 1 --
-[11:57:04] [main/ERROR]: For more details see the full crash report file: /home/runner/.config/VioletLauncher/profiles/check/crash-reports/crash-2026-12-30_11.57.04.0982-quilt_loader.txt
-Port = 37301
-
-FAIL	violet	360.014s
-FAIL

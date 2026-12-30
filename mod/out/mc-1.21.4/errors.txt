@@ -1,2 +1,0 @@
-BUILD SUCCESSFUL in 36s
-7 actionable tasks: 7 executed
