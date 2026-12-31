@@ -72,11 +72,14 @@ public class OptionsScreen extends Screen {
 				toggle("Steady night vision", "bactro.night", true);
 				toggle("No pumpkin blur", "bactro.pumpkin", true);
 				toggle("No fog", "bactro.nofog", false);
+				toggle("Clear water", "bactro.water", true);
+				toggle("Clear lava", "bactro.lava", true);
 			}
 			case CROSSHAIR -> {
 				toggle("Elytra icon", "crosshair.elytra", true);
 				toggle("Rocket count", "crosshair.rockets", true);
-				toggle("Target marks", "crosshair.target", true);
+				toggle("Player marks", "crosshair.target", true);
+				toggle("Mob marks", "crosshair.mobs", true);
 				toggle("Arrow hit mark", "crosshair.hits", true);
 			}
 			case BLUR -> option(() -> "Strength: " + MotionBlur.STRENGTHS[MotionBlur.strength()],
@@ -90,6 +93,8 @@ public class OptionsScreen extends Screen {
 	}
 
 	private void shield() {
+		toggle("Fix Shield (own worlds)", "shield.fix", true);
+		toggle("Raise bar", "shield.bar", true);
 		option(() -> "State text: " + onOff(Settings.flag("shield.status", true)),
 				() -> Settings.set("shield.status", !Settings.flag("shield.status", true)));
 		for (boolean blocking : new boolean[] {false, true}) {

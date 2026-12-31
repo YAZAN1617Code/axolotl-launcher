@@ -1,6 +1,7 @@
 package dev.axolotl.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.axolotl.Extras;
 import dev.axolotl.Module;
 import dev.axolotl.Settings;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -20,8 +21,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ScreenEffectRenderer.class)
 public class FireMixin {
 	//#if MC >= 12109
-	@Inject(method = "renderFire", at = @At("HEAD"))
+	@Inject(method = "renderFire", at = @At("HEAD"), cancellable = true)
 	private static void axolotl$lower(PoseStack pose, MultiBufferSource buffers, TextureAtlasSprite sprite, CallbackInfo info) {
+		if (Extras.lavaFire()) {
+			info.cancel();
+			return;
+		}
 		pose.pushPose();
 		if (Module.LOWFIRE.on()) {
 			pose.translate(0f, -0.12f * Settings.number("lowfire.height", 2), 0f);
@@ -34,8 +39,12 @@ public class FireMixin {
 	}
 	//#else
 	//#if MC >= 12104
-	@Inject(method = "renderFire", at = @At("HEAD"))
+	@Inject(method = "renderFire", at = @At("HEAD"), cancellable = true)
 	private static void axolotl$lower(PoseStack pose, MultiBufferSource buffers, CallbackInfo info) {
+		if (Extras.lavaFire()) {
+			info.cancel();
+			return;
+		}
 		pose.pushPose();
 		if (Module.LOWFIRE.on()) {
 			pose.translate(0f, -0.12f * Settings.number("lowfire.height", 2), 0f);
@@ -47,8 +56,12 @@ public class FireMixin {
 		pose.popPose();
 	}
 	//#else
-	@Inject(method = "renderFire", at = @At("HEAD"))
+	@Inject(method = "renderFire", at = @At("HEAD"), cancellable = true)
 	private static void axolotl$lower(Minecraft mc, PoseStack pose, CallbackInfo info) {
+		if (Extras.lavaFire()) {
+			info.cancel();
+			return;
+		}
 		pose.pushPose();
 		if (Module.LOWFIRE.on()) {
 			pose.translate(0f, -0.12f * Settings.number("lowfire.height", 2), 0f);

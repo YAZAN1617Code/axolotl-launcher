@@ -3,6 +3,7 @@ package dev.axolotl;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -18,6 +19,24 @@ public final class Shield {
 
 	public static void move(boolean blocking, int by) {
 		Settings.set(blocking ? "shield.blockHeight" : "shield.height", Math.max(-12, Math.min(4, height(blocking) + by)));
+	}
+
+	/**
+	 * Fix Shield: in the player's own world the shield blocks as soon as it is
+	 * raised. A server decides that for itself, so nothing changes there or in a
+	 * world opened to friends. Returns the shield, or null to leave the game alone.
+	 */
+	public static ItemStack noDelay(LivingEntity entity) {
+		Minecraft mc = Minecraft.getInstance();
+		LocalPlayer player = mc.player;
+		if (player == null || !Module.SHIELD.on() || !Settings.flag("shield.fix", true) || !mc.hasSingleplayerServer()
+				|| mc.getSingleplayerServer() == null || mc.getSingleplayerServer().isPublished()) {
+			return null;
+		}
+		if (!entity.getUUID().equals(player.getUUID()) || !entity.isUsingItem() || !entity.getUseItem().is(Items.SHIELD)) {
+			return null;
+		}
+		return entity.getUseItem();
 	}
 
 	/**

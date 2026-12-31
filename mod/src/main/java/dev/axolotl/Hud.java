@@ -69,6 +69,7 @@ public final class Hud {
 		draw(g);
 		Extras.food(g);
 		Extras.crosshair(g);
+		Extras.shieldBar(g);
 	}
 
 	public static void draw(GuiGraphics g) {
