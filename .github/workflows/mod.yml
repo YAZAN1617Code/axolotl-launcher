@@ -30,7 +30,7 @@ jobs:
             cp build/libs/axolotl-client-1.0.0.jar out/client.jar
             cp build/libs/neoforge.jar build/libs/forge.jar out/
           fi
-          grep -E "error:|symbol:|location:|BUILD|What went wrong" -A1 out/log.txt | head -100 > out/errors.txt
+          grep -E "error:|symbol:|location:|BUILD|What went wrong|Could not" -A2 out/log.txt | head -100 > out/errors.txt
           rm out/log.txt
         shell: bash {0}
       - uses: actions/upload-artifact@v4
