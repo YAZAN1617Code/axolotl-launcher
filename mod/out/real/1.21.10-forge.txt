@@ -1,5 +1,0 @@
-Exception: stuck, log ends: 
-=== RUN   TestRealGame
-Exception: stuck, log ends: 
-FAIL	violet	360.026s
-FAIL
