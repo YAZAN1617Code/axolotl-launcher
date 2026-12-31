@@ -15,9 +15,6 @@ nav button.on{background:linear-gradient(90deg,#ba5ccb,#8c3d9a)}
 main{flex:1;min-width:0;position:relative}
 .page{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;animation:blocks .4s steps(6)}
 @keyframes blocks{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-#swim{position:absolute;bottom:8%;width:150px;height:81px;pointer-events:none;animation:swim 26s steps(130) infinite}
-@keyframes swim{0%{left:100%;transform:scaleX(1)}49.9%{left:-160px;transform:scaleX(1)}50%{left:-160px;transform:scaleX(-1)}99.9%{left:100%;transform:scaleX(-1)}100%{left:100%;transform:scaleX(1)}}
-#swim.bob{margin-bottom:6px}
 .bit{position:fixed;width:6px;height:6px;z-index:30;pointer-events:none;animation:bit .5s steps(5) forwards}
 @keyframes bit{to{transform:translate(var(--x),var(--y));opacity:0}}
 nav button.on{animation:hop .3s steps(3)}@keyframes hop{50%{transform:translateY(-6px)}}
@@ -28,6 +25,7 @@ nav button.on{animation:hop .3s steps(3)}@keyframes hop{50%{transform:translateY
 @keyframes float{50%{transform:translateY(-8px)}}
 @keyframes glow{50%{box-shadow:0 0 26px #c974d8cc,inset 0 3px #e6b6ee}}
 @keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+#scene{image-rendering:auto}
 .hero{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#a2559f,#35163d)}
 #scene,#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
 .bubble{position:absolute;bottom:-20px;border-radius:50%;background:#ffffff33;border:1px solid #ffffff66;animation:rise steps(90) infinite}
@@ -94,7 +92,7 @@ h3,p,b,#tag{overflow-wrap:anywhere}#tag{max-width:100%;box-sizing:border-box}#wh
 #twho{display:flex;gap:12px;align-items:center}#twho .pic{width:64px;height:128px}#twho canvas{width:64px;height:128px}
 .stage{overflow-y:auto}.stage>*{flex-shrink:0}
 @media(max-height:680px){#view{height:230px}#model{scale:.68}}
-#splash{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#161117}
+#splash{transition:opacity .35s;pointer-events:none;position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#161117}
 #splash img{width:96px;height:96px;image-rendering:pixelated}#splash div{width:220px;height:8px;border-radius:4px;background:#3a2740;overflow:hidden}
 #splash i{display:block;width:40%;height:100%;background:#f0b4dc;animation:slide .7s ease-in-out infinite alternate}@keyframes slide{to{transform:translateX(150%)}}
 </style></head><body>
@@ -107,7 +105,7 @@ h3,p,b,#tag{overflow-wrap:anywhere}#tag{max-width:100%;box-sizing:border-box}#wh
 <button id="gear" data-page="settings"><canvas id="cog" width="11" height="11" style="width:22px;height:22px"></canvas><span data-t="Settings"></span></button><small id="build"></small></nav>
 <main>
 <section class="page" id="home">
-<div class="hero"><canvas id="scene" width="224" height="92"></canvas><img id="bg" alt="" hidden><canvas id="pano" hidden></canvas><div id="bubbles"></div><canvas id="swim" width="100" height="54"></canvas>
+<div class="hero"><canvas id="scene" width="896" height="368"></canvas><img id="bg" alt="" hidden><canvas id="pano" hidden></canvas><div id="bubbles"></div>
 <div class="editions"><button class="on" data-edition="java">Java</button><button data-edition="bedrock">Bedrock</button></div><div class="title"><img id="logo" src="/logo.png?k=__KEY__" alt="Axolotl Launcher"><div id="edition" hidden>BEDROCK</div></div></div>
 <div class="dock"><div id="bar"><div id="fill"></div></div>
 <div class="ver" id="javaver"><span data-t="Profile"></span><select id="prof"><option value="">Vanilla</option></select><span data-t="Version"></span><select id="ver"></select></div>
@@ -160,49 +158,29 @@ D:[30,17,17,17,17,17,30],M:[17,27,21,21,17,17,17],R:[30,17,17,30,20,18,17],S:[15
 function text(g,s,x,y,k,col){g.fillStyle=col;[...s].forEach((c,i)=>(FONT[c]||[]).forEach((row,j)=>{
 for(let b=0;b<5;b++)if(row&16>>b)g.fillRect(x+(i*6+b)*k,y+j*k,k,k)}))}
 function word(s,k){const c=document.createElement('canvas');c.width=(s.length*6-1)*k;c.height=7*k;text(c.getContext('2d'),s,0,0,k,'#fff');return c}
-function dot(g,x,y,r,col){g.fillStyle=col;x=Math.round(x);y=Math.round(y);for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+r*.8)g.fillRect(x+i,y+j,1,1)}
-function stroke(g,pts,r,col,r2=r){const n=pts.length-1;for(let s=0;s<n;s++){const[a,b]=pts[s],[c,d]=pts[s+1],m=Math.ceil(Math.hypot(c-a,d-b))||1;
-for(let t=0;t<=m;t++)dot(g,a+(c-a)*t/m,b+(d-b)*t/m,Math.round(r+(r2-r)*(s+t/m)/n),col)}}
-function oval(g,x,y,a,b,col){g.fillStyle=col;const c=Math.min(3,a>>1);g.fillRect(x-a+c,y-b,(a-c)*2+1,b*2+1);g.fillRect(x-a,y-b+c,a*2+1,(b-c)*2+1)}
-function axolotl(){const c=document.createElement('canvas');c.width=100;c.height=54;const g=c.getContext('2d');
-const body='#f2c4e0',dark='#d4579f',pink='#f58cc4';
-stroke(g,[[52,26],[68,27],[80,31],[88,39],[83,44],[74,45]],7,body,2);
-stroke(g,[[58,21],[72,20],[84,25],[92,35],[88,41]],2,dark);
-stroke(g,[[54,30],[58,39],[65,40]],2,body);stroke(g,[[64,30],[69,37],[74,37]],1,body);
-oval(g,45,27,18,9,body);
-stroke(g,[[20,20],[13,12],[11,5]],2,dark,1);stroke(g,[[26,18],[24,9],[25,3]],2,dark,1);stroke(g,[[33,18],[36,10],[40,6]],2,dark,1);
-for(const[x,y]of[[11,8],[14,13],[25,7],[23,11],[38,8],[34,13]])dot(g,x,y,1,pink);
-stroke(g,[[38,23],[46,18],[53,16]],2,dark,1);stroke(g,[[39,29],[47,27],[54,23]],1,dark);
-oval(g,26,29,15,12,body);
-stroke(g,[[20,38],[14,43],[9,47]],2,body);stroke(g,[[37,37],[32,43],[27,49]],2,body);
-for(const x of[19,33]){oval(g,x,28,3,3,'#0b1650');g.fillStyle='#fff';g.fillRect(x-2,26,2,2)}
-g.fillStyle='#8e3a72';g.fillRect(23,34,1,1);g.fillRect(24,35,5,1);g.fillRect(29,34,1,1);
-for(const x of[14,37]){g.fillStyle=pink;g.fillRect(x,33,3,2)}
-const p=g.getImageData(0,0,100,54),a=p.data,solid=(x,y)=>x>=0&&y>=0&&x<100&&y<54&&a[(y*100+x)*4+3]>0,edge=[];
-for(let y=0;y<54;y++)for(let x=0;x<100;x++)if(!solid(x,y)&&(solid(x+1,y)||solid(x-1,y)||solid(x,y+1)||solid(x,y-1)))edge.push([x,y]);
-g.fillStyle='#6e2f66';edge.forEach(([x,y])=>g.fillRect(x,y,1,1));return c}
 function tex(colors,size=16){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d');let n=7;
 for(let y=0;y<size;y++)for(let x=0;x<size;x++){n=(n*75+74)%65537;g.fillStyle=colors[n%colors.length];g.fillRect(x,y,1,1)}return c}
 // a block landscape of our own, shown until the game's title background is there
 const earth=tex(['#6e4a37','#7a5540','#604030','#855f48'],8),turf=tex(['#5fa043','#6db34c','#529038','#77bd55'],8),
 leaf=tex(['#3c7a35','#468a3d','#32692d','#529a47'],8),bark=tex(['#5a4128','#6a4d30','#4d3722'],8),
 stone=tex(['#7d7d86','#8a8a93','#6f6f78'],8),sand=tex(['#d9cf9a','#cfc38a','#e3daaa'],8);
-const sc=$('scene').getContext('2d'),pet=axolotl();
+function layer(){const c=document.createElement('canvas');c.width=896;c.height=368;const g=c.getContext('2d');g.scale(4,4);g.imageSmoothingEnabled=false;return[c,g]}
+const out=$('scene').getContext('2d'),[skyL,skyG]=layer(),[landL,landG]=layer();let sc=out;out.scale(4,4);
 const LAND=[6,6,7,7,6,5,4,3,2,2,2,2,2,2,3,4,4,5,5,6,7,8,8,8,7,6,6,5];
 function slab(x,y,w,h,c){sc.fillStyle=c;sc.fillRect(x,y,w,h)}
 function cloud(x,y){slab(x,y,26,6,'#fde8f5');slab(x+6,y-4,14,4,'#fde8f5');slab(x+2,y+6,20,2,'#e8c4e4')}
 function tree(col){const x=col*8,y=92-LAND[col]*8;for(let i=1;i<=2;i++)sc.drawImage(bark,x,y-i*8,8,8);
 for(const[dx,dy]of[[-2,-3],[-1,-3],[0,-3],[1,-3],[2,-3],[-1,-4],[0,-4],[1,-4],[-1,-5],[0,-5],[1,-5]])sc.drawImage(leaf,x+dx*8,y+dy*8,8,8)}
-function scene(t){const sky=sc.createLinearGradient(0,0,0,92);sky.addColorStop(0,'#3d2a7a');sky.addColorStop(.6,'#a85a9e');sky.addColorStop(1,'#f4a582');sc.fillStyle=sky;sc.fillRect(0,0,224,92);
-slab(128,30,14,14,'#ffd98a');slab(130,32,10,10,'#fff0bf');
-for(const[x,y,v]of[[10,16,260],[90,28,340],[190,10,300]])cloud(Math.round((x+t/v)%260)-30,y);
-for(let x=0;x<224;x+=8){const h=24+Math.round(Math.sin(x/23)*2+Math.sin(x/9))*4;slab(x,92-h-16,8,h+16,'#5a3f73')}
+sc=skyG;{const g=sc.createLinearGradient(0,0,0,92);g.addColorStop(0,'#3d2a7a');g.addColorStop(.6,'#a85a9e');g.addColorStop(1,'#f4a582');slab(0,0,224,92,g);
+slab(128,30,14,14,'#ffd98a');slab(130,32,10,10,'#fff0bf')}
+sc=landG;for(let x=0;x<224;x+=8){const h=24+Math.round(Math.sin(x/23)*2+Math.sin(x/9))*4;slab(x,92-h-16,8,h+16,'#5a3f73')}
 LAND.forEach((h,col)=>{const x=col*8,top=92-h*8;for(let y=top;y<92;y+=8)sc.drawImage(y===top?(h<3?sand:turf):y>top+16?stone:earth,x,y,8,8);
 if(h>2){sc.drawImage(earth,x,top+4,8,4);sc.drawImage(turf,0,0,8,4,x,top,8,4)}});
-slab(64,68,48,8,'#3f7fd0cc');for(let i=0;i<5;i++)slab(66+Math.round((i*11+t/220)%42),69+i%3*2,3,1,'#bfe0ff');
-tree(5);tree(19);
-sc.drawImage(pet,68,54+Math.round(Math.sin(t/600)*2),40,22)}
-let drawn=0;function frame(t){if(!drawn||(document.body.className!=='low'&&!away()&&$('scene').offsetParent&&t-drawn>100)){scene(t);drawn=t||1}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+slab(64,68,48,8,'#3f7fd0cc');tree(5);tree(19);sc=out;
+function scene(t){sc.drawImage(skyL,0,0,224,92);
+for(const[x,y,v]of[[10,16,260],[90,28,340],[190,10,300]])cloud((x+t/v)%260-30,y);
+sc.drawImage(landL,0,0,224,92);for(let i=0;i<5;i++)slab(66+(i*11+t/220)%42,69+i%3*2,3,1,'#bfe0ff')}
+let drawn=0;function frame(t){if(!drawn||(document.body.className!=='low'&&!away()&&$('scene').offsetParent&&t-drawn>30)){scene(t);drawn=t||1}requestAnimationFrame(frame)}requestAnimationFrame(frame);
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
 
@@ -318,7 +296,7 @@ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,n
 gl.bindTexture(gl.TEXTURE_CUBE_MAP,gl.createTexture());faces.forEach((img,i)=>gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X+i,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img));
 for(const[n,val] of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_CUBE_MAP,n,val);
 const size=gl.getUniformLocation(prog,'size'),yaw=gl.getUniformLocation(prog,'yaw');c.hidden=false;$('scene').style.display=$('bg').style.display='none';
-let turn=0,last=0,shown='';const draw=now=>{requestAnimationFrame(draw);if(now-last<50||!c.clientWidth||playing())return;
+let turn=0,last=0,shown='';const draw=now=>{requestAnimationFrame(draw);if(now-last<15||!c.clientWidth||playing())return;
 // only High moves; the others draw a still picture
 if(prefs.quality==='high'&&!away())turn+=Math.min(now-last,100)*.00007;last=now;
 const sig=c.clientWidth+'x'+c.clientHeight+' '+turn;if(sig===shown)return;shown=sig;
@@ -397,7 +375,8 @@ const r=await fetch('/api/skins/add?name='+encodeURIComponent(name),{method:'POS
 $('skindel').onclick=async()=>{if(!look||look.stock||look.own)return;await api('skins/delete',{name:look.name});look=null;skins()};
 $('skinuse').onclick=async()=>{if(!state.account){$('skinmsg').textContent=t('Sign in to change your skin or cape.');return}
 const body=await(await fetch(look.src)).blob(),r=await fetch('/api/skin?variant='+$('variant').value,{method:'POST',headers:{'X-Key':K},body});$('skinmsg').textContent=r.ok?t('Skin changed.'):await r.text()};
-function unsplash(){const s=$('splash');if(s)s.remove()}
+// stays about a second, so that it is seen, then fades
+function unsplash(){const s=$('splash');if(!s||s.dataset.out)return;s.dataset.out=1;setTimeout(()=>{s.style.opacity=0;setTimeout(()=>s.remove(),350)},Math.max(0,1100-performance.now()))}
 async function tick(){try{show(await(await api('state')).json())}catch(e){unsplash();$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,playing()?4000:away()&&!state.busy?2500:800)}
 async function versions(){const r=await api('versions').catch(()=>null);if(!r||!r.ok){setTimeout(versions,5000);return}
 const list=await r.json();$('ver').length=0;$('pver').length=0;for(const v of list){$('ver').add(new Option(v.ID,v.ID));$('pver').add(new Option(v.ID,v.ID))}
