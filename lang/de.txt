@@ -88,3 +88,4 @@ Spielername
 Beste Spieler
 Mein aktueller Skin
 Launcher während des Spielens schließen
+Update installiert. Öffne den Launcher erneut.

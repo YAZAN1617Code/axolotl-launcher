@@ -88,3 +88,4 @@ Nome do jogador
 Melhores jogadores
 Minha skin atual
 Fechar o launcher enquanto joga
+Atualização instalada. Abra o launcher novamente.

@@ -94,7 +94,11 @@ h3,p,b,#tag{overflow-wrap:anywhere}#tag{max-width:100%;box-sizing:border-box}#wh
 #twho{display:flex;gap:12px;align-items:center}#twho .pic{width:64px;height:128px}#twho canvas{width:64px;height:128px}
 .stage{overflow-y:auto}.stage>*{flex-shrink:0}
 @media(max-height:680px){#view{height:230px}#model{scale:.68}}
+#splash{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#161117}
+#splash img{width:96px;height:96px;image-rendering:pixelated}#splash div{width:220px;height:8px;border-radius:4px;background:#3a2740;overflow:hidden}
+#splash i{display:block;width:40%;height:100%;background:#f0b4dc;animation:slide .7s ease-in-out infinite alternate}@keyframes slide{to{transform:translateX(150%)}}
 </style></head><body>
+<div id="splash"><img src="/icon.png?k=__KEY__" alt=""><div><i></i></div></div>
 <nav><button id="burger" aria-label="Menu" aria-expanded="false"><img src="/icon.png?k=__KEY__" alt=""></button>
 <button id="profile"><canvas id="face" width="10" height="10" style="width:32px;height:32px"></canvas><span id="who"></span></button>
 <button class="on" data-page="home">&#9638; <span data-t="Home"></span></button>
@@ -207,7 +211,7 @@ const AR={'Close the launcher while playing':'سد اللانشر وقت الل�
 'Language':'اللغة','Account':'الحساب','App ID (one-time setup)':'رقم App ID (مرة واحدة)','Add Microsoft account':'إضافة حساب مايكروسوفت','Remove this account':'حذف هذا الحساب','Memory':'الذاكرة','Game full screen':'اللعبة بملء الشاشة',
 'Music':'الموسيقى','Volume':'الصوت','Choose music':'اختر موسيقى','Choose title picture':'اختر صورة العنوان','Choose background':'اختر خلفية','Remove music':'حذف الموسيقى','Default title':'العنوان الأصلي','Default background':'الخلفية الأصلية',
 'Full screen (F11)':'ملء الشاشة (F11)','Open game folder':'فتح مجلد اللعبة','PLAY':'العب','PLAY DEMO':'العب الديمو','Player':'لاعب','No account (free demo)':'بدون حساب (ديمو)',
-'Vanilla folder':'مجلد فانيلا','Choose or create a profile first.':'اختر بروفايل أو أنشئ واحد أولاً','Searching...':'جاري البحث...','Nothing found.':'لا توجد نتائج','Ready':'جاهز','Preparing...':'جاري التجهيز...',
+'Vanilla folder':'مجلد فانيلا','Choose or create a profile first.':'اختر بروفايل أو أنشئ واحد أولاً','Searching...':'جاري البحث...','Nothing found.':'لا توجد نتائج','Ready':'جاهز','Update installed. Open the launcher again.':'تم التحديث. افتح اللانشر مرة ثانية.','Preparing...':'جاري التجهيز...',
 'Minecraft is running':'ماين كرافت يعمل','Installed':'المثبتة','Mod installed':'تم تثبيت المود','Modpack installed':'تم تثبيت المود باك','Problem':'مشكلة','Getting game files':'تحميل ملفات اللعبة','Getting sounds and textures':'تحميل الأصوات والصور',
 'Getting Java':'تحميل جافا','Downloading':'جاري التحميل','Downloading mod':'تحميل المود','Downloading modpack':'تحميل المود باك','Downloading modpack files':'تحميل ملفات المود باك','Looking for the mod...':'البحث عن المود...',
 'Remove this profile? Its folder stays on your computer.':'حذف البروفايل؟ مجلده يبقى على جهازك','File not accepted.':'الملف غير مقبول'};
@@ -241,7 +245,7 @@ async function head(){const c=$('face'),g=c.getContext('2d'),draw=img=>{g.clearR
 if(state.account){if(wornFor!==state.account){wornFor=state.account;worn=null;g.putImageData(plain,0,0);const who=wornFor,img=await load('/api/face?k='+K+'&who='+who);if(who!==wornFor)return;worn=img;if(!img)setTimeout(()=>{if(wornFor===who)wornFor=''},15000)}if(worn)draw(worn);return}
 wornFor='';if(!steve&&Date.now()-steveAsked>5000){steveAsked=Date.now();const hit=(await(await api('skins/game')).json()).find(x=>x.Name==='Steve');if(hit)steve=await load(hit.Data)}
 if(steve&&!state.account)draw(steve)}
-function show(s){panorama();state=s;effects();leave();$('status').textContent=$('libstatus').textContent=tStatus(s.status);$('fill').style.width=s.progress*100+'%';$('build').textContent='0.8 BETA';
+function show(s){unsplash();panorama();state=s;effects();leave();$('status').textContent=$('libstatus').textContent=tStatus(s.status);$('fill').style.width=s.progress*100+'%';$('build').textContent='0.8 BETA';
 $('who').textContent=s.name||t('No account');head();$('play').textContent=t(edition==='bedrock'?'Play Bedrock':s.name?'PLAY':'PLAY DEMO');
 $('client').checked=s.client;$('boost').checked=s.boost;servers(s);
 accounts(s);profiles(s);$('play').disabled=edition==='java'&&(s.busy||(!chosen&&!$('ver').value));$('login').disabled=$('account').disabled=s.busy;$('cid').hidden=!s.needID;$('logout').hidden=!s.account;
@@ -393,7 +397,8 @@ const r=await fetch('/api/skins/add?name='+encodeURIComponent(name),{method:'POS
 $('skindel').onclick=async()=>{if(!look||look.stock||look.own)return;await api('skins/delete',{name:look.name});look=null;skins()};
 $('skinuse').onclick=async()=>{if(!state.account){$('skinmsg').textContent=t('Sign in to change your skin or cape.');return}
 const body=await(await fetch(look.src)).blob(),r=await fetch('/api/skin?variant='+$('variant').value,{method:'POST',headers:{'X-Key':K},body});$('skinmsg').textContent=r.ok?t('Skin changed.'):await r.text()};
-async function tick(){try{show(await(await api('state')).json())}catch(e){$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,playing()?4000:away()&&!state.busy?2500:800)}
+function unsplash(){const s=$('splash');if(s)s.remove()}
+async function tick(){try{show(await(await api('state')).json())}catch(e){unsplash();$('status').textContent='Launcher closed. Open it again.'}setTimeout(tick,playing()?4000:away()&&!state.busy?2500:800)}
 async function versions(){const r=await api('versions').catch(()=>null);if(!r||!r.ok){setTimeout(versions,5000);return}
 const list=await r.json();$('ver').length=0;$('pver').length=0;for(const v of list){$('ver').add(new Option(v.ID,v.ID));$('pver').add(new Option(v.ID,v.ID))}
 const s=await(await api('state')).json();if(s.version)$('ver').value=s.version;known='';if(!$('library').hidden)find()}

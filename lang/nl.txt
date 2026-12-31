@@ -88,3 +88,4 @@ Spelernaam
 Topspelers
 Mijn huidige skin
 Launcher sluiten tijdens het spelen
+Update geïnstalleerd. Open de launcher opnieuw.

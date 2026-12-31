@@ -88,3 +88,4 @@ Nama pemain
 Pemain teratas
 Skin saya saat ini
 Tutup launcher saat bermain
+Pembaruan terpasang. Buka lagi launcher.

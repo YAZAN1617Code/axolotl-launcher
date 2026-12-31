@@ -10,7 +10,7 @@ func TestPublishedRelease(t *testing.T) {
 	var r release
 	b, _ := os.ReadFile("/home/claude/violet-launcher/version.json")
 	json.Unmarshal(b, &r)
-	exe, _ := os.ReadFile("VioletLauncher.exe")
+	exe, _ := os.ReadFile("AxolotlLauncher.exe")
 	if !r.signed(publicKey) || !r.matches(exe) {
 		t.Fatal("good release rejected")
 	}

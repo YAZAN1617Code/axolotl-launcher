@@ -88,3 +88,4 @@ Nom du joueur
 Meilleurs joueurs
 Mon skin actuel
 Fermer le launcher pendant le jeu
+Mise à jour installée. Rouvrez le launcher.

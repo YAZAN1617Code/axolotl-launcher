@@ -88,3 +88,4 @@ Oyuncu adı
 En iyi oyuncular
 Şu anki görünümüm
 Oynarken başlatıcıyı kapat
+Güncelleme kuruldu. Başlatıcıyı yeniden açın.

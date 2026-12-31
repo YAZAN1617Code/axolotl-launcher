@@ -477,7 +477,7 @@ func play(id, profileID, server string, skipped []string) error {
 		"${assets_root}", assets, "${game_assets}", virtual, "${assets_index_name}", v.AssetIndex.ID,
 		"${auth_uuid}", s.UUID, "${auth_access_token}", s.Token, "${auth_session}", s.Token,
 		"${auth_xuid}", s.XUID, "${clientid}", "0", "${user_type}", "msa", "${user_properties}", "{}",
-		"${version_type}", v.Type, "${natives_directory}", natives, "${launcher_name}", "VioletLauncher",
+		"${version_type}", v.Type, "${natives_directory}", natives, "${launcher_name}", "AxolotlLauncher",
 		"${launcher_version}", "1.0", "${classpath}", strings.Join(classpath, string(os.PathListSeparator)),
 		"${library_directory}", libDir, "${classpath_separator}", string(os.PathListSeparator))
 

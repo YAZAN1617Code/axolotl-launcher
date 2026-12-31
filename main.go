@@ -56,6 +56,8 @@ var (
 	cfg         = Config{RAM: 2, Servers: []Server{{"Hypixel", "mc.hypixel.net"}}}
 	session     *Session
 	status      = "Ready"
+	// a newer version is in place and waits for the next start
+	updated bool
 	progress    float64
 	busy        bool
 	redirectURL string
@@ -135,9 +137,13 @@ func browse(url string) {
 }
 
 func main() {
-	if selfUpdate() {
-		return
-	}
+	go func() {
+		if selfUpdate() {
+			mu.Lock()
+			updated = true
+			mu.Unlock()
+		}
+	}()
 	if b, err := os.ReadFile(filepath.Join(root(), "settings.json")); err == nil {
 		json.Unmarshal(b, &cfg)
 		for i := range cfg.Accounts {
@@ -450,7 +456,11 @@ func main() {
 				name = a.Name
 			}
 		}
-		json.NewEncoder(w).Encode(map[string]any{"build": build, "servers": cfg.Servers, "client": cfg.Client, "boost": cfg.Boost, "prefs": cfg.Prefs, "profiles": cfg.Profiles, "profile": cfg.Profile, "status": status, "progress": progress, "busy": busy,
+		shown := status
+		if updated && !busy && shown == "Ready" {
+			shown = "Update installed. Open the launcher again."
+		}
+		json.NewEncoder(w).Encode(map[string]any{"build": build, "servers": cfg.Servers, "client": cfg.Client, "boost": cfg.Boost, "prefs": cfg.Prefs, "profiles": cfg.Profiles, "profile": cfg.Profile, "status": shown, "progress": progress, "busy": busy,
 			"needID": builtinClientID == "" && cfg.ClientID == "", "name": name, "accounts": accounts, "account": cfg.Account, "version": cfg.Version, "ram": cfg.RAM, "fullscreen": cfg.Fullscreen})
 	}
 

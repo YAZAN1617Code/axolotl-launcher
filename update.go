@@ -10,13 +10,12 @@ import (
 	"io"
 	"net/http"
 	"os"
-	"os/exec"
 	"runtime"
 	"time"
 )
 
 // build goes up by one with every published version.
-const build = 39
+const build = 40
 
 const updates = "https://raw.githubusercontent.com/YAZAN1617Code/axolotl-launcher/main/"
 
@@ -38,8 +37,9 @@ func (r release) matches(data []byte) bool {
 	return hex.EncodeToString(sum[:]) == r.SHA256
 }
 
-// selfUpdate replaces this program with a newer one and reports whether it started it.
-// Any problem just leaves the current version running.
+// selfUpdate puts a newer program in the place of this one and reports whether it
+// did; the new one runs from the next start. It works beside the open window, so
+// opening never waits for it. Any problem just leaves the current version.
 func selfUpdate() bool {
 	if runtime.GOOS != "windows" {
 		return false
@@ -49,7 +49,7 @@ func selfUpdate() bool {
 		return false
 	}
 	os.Remove(self + ".old")
-	quick := &http.Client{Timeout: 2 * time.Second, CheckRedirect: httpsOnly}
+	quick := &http.Client{Timeout: 15 * time.Second, CheckRedirect: httpsOnly}
 	res, err := quick.Get(updates + "version.json")
 	if err != nil {
 		return false
@@ -59,7 +59,7 @@ func selfUpdate() bool {
 	if res.StatusCode != 200 || json.NewDecoder(res.Body).Decode(&v) != nil || v.Build <= build || !v.signed(publicKey) {
 		return false
 	}
-	exe, err := client.Get(updates + "VioletLauncher.exe?v=" + v.SHA256)
+	exe, err := client.Get(updates + "AxolotlLauncher.exe?v=" + v.SHA256)
 	if err != nil {
 		return false
 	}
@@ -71,7 +71,7 @@ func selfUpdate() bool {
 	if os.Rename(self, self+".old") != nil {
 		return false
 	}
-	if os.Rename(self+".new", self) != nil || exec.Command(self).Start() != nil {
+	if os.Rename(self+".new", self) != nil {
 		os.Rename(self+".old", self)
 		return false
 	}
