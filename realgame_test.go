@@ -55,6 +55,13 @@ func TestRealGame(t *testing.T) {
 			t.Log(string(b[max(0, len(b)-1500):]))
 		}
 	}
+	// the last picture the client took is of its main menu
+	if to := os.Getenv("AX_SHOT"); to != "" {
+		if shots, _ := filepath.Glob(filepath.Join(dir, "screenshots", "*.png")); len(shots) > 0 {
+			b, _ := os.ReadFile(shots[len(shots)-1])
+			os.WriteFile(to, b, 0o644)
+		}
+	}
 	if !strings.Contains(string(log), "AXOLOTL CHECK PASSED") {
 		t.Log(string(log[max(0, len(log)-2500):]))
 		t.Fatal("the client did not pass in the real game")

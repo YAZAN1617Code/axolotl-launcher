@@ -32,6 +32,7 @@ public final class CrosshairAddons {
 			{{2, 5}, {0, 7}, {14, 7}, {14, 9}, {1, 11}, {12, 12}}};
 
 	private static long hit, broken, rocketSeen;
+	private static Picture white;
 	private static float rocketLeft;
 
 	private CrosshairAddons() {
@@ -103,7 +104,18 @@ public final class CrosshairAddons {
 		}
 	}
 
+	static void preview(GuiGraphics g, int x, int y) {
+		icon(g, TARGET, x, y, 1f);
+		icon(g, HIT, x, y, 1f);
+		icon(g, ELYTRA, x, y + 16, 1f);
+		icon(g, ROCKET, x, y + 27, 0.7f);
+	}
+
 	private static void icon(GuiGraphics g, int[][] pixels, int x, int y, float share) {
+		boolean blend = Settings.flag("crosshair.blend", true);
+		if (white == null) {
+			white = Picture.own("white");
+		}
 		int first = 15, last = 0;
 		for (int[] p : pixels) {
 			first = Math.min(first, p[0]);
@@ -112,7 +124,11 @@ public final class CrosshairAddons {
 		int end = first + Math.max(1, (int) Math.ceil((last - first + 1) * share));
 		for (int[] p : pixels) {
 			if (p[0] < end) {
-				g.fill(x + p[0], y + p[1], x + p[0] + 1, y + p[1] + 1, 0xFFFFFFFF);
+				if (blend && white != null) {
+					Compat.inverted(g, white.id(), x + p[0], y + p[1]);
+				} else {
+					g.fill(x + p[0], y + p[1], x + p[0] + 1, y + p[1] + 1, 0xFFFFFFFF);
+				}
 			}
 		}
 	}

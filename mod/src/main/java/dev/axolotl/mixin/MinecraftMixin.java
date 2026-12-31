@@ -46,6 +46,10 @@ public class MinecraftMixin {
 			mc.setScreen(new MenuScreen());
 		} else if (axolotl$ticks == 100) {
 			Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), message -> System.out.println("AXOLOTL SHOT"));
+		} else if (axolotl$ticks == 150) {
+			mc.setScreen(new HomeScreen());
+		} else if (axolotl$ticks == 250) {
+			Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), message -> System.out.println("AXOLOTL SHOT"));
 		} else if (axolotl$ticks == 300) {
 			System.out.println("AXOLOTL CHECK PASSED");
 			mc.stop();

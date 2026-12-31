@@ -76,6 +76,7 @@ public class OptionsScreen extends Screen {
 				toggle("Clear lava", "bactro.lava", true);
 			}
 			case CROSSHAIR -> {
+				toggle("Environment blend", "crosshair.blend", true);
 				toggle("Elytra icon", "crosshair.elytra", true);
 				toggle("Rocket duration", "crosshair.rockets", true);
 				toggle("Rocket needs elytra", "crosshair.rocketwings", true);

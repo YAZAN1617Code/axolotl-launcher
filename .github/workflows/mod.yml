@@ -68,6 +68,7 @@ jobs:
           jar=built/$kind.jar
           [ $kind = fabric -o $kind = quilt ] && jar=built/client.jar
           [ $kind = fabric ] && kind=
+          [ ${{ matrix.kind }} = fabric ] && export AX_SHOT=$PWD/real/${{ matrix.mc }}.png
           AX_VERSION=${{ matrix.mc }} AX_KIND=$kind AX_JAVA=$(which java) AX_CLIENT=$PWD/$jar \
             timeout 900 xvfb-run -a go test -run TestRealGame -v -timeout 14m . > real/all.txt 2>&1
           grep -E "AXOLOTL|^--- |apply failed|Caused by|Injection|Exception|FATAL|realgame_test|rror" real/all.txt | cut -c1-350 | head -40 > real/${{ matrix.mc }}-${{ matrix.kind }}.txt

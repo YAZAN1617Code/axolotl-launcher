@@ -1,5 +1,9 @@
 package dev.axolotl;
 
+//#if MC < 12102
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
+//#endif
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
@@ -50,6 +54,24 @@ public final class Compat {
 		push(g, x, y, scale);
 		g.renderItem(stack, 0, 0);
 		pop(g);
+	}
+
+	/** A pixel of a white picture that turns what is behind it around, like the crosshair. */
+	public static void inverted(GuiGraphics g, Identifier white, int x, int y) {
+		//#if MC >= 12106
+		g.blit(RenderPipelines.CROSSHAIR, white, x, y, 0, 0, 1, 1, 1, 1);
+		//#else
+		//#if MC >= 12102
+		g.blit(RenderType::crosshair, white, x, y, 0, 0, 1, 1, 1, 1);
+		//#else
+		RenderSystem.enableBlend();
+		RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE_MINUS_DST_COLOR,
+				GlStateManager.DestFactor.ONE_MINUS_SRC_COLOR, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
+		g.blit(white, x, y, 0, 0, 1, 1, 1, 1);
+		RenderSystem.defaultBlendFunc();
+		RenderSystem.disableBlend();
+		//#endif
+		//#endif
 	}
 
 	public static void picture(GuiGraphics g, Identifier id, int x, int y, int w, int h) {

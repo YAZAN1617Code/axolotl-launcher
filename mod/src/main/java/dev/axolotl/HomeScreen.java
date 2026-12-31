@@ -1,95 +1,133 @@
 package dev.axolotl;
 
-import com.mojang.blaze3d.platform.NativeImage;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 
-/** The main menu in the launcher's look. */
+/**
+ * The main menu in the launcher's look: a purple side with the axolotl, a lush
+ * cave between two black bars, and large words to press on the right.
+ */
 public class HomeScreen extends Screen {
-	private static final Identifier LOGO = Identifier.fromNamespaceAndPath("axolotl", "logo");
-	private static int logoWidth, logoHeight;
+	private static final int PURPLE = 0xFFB55EC8;
+	private static Picture icon, own;
+	private static boolean loaded;
+
+	// the large words: each is a button that draws nothing itself
+	private final List<Button> words = new ArrayList<>();
+	private final List<Float> sizes = new ArrayList<>();
 
 	public HomeScreen() {
 		super(Component.literal("Axolotl Client"));
 	}
 
-	private static void loadLogo() {
-		if (logoWidth != 0) {
+	private static void load() {
+		if (loaded) {
 			return;
 		}
-		logoWidth = -1;
-		try (InputStream in = HomeScreen.class.getResourceAsStream("/axolotl/logo.png")) {
-			if (in != null) {
-				NativeImage image = NativeImage.read(in);
-				logoWidth = image.getWidth();
-				logoHeight = image.getHeight();
-				net.minecraft.client.Minecraft.getInstance().getTextureManager()
-						//#if MC >= 12105
-						.register(LOGO, new DynamicTexture(() -> "axolotl logo", image));
-						//#else
-						.register(LOGO, new DynamicTexture(image));
-						//#endif
+		loaded = true;
+		icon = Picture.own("icon");
+		// the player's own screenshot, if one was put there, replaces the drawn cave
+		Path file = Path.of("config", "axolotl-menu.png").toAbsolutePath();
+		if (Files.exists(file)) {
+			try (InputStream in = Files.newInputStream(file)) {
+				own = Picture.load("menu", in);
+			} catch (IOException ignored) {
+				// the drawn cave stays
 			}
-		} catch (IOException ignored) {
-			// the name is written as text instead
 		}
+	}
+
+	private int side() {
+		return width / 5;
+	}
+
+	private int bar() {
+		return height * 11 / 100;
 	}
 
 	@Override
 	protected void init() {
-		loadLogo();
-		int x = width / 2 - 100;
-		int y = height / 2 - 12;
-		add("Singleplayer", x, y, 200, () -> minecraft.setScreen(new SelectWorldScreen(this)));
-		add("Multiplayer", x, y + 24, 200, () -> minecraft.setScreen(new JoinMultiplayerScreen(this)));
-		add("Axolotl Mods", x, y + 48, 200, () -> minecraft.setScreen(new MenuScreen()));
-		add("Options", x, y + 72, 98, () -> minecraft.setScreen(
+		load();
+		words.clear();
+		sizes.clear();
+		word("Play", 0.29f, 3.2f, () -> minecraft.setScreen(new SelectWorldScreen(this)));
+		word("Multiplayer", 0.46f, 2.2f, () -> minecraft.setScreen(new JoinMultiplayerScreen(this)));
+		word("Settings", 0.61f, 2.2f, () -> minecraft.setScreen(
 				new net.minecraft.client.gui.screens.options.OptionsScreen(this, minecraft.options)));
-		add("Quit", x + 102, y + 72, 98, () -> minecraft.stop());
-		add("Original menu", width - 104, 4, 100, () -> {
+		word("Axolotl Mods", 0.74f, 1.7f, () -> minecraft.setScreen(new MenuScreen()));
+		int h = Math.min(20, Math.max(14, bar() - 6));
+		addRenderableWidget(Button.builder(Component.literal("Quit"), button -> minecraft.stop())
+				.bounds(width - 54, height - (bar() + h) / 2, 50, h).build());
+		addRenderableWidget(Button.builder(Component.literal("Original menu"), button -> {
 			Settings.set("menu.custom", false);
 			Settings.save();
 			minecraft.setScreen(new net.minecraft.client.gui.screens.TitleScreen());
-		});
+		}).bounds(width - 94, (bar() - h) / 2, 90, h).build());
 	}
 
-	private void add(String label, int x, int y, int w, Runnable run) {
-		addRenderableWidget(Button.builder(Component.literal(label), button -> run.run()).bounds(x, y, w, 20).build());
+	private void word(String label, float at, float size, Runnable run) {
+		int column = width * 28 / 100;
+		float scale = Math.min(size, (column - 8f) / font.width(label));
+		int w = (int) (font.width(label) * scale) + 8, h = (int) (9 * scale) + 6;
+		int middle = width - width * 17 / 100;
+		Button button = Button.builder(Component.literal(label), b -> run.run())
+				.bounds(middle - w / 2, (int) (height * at) - h / 2, w, h).build();
+		addWidget(button);
+		words.add(button);
+		sizes.add(scale);
 	}
 
 	@Override
 	public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float delta) {
-		g.fillGradient(0, 0, width, height, 0xFFA2559F, 0xFF2A1030);
-		long now = System.currentTimeMillis();
-		for (int i = 0; i < 40; i++) {
-			int size = 1 + i % 3;
-			int x = (int) ((i * 97L + 13) % Math.max(1, width));
-			int y = height - (int) ((now / (30 + i % 5 * 12) + i * 53L) % Math.max(1, height));
-			g.fill(x, y, x + size, y + size, 0x50FFFFFF);
+		int side = side(), bar = bar();
+		g.fill(0, 0, width, height, 0xFF050505);
+		if (own != null) {
+			// filling the space, cut at the edges rather than stretched
+			float scale = Math.max((width - side) / (float) own.width(), (height - 2 * bar) / (float) own.height());
+			int w = (int) Math.ceil(own.width() * scale), h = (int) Math.ceil(own.height() * scale);
+			g.enableScissor(side, bar, width, height - bar);
+			Compat.picture(g, own.id(), side + (width - side - w) / 2, bar + (height - 2 * bar - h) / 2, w, h);
+			g.disableScissor();
+		} else {
+			CaveScene.draw(g, side, bar, width, height - bar);
 		}
-		for (int x = 0; x < width; x += 16) {
-			g.fill(x, height - 16, x + 16, height, (x / 16 * 7) % 5 == 0 ? 0xFF6E5478 : 0xFFD9C98E);
+		g.fill(side, bar, width, height - bar, 0x30000000);
+		g.fill(0, 0, side, height, PURPLE);
+		if (icon != null) {
+			int size = side * 4 / 5;
+			Compat.picture(g, icon.id(), (side - size) / 2, 4, size, size);
 		}
 	}
 
 	@Override
 	public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
 		super.render(g, mouseX, mouseY, delta);
-		if (logoWidth > 0) {
-			int w = Math.min(192, width - 20);
-			int h = w * logoHeight / logoWidth;
-			int y = Math.max(4, (height / 2 - 12 - h) / 2);
-			Compat.picture(g, LOGO, (width - w) / 2, y, w, h);
-		} else {
-			g.drawCenteredString(font, "§lAXOLOTL CLIENT", width / 2, height / 4, 0xFFF0B4DC);
+		for (int i = 0; i < words.size(); i++) {
+			Button button = words.get(i);
+			boolean over = button.isMouseOver(mouseX, mouseY) || button.isFocused();
+			float scale = sizes.get(i);
+			String label = button.getMessage().getString();
+			Compat.push(g, button.getX() + (over ? 1 : 4), button.getY() + 3, scale);
+			g.drawString(font, label, 0, 0, over ? 0xFFF0B4DC : 0xFFFFFFFF, true);
+			Compat.pop(g);
+			if (over) {
+				g.fill(button.getX() + 2, button.getY() + button.getHeight() - 1,
+						button.getX() + button.getWidth() - 2, button.getY() + button.getHeight(), PURPLE);
+			}
+		}
+		// the build machine looks at the crosshair icons here, having no world to show them in
+		if (System.getenv("AXOLOTL_CHECK") != null) {
+			CrosshairAddons.preview(g, side() / 2 - 7, height / 2);
 		}
 	}
 
