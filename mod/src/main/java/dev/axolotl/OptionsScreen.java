@@ -93,7 +93,7 @@ public class OptionsScreen extends Screen {
 	}
 
 	private void shield() {
-		toggle("Fix Shield (own worlds)", "shield.fix", true);
+		toggle("Fix Shield", "shield.fix", true);
 		toggle("Raise bar", "shield.bar", true);
 		option(() -> "State text: " + onOff(Settings.flag("shield.status", true)),
 				() -> Settings.set("shield.status", !Settings.flag("shield.status", true)));

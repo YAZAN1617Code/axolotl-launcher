@@ -28,12 +28,22 @@ public final class Hud {
 		return GLFW.glfwGetMouseButton(Compat.window(), button) == GLFW.GLFW_PRESS;
 	}
 
+	private static float zoom = 1;
+	private static long zoomTime;
+
 	/** How much the view is magnified right now. */
 	public static float zoom() {
-		if (Minecraft.getInstance().screen != null || !Module.ZOOM.on() || !held(GLFW.GLFW_KEY_C)) {
-			return 1;
+		boolean held = Minecraft.getInstance().screen == null && Module.ZOOM.on() && held(GLFW.GLFW_KEY_C);
+		float wanted = held ? Settings.number("zoom.power", 4) : 1;
+		long now = System.nanoTime();
+		// glides there in about a fifth of a second, at any frame rate
+		float step = (float) (1 - Math.exp(-(now - zoomTime) / 60_000_000.0));
+		zoomTime = now;
+		zoom *= (float) Math.pow(wanted / zoom, step);
+		if (Math.abs(zoom - wanted) < 0.005f) {
+			zoom = wanted;
 		}
-		return Settings.number("zoom.power", 4);
+		return zoom;
 	}
 
 	public static void render(GuiGraphics g) {
