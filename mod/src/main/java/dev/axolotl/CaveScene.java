@@ -33,10 +33,10 @@ final class CaveScene {
 		for (int c = 0; c < columns; c++) {
 			for (int r = 0; r < rows; r++) {
 				int n = luck(c / 2 + luck(c, r, 2), r / 2, 10);
-				Compat.picture(g, n < 4 ? STONE : n < 6 ? DARK : n < 9 ? MOSS : LEAVES, left + c * t, top + r * t, t, t);
+				Compat.picture(g, n < 2 ? STONE : n < 3 ? DARK : n < 8 ? MOSS : LEAVES, left + c * t, top + r * t, t, t);
 			}
 		}
-		g.fill(left, top, right, bottom, 0xA0050A08);
+		g.fill(left, top, right, bottom, 0x6A050A08);
 		// leaves growing on it
 		for (int c = 0; c < columns; c++) {
 			for (int r = 1; r < rows - 3; r++) {
@@ -45,7 +45,7 @@ final class CaveScene {
 				}
 			}
 		}
-		g.fill(left, top, right, bottom, 0x40050A08);
+		g.fill(left, top, right, bottom, 0x22050A08);
 		waterfall(g, left + columns / 6 * t, top, bottom, t, now);
 		waterfall(g, left + columns * 3 / 5 * t, top + t * 4, bottom, t, now + 700);
 		waterfall(g, left + columns * 4 / 5 * t, top, bottom, t * 3 / 2, now + 1300);

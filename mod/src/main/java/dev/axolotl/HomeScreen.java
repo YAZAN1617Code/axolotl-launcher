@@ -101,7 +101,7 @@ public class HomeScreen extends Screen {
 		} else {
 			CaveScene.draw(g, side, bar, width, height - bar);
 		}
-		g.fill(side, bar, width, height - bar, 0x30000000);
+		g.fill(side, bar, width, height - bar, 0x12000000);
 		g.fill(0, 0, side, height, PURPLE);
 		if (icon != null) {
 			int size = side * 4 / 5;

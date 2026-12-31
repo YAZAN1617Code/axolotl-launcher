@@ -81,6 +81,8 @@ public final class Compat {
 		//#if MC >= 12102
 		g.blit(RenderType::guiTextured, id, x, y, 0, 0, w, h, w, h);
 		//#else
+		// see-through parts stay see-through on these versions only when asked
+		RenderSystem.enableBlend();
 		g.blit(id, x, y, 0, 0, w, h, w, h);
 		//#endif
 		//#endif
