@@ -1,0 +1,5 @@
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+--
+BUILD FAILED in 27s
+1 actionable task: 1 executed
