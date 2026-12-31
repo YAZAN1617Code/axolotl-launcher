@@ -1,5 +1,6 @@
 package dev.axolotl.mixin;
 
+import dev.axolotl.CrosshairAddons;
 import dev.axolotl.ShieldFix;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -44,6 +45,7 @@ public abstract class ShieldPoseMixin {
 		LivingEntity self = (LivingEntity) (Object) this;
 		if (event == 30 && self.level().isClientSide()) {
 			ShieldFix.disabled(self);
+			CrosshairAddons.shieldDown(self);
 		}
 	}
 }

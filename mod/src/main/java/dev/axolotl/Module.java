@@ -22,7 +22,7 @@ public enum Module {
 	NODEATH("nodeath", "No Death Animation", "Dead mobs and players vanish", false, -1, -1),
 	HOTBAR("hotbar", "Hotbar Repeat Fix", "A held number key counts once", true, -1, -1),
 	BACTRO("bactro", "Bactro", "Clear water and lava, fullbright, fog", true, -1, -1),
-	CROSSHAIR("crosshair", "Crosshair Addons", "Elytra, rockets, target, arrow hits", true, -1, -1),
+	CROSSHAIR("crosshair", "Crosshair Addons", "Elytra, rocket, target, hitmarker", true, -1, -1),
 	NAMETAG("nametag", "NameTag", "See your own name (F5)", true, -1, -1),
 	BLUR("blur", "Motion Blur", "Smooth trail when you turn", false, -1, -1),
 	PING("ping", "Ping", "Your delay to the server", true, 4, 176);

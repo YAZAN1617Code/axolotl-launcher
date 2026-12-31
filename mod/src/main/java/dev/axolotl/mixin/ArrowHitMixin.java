@@ -1,6 +1,6 @@
 package dev.axolotl.mixin;
 
-import dev.axolotl.Extras;
+import dev.axolotl.CrosshairAddons;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,7 +18,7 @@ public class ArrowHitMixin {
 		//#else
 		if (packet.getEvent() == ClientboundGameEventPacket.ARROW_HIT_PLAYER) {
 		//#endif
-			Extras.arrowHit();
+			CrosshairAddons.hit();
 		}
 	}
 }

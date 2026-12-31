@@ -1,5 +1,6 @@
 package dev.axolotl.mixin;
 
+import dev.axolotl.CrosshairAddons;
 import dev.axolotl.ShieldFix;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.world.entity.Entity;
@@ -16,6 +17,7 @@ public class ShieldHitMixin {
 	private void axolotl$hit(Player attacker, Entity target, CallbackInfo info) {
 		if (target instanceof Player other) {
 			ShieldFix.attack(attacker, other);
+			CrosshairAddons.attack(other);
 		}
 	}
 }

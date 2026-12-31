@@ -77,10 +77,14 @@ public class OptionsScreen extends Screen {
 			}
 			case CROSSHAIR -> {
 				toggle("Elytra icon", "crosshair.elytra", true);
-				toggle("Rocket count", "crosshair.rockets", true);
-				toggle("Player marks", "crosshair.target", true);
-				toggle("Mob marks", "crosshair.mobs", true);
-				toggle("Arrow hit mark", "crosshair.hits", true);
+				toggle("Rocket duration", "crosshair.rockets", true);
+				toggle("Rocket needs elytra", "crosshair.rocketwings", true);
+				toggle("Player indicator", "crosshair.target", true);
+				toggle("Mob indicator", "crosshair.mobs", false);
+				toggle("Arrow hitmarker", "crosshair.hits", true);
+				toggle("Hitmarker on attack", "crosshair.melee", false);
+				toggle("Shield indicator", "crosshair.shield", false);
+				toggle("Shield break", "crosshair.break", false);
 			}
 			case BLUR -> option(() -> "Strength: " + MotionBlur.STRENGTHS[MotionBlur.strength()],
 					() -> Settings.set("blur.strength", (MotionBlur.strength() + 1) % MotionBlur.STRENGTHS.length));

@@ -78,7 +78,7 @@ public final class Hud {
 		}
 		draw(g);
 		Extras.food(g);
-		Extras.crosshair(g);
+		CrosshairAddons.draw(g);
 		Extras.shieldBar(g);
 	}
 
