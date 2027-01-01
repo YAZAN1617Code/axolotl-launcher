@@ -32,6 +32,14 @@ func TestRealGame(t *testing.T) {
 		t.Log("AXOLOTL replay mods skipped:", addReplay(cfg.Profiles[0]))
 	}
 	t.Log("AXOLOTL capes mod skipped:", fitCapes(cfg.Profiles[0], capesWorks(kind, version)))
+	t.Log("AXOLOTL extra mods skipped:", fitExtras(cfg.Profiles[0], true))
+	var missed []string
+	for _, name := range boostMods {
+		if err := addClientMod(cfg.Profiles[0], name); err != nil {
+			missed = append(missed, name)
+		}
+	}
+	t.Log("AXOLOTL boost mods skipped:", missed)
 	os.Setenv("AXOLOTL_CHECK", "1")
 	// with other people's mods in, only our own hooks are judged
 	if true {

@@ -430,7 +430,7 @@ func main() {
 					if err := fitClient(p.ID, p.Kind, version, client); err != nil {
 						return err
 					}
-					skipped = fitCapes(p, capes)
+					skipped = append(fitCapes(p, capes), fitExtras(p, client)...)
 				}
 				if !modded && (client || boost || replay || capes) {
 					made, missed, err := violetClient(version, client, boost, replay, capes)

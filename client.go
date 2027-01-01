@@ -111,6 +111,9 @@ func violetClient(version string, client, boost, replay, capes bool) (string, []
 		skipped = append(skipped, addReplay(p)...)
 	}
 	skipped = append(skipped, fitCapes(p, capes)...)
+	if client {
+		skipped = append(skipped, fitExtras(p, true)...)
+	}
 	return p.ID, skipped, nil
 }
 
@@ -156,6 +159,25 @@ func fitCapes(p Profile, want bool) []string {
 		removeFile("mod", p.ID, file)
 	}
 	return nil
+}
+
+// extraMods are mods by other people that come with the client: food values on
+// the hunger bar, a tidier F3 screen and a look inside shulker boxes.
+var extraMods = []string{"appleskin", "betterf3", "shulkerboxtooltip"}
+
+// fitExtras puts them into a profile, or takes out the copies put there here. It
+// names the ones that could not be added.
+func fitExtras(p Profile, want bool) (missed []string) {
+	for _, name := range extraMods {
+		if want {
+			if err := addClientMod(p, name); err != nil {
+				missed = append(missed, name)
+			}
+		} else if file := installed(gameDir(p.ID))[name]; file != "" {
+			removeFile("mod", p.ID, file)
+		}
+	}
+	return missed
 }
 
 // fitClient puts the client into a profile, or takes it out when it is not wanted.

@@ -13,11 +13,10 @@ nav button{display:flex;align-items:center;gap:10px;background:none;text-align:s
 nav button.on{background:linear-gradient(90deg,#ba5ccb,#8c3d9a)}
 #profile{background:#ffffff0d;padding:10px}#gear{margin-top:auto}nav small{color:#999;text-align:center}
 main{flex:1;min-width:0;position:relative}
-.page{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;animation:blocks .4s steps(6)}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;}
 @keyframes blocks{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .bit{position:fixed;width:6px;height:6px;z-index:30;pointer-events:none;animation:bit .5s steps(5) forwards}
 @keyframes bit{to{transform:translate(var(--x),var(--y));opacity:0}}
-nav button.on{animation:hop .3s steps(3)}@keyframes hop{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){#swim,.bit{display:none}}
 #edition{font-size:32px;letter-spacing:10px;color:#f3ddf7;text-shadow:0 4px #73347e}
 .title{flex-direction:column;align-items:center}
@@ -47,7 +46,7 @@ nav button.on{animation:hop .3s steps(3)}@keyframes hop{50%{transform:translateY
 .tabs button.on{background:#ba5ccb}
 #content,#servers{display:flex;flex-direction:column;gap:10px}
 #slist,#results,#have{display:flex;flex-direction:column;gap:8px}
-.item{display:flex;gap:10px;align-items:center;background:#ffffff0a;border-radius:12px;padding:10px 12px;animation:in .3s ease both;transition:background .2s}
+.item{display:flex;gap:10px;align-items:center;background:#ffffff0a;border-radius:12px;padding:10px 12px;transition:background .2s}
 .item:hover{background:#ffffff17}.item img,.noicon{width:80px;height:80px;border-radius:12px;background:#ffffff14;object-fit:cover;flex-shrink:0}
 .item h3{margin:0;font-size:24px}.item h3 em{font-style:normal;font-size:16px;color:#aaa}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tags i{font-style:normal;background:#ffffff14;border-radius:20px;padding:0 10px;color:#d1c9d3}
@@ -112,7 +111,7 @@ h3,p,b,#tag{overflow-wrap:anywhere}#tag{max-width:100%;box-sizing:border-box}#wh
 <button id="gear" data-page="settings"><canvas id="cog" width="11" height="11" style="width:22px;height:22px"></canvas><span data-t="Settings"></span></button><small id="build"></small></nav>
 <main>
 <section class="page" id="home">
-<div class="hero"><canvas id="scene" width="896" height="368"></canvas><img id="bg" alt="" hidden><canvas id="pano" hidden></canvas><div id="bubbles"></div>
+<div class="hero"><canvas id="scene" width="896" height="368"></canvas><img id="bg" alt="" hidden><canvas id="pano" hidden></canvas>
 <div class="editions"><button class="on" data-edition="java">Java</button><button data-edition="bedrock">Bedrock</button></div><div class="title"><img id="logo" src="/logo.png?k=__KEY__" alt="Axolotl Launcher"><div id="edition" hidden>BEDROCK</div></div></div>
 <div class="dock"><div id="bar"><div id="fill"></div></div>
 <div class="ver" id="javaver"><span data-t="Profile"></span><select id="prof"><option value="">Vanilla</option></select><span data-t="Version"></span><select id="ver"></select></div>
@@ -138,7 +137,6 @@ h3,p,b,#tag{overflow-wrap:anywhere}#tag{max-width:100%;box-sizing:border-box}#wh
 <b data-t="Your capes"></b><div id="capes" class="grid"></div></div>
 <input type="file" id="skinfile" accept="image/png" hidden></div></section>
 <section class="page" id="settings" hidden><div class="card">
-<div class="line"><span class="grow" data-t="Launcher style"></span><select id="quality"><option value="high" data-t="High: all effects"></option><option value="medium" data-t="Medium: less movement"></option><option value="low" data-t="Low: no effects"></option></select></div>
 <label class="line"><input type="checkbox" id="boost"><span data-t="Boost game FPS and network (adds mods)"></span></label>
 <div class="line"><span class="grow" data-t="Language"></span><select id="lang"><option value="en">English</option><option value="ar">العربية</option><option value="ckb">کوردی</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="tr">Türkçe</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></div>
 <div class="line"><span class="grow" data-t="Account"></span><select id="account"></select></div>
@@ -158,9 +156,7 @@ h3,p,b,#tag{overflow-wrap:anywhere}#tag{max-width:100%;box-sizing:border-box}#wh
 <button id="signgo" class="big" data-t="Add Microsoft account"></button><button id="skip" data-t="Continue without account"></button><p id="signmsg"></p></div>
 <div id="welcome" hidden><div class="card"><h2 data-t="Welcome!"></h2>
 <label class="line"><span class="grow" data-t="Language"></span><select id="wlang"></select></label>
-<label class="line"><span class="grow" data-t="Launcher style"></span><select id="wquality"></select></label>
 <button id="wstart" class="big" data-t="Start"></button></div></div>
-<canvas id="sparks"></canvas>
 <script>
 const $=id=>document.getElementById(id),all=s=>document.querySelectorAll(s),K='__KEY__';
 // 5x7 pixel letters, one number per row
@@ -192,7 +188,7 @@ slab(64,68,48,8,'#3f7fd0cc');tree(5);tree(19);sc=out;
 function scene(t){sc.drawImage(skyL,0,0,224,92);
 for(const[x,y,v]of[[10,16,260],[90,28,340],[190,10,300]])cloud((x+t/v)%260-30,y);
 sc.drawImage(landL,0,0,224,92);for(let i=0;i<5;i++)slab(66+(i*11+t/220)%42,69+i%3*2,3,1,'#bfe0ff')}
-let drawn=0;function frame(t){if(!drawn||(document.body.className!=='low'&&!away()&&$('scene').offsetParent&&t-drawn>30)){scene(t);drawn=t||1}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+let drawn=0;function frame(t){if(!drawn){scene(t);drawn=t||1}}requestAnimationFrame(frame);
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
 
@@ -228,7 +224,7 @@ addEventListener('blur',rest);addEventListener('focus',rest);document.addEventLi
 let closing=0;
 function leave(){if(!playing()||prefs.close===false){clearTimeout(closing);closing=0;return}
 if(!closing)closing=setTimeout(()=>{if(playing()&&prefs.close!==false)window.close()},20000)}
-function effects(){const want=state.status&&state.status.startsWith('Minecraft is running')?'low':prefs.quality;if(want===level&&document.body.className===want)return;level=want;document.body.className=want}
+function effects(){const want=state.status&&state.status.startsWith('Minecraft is running')?'low':'medium';if(want===level&&document.body.className===want)return;level=want;document.body.className=want}
 const plain=$('face').getContext('2d').getImageData(0,0,10,10);let steve=null,steveAsked=0;
 let worn=null,wornFor='';
 async function head(){const c=$('face'),g=c.getContext('2d'),draw=img=>{g.clearRect(0,0,10,10);g.imageSmoothingEnabled=false;g.drawImage(img,8,8,8,8,1,1,8,8);g.drawImage(img,40,8,8,8,1,1,8,8)};
@@ -240,7 +236,7 @@ $('who').textContent=s.name||t('No account');head();$('play').textContent=t(edit
 $('client').checked=s.client;$('boost').checked=s.boost;$('replay').checked=s.replay;$('capesmod').checked=s.capes;servers(s);
 accounts(s);profiles(s);$('play').disabled=edition==='java'&&(s.busy||(!chosen&&!$('ver').value));$('login').disabled=$('account').disabled=s.busy;$('cid').hidden=!s.needID;$('logout').hidden=!s.account;
 if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen;if(s.prefs){try{Object.assign(prefs,JSON.parse(s.prefs))}catch(e){}}
-$('lang').value=prefs.lang;$('quality').value=prefs.quality;$('shut').checked=prefs.close!==false;effects();if(!prefs.setup)welcome();translate()}
+$('lang').value=prefs.lang;$('shut').checked=prefs.close!==false;effects();if(!prefs.setup)welcome();translate()}
 if(wasBusy&&!s.busy)installed();wasBusy=s.busy;signin(s)}
 let offered=false,signing=false;
 function signin(s){if(!offered){offered=true;$('signin').hidden=!!s.account}if(s.account){$('signin').hidden=true;signing=false}
@@ -314,23 +310,21 @@ for(const[n,val] of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAM
 const size=gl.getUniformLocation(prog,'size'),yaw=gl.getUniformLocation(prog,'yaw');c.hidden=false;$('scene').style.display=$('bg').style.display='none';
 let turn=0,last=0,shown='';const draw=now=>{requestAnimationFrame(draw);if(now-last<15||!c.clientWidth||playing())return;
 // only High moves; the others draw a still picture
-if(prefs.quality==='high'&&!away())turn+=Math.min(now-last,100)*.00007;last=now;
+last=now;
 const sig=c.clientWidth+'x'+c.clientHeight+' '+turn;if(sig===shown)return;shown=sig;
 if(c.width!==c.clientWidth||c.height!==c.clientHeight){c.width=c.clientWidth;c.height=c.clientHeight}
 gl.viewport(0,0,c.width,c.height);const wide=Math.max(1,c.width/c.height*.7);gl.uniform2f(size,wide,wide*c.height/c.width);gl.uniform1f(yaw,turn);gl.drawArrays(gl.TRIANGLES,0,3)};requestAnimationFrame(draw)}
 function assets(){picture('background',u=>{if(u)$('bg').src=u;$('bg').hidden=!u;$('scene').hidden=!!u});}
-function welcome(){$('wlang').innerHTML=$('lang').innerHTML;$('wquality').innerHTML=$('quality').innerHTML;
+function welcome(){$('wlang').innerHTML=$('lang').innerHTML;
 const known=c=>[...$('lang').options].some(o=>o.value===c),mine=(navigator.language||'').slice(0,2);if(!state.prefs&&known(mine))prefs.lang=mine;
-$('wlang').value=$('lang').value=prefs.lang;$('wquality').value=prefs.quality;$('welcome').hidden=false}
+$('wlang').value=$('lang').value=prefs.lang;$('welcome').hidden=false}
 $('wlang').onchange=()=>{prefs.lang=$('lang').value=$('wlang').value;translate()};
-$('wquality').onchange=()=>{prefs.quality=$('quality').value=$('wquality').value;effects()};
 $('wstart').onclick=()=>{prefs.setup=true;savePrefs();$('welcome').hidden=true};
 $('lang').onchange=()=>{prefs.lang=$('lang').value;savePrefs();translate()};
 $('bstore').onclick=()=>api('bedrock/store');
 $('play').onclick=()=>edition==='bedrock'?api('bedrock'):launch('');
 $('client').onchange=$('boost').onchange=$('replay').onchange=$('capesmod').onchange=()=>api('client',{client:$('client').checked,boost:$('boost').checked,replay:$('replay').checked,capes:$('capesmod').checked});
 $('shut').onchange=()=>{prefs.close=$('shut').checked;savePrefs()};
-$('quality').onchange=()=>{prefs.quality=$('quality').value;savePrefs();effects()};
 $('sadd').onclick=async()=>{const r=await api('server/add',{name:$('sname').value,address:$('saddr').value});if(!r.ok)alert(await r.text());else $('sname').value=$('saddr').value=''};
 $('login').onclick=()=>api('login',{clientID:$('cid').value});$('logout').onclick=()=>api('logout');
 $('account').onchange=()=>api('account/select',{account:$('account').value});$('folder').onclick=()=>api('folder',{profile:chosen});
@@ -338,11 +332,6 @@ $('find').onclick=find;let typing=0;$('q').oninput=()=>{clearTimeout(typing);typ
 $('pnew').onclick=async()=>{const r=await api('profile/new',{name:$('pname').value,kind:$('pkind').value,version:$('pver').value});if(!r.ok)alert(await r.text());else $('pname').value=''};
 $('pdel').onclick=()=>{if(confirm(t('Remove this profile? Its folder stays on your computer.')))api('profile/delete',{profile:chosen})};
 $('win').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-for(let i=0;i<14;i++){const b=document.createElement('i'),s=4+i*5%11;b.className='bubble';b.style.cssText=`left:${i*37%100}%;width:${s}px;height:${s}px;animation-duration:${7+i%6}s;animation-delay:-${i*1.3}s`;$('bubbles').append(b)}
-const sp=$('sparks'),pen=sp.getContext('2d'),dots=Array.from({length:35},()=>({x:Math.random(),y:Math.random(),s:2+Math.random()*3,v:.0002+Math.random()*.0005,p:Math.random()*6}));
-let sparked=0;function sparkle(now){if(level==='high'&&!away()&&now-sparked<90){requestAnimationFrame(sparkle);return}sparked=now;if(level!=='high'||away()){setTimeout(()=>requestAnimationFrame(sparkle),500);return}if(sp.width!==innerWidth||sp.height!==innerHeight){sp.width=innerWidth;sp.height=innerHeight}pen.clearRect(0,0,sp.width,sp.height);
-for(const d of dots){d.y-=d.v;if(d.y<0){d.y=1;d.x=Math.random()}pen.globalAlpha=.15+.25*(1+Math.sin(now/700+d.p))/2;pen.fillStyle='#e9c2f0';
-pen.fillRect((d.x+Math.sin(now/2000+d.p)*.01)*sp.width,d.y*sp.height,d.s,d.s)}requestAnimationFrame(sparkle)}requestAnimationFrame(sparkle);
 const SCALE=9;let look=null,capeImg=null,saved=[],turn=-25,tilt=-8;
 // box faces of the skin picture: [u, v] is the corner of a part, w h d its size
 function box(img,u,v,w,h,d,x,y,z,grow){const k=SCALE*(grow||1),faces=[[u+d,v+d,w,h,`translateZ(${d*k/2}px)`],[u+2*d+w,v+d,w,h,`rotateY(180deg) translateZ(${d*k/2}px)`],
