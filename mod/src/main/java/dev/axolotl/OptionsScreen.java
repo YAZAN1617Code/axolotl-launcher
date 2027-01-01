@@ -38,6 +38,16 @@ public class OptionsScreen extends Screen {
 				toggle("Break warning", "armor.warn", true);
 			}
 			case NAMETAG -> friends();
+			case SPRINT -> {
+				option(() -> "Show as: " + Toggle.SHOW[Toggle.show()],
+						() -> Settings.set("sprint.show", (Toggle.show() + 1) % Toggle.SHOW.length));
+				toggle("Toggle sprint", "sprint.sprint", true);
+				toggle("Toggle sneak", "sprint.sneak", false);
+			}
+			case EFFECTS -> option(() -> "Show as: " + (Settings.number("effects.mode", 0) == 1 ? "Countdown" : "Bars"),
+					() -> Settings.set("effects.mode", 1 - Settings.number("effects.mode", 0) % 2));
+			case CAPE -> option(() -> "Cape: " + Capes.NAMES[Capes.style()],
+					() -> Settings.set("cape.style", (Capes.style() + 1) % Capes.NAMES.length));
 			case ZOOM -> option(() -> "Zoom: " + Settings.number("zoom.power", 4) + "x",
 					() -> Settings.set("zoom.power", Settings.number("zoom.power", 4) >= 8 ? 2 : Settings.number("zoom.power", 4) * 2));
 			case LOWFIRE -> option(() -> "Lower by: " + Settings.number("lowfire.height", 2),
@@ -180,6 +190,13 @@ public class OptionsScreen extends Screen {
 		super.render(g, mouseX, mouseY, delta);
 		if (module == Module.NAMETAG) {
 			g.drawCenteredString(font, "Type a friend's name. Marked friends: " + Badge.list(), width / 2, friendsAt, 0xFFD1C9D3);
+		}
+		if (module == Module.CAPE) {
+			// how it looks from behind
+			Compat.push(g, width / 2f - 30, 80, 6);
+			Compat.region(g, Capes.texture(Capes.style()), 0, 0, 1, 1, 10, 16, 64, 32);
+			Compat.pop(g);
+			g.drawCenteredString(font, "Only you see it. Turn the card ON to wear it.", width / 2, 184, 0xFFD1C9D3);
 		}
 		g.drawCenteredString(font, module.title + (row == 0 ? " has no settings" : " settings"), width / 2, 16, 0xFFF0B4DC);
 	}
