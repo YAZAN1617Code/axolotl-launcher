@@ -31,7 +31,7 @@ func TestRealGame(t *testing.T) {
 	if os.Getenv("AX_REPLAY") != "" {
 		t.Log("AXOLOTL replay mods skipped:", addReplay(cfg.Profiles[0]))
 	}
-	t.Log("AXOLOTL capes mod skipped:", fitCapes(cfg.Profiles[0], true))
+	t.Log("AXOLOTL capes mod skipped:", fitCapes(cfg.Profiles[0], capesWorks(kind, version)))
 	os.Setenv("AXOLOTL_CHECK", "1")
 	// with other people's mods in, only our own hooks are judged
 	if true {

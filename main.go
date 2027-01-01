@@ -420,7 +420,11 @@ func main() {
 				var skipped []string
 				// other versions start without our client
 				client = client && hasClient(version)
-				capes = capes && strings.HasPrefix(version, "1.21")
+				kind := ""
+				if modded {
+					kind = p.Kind
+				}
+				capes = capes && capesWorks(kind, version)
 				// the player's own profiles get the client too, whatever their loader
 				if modded {
 					if err := fitClient(p.ID, p.Kind, version, client); err != nil {

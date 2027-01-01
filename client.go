@@ -133,6 +133,18 @@ func addReplay(p Profile) []string {
 // shows the capes people have put on minecraftcapes.net.
 const capesMod = "minecraftcapes"
 
+// capesWorks says where MinecraftCapes starts without breaking the game. Its
+// Forge builds before 1.21.10 crash it, and so does its NeoForge build for 1.21.
+func capesWorks(kind, version string) bool {
+	switch kind {
+	case "forge":
+		return version == "1.21.10" || version == "1.21.11"
+	case "neoforge":
+		return version != "1.21" && strings.HasPrefix(version, "1.21")
+	}
+	return version == "1.21" || strings.HasPrefix(version, "1.21.")
+}
+
 // fitCapes puts MinecraftCapes into a profile, or takes out the copy put there
 // here when it is not wanted. It names the mod when that one could not be added.
 func fitCapes(p Profile, want bool) []string {
