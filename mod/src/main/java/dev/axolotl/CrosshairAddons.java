@@ -104,13 +104,6 @@ public final class CrosshairAddons {
 		}
 	}
 
-	static void preview(GuiGraphics g, int x, int y) {
-		icon(g, TARGET, x, y, 1f);
-		icon(g, HIT, x, y, 1f);
-		icon(g, ELYTRA, x, y + 16, 1f);
-		icon(g, ROCKET, x, y + 27, 0.7f);
-	}
-
 	private static void icon(GuiGraphics g, int[][] pixels, int x, int y, float share) {
 		boolean blend = Settings.flag("crosshair.blend", true);
 		if (white == null) {

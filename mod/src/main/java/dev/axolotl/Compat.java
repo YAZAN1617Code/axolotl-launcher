@@ -4,6 +4,7 @@ package dev.axolotl;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 //#endif
+import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
@@ -87,6 +88,29 @@ public final class Compat {
 		//#endif
 		//#endif
 	}
+
+	/** A pixel of a picture in memory, as alpha, red, green, blue. */
+	public static int pixel(NativeImage image, int x, int y) {
+		//#if MC >= 12102
+		return image.getPixel(x, y);
+		//#else
+		return swapped(image.getPixelRGBA(x, y));
+		//#endif
+	}
+
+	public static void setPixel(NativeImage image, int x, int y, int argb) {
+		//#if MC >= 12102
+		image.setPixel(x, y, argb);
+		//#else
+		image.setPixelRGBA(x, y, swapped(argb));
+		//#endif
+	}
+
+	//#if MC < 12102
+	private static int swapped(int color) {
+		return color & 0xFF00FF00 | (color & 0xFF) << 16 | color >> 16 & 0xFF;
+	}
+	//#endif
 
 	public static void picture(GuiGraphics g, Identifier id, int x, int y, int w, int h) {
 		//#if MC >= 12106
