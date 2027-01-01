@@ -1,0 +1,36 @@
+    realgame_test.go:34: AXOLOTL capes mod skipped: []
+    realgame_test.go:57: com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+    realgame_test.go:57: Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+    realgame_test.go:57: 	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.config/VioletLauncher/libraries/net/minecraftforge/forge/1.21.7-57.0.3/forge-1.21.7-57.0.3-universal.jar:/home/runner/.config/VioletLauncher/libraries/net/minecraftforge/forge/1.21.7-57.0.3/forge-1.21.7-57.0
+    realgame_test.go:57: [20:17:23] [Download-1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+    realgame_test.go:57: com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+    realgame_test.go:57: [20:17:23] [Worker-Main-2/FATAL] [mixin/]: Mixin apply failed minecraftcapes.mixins.json:vanilla.MixinPlayerEarsModel -> net.minecraft.client.model.PlayerEarsModel: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException Invalid descriptor on minecraftcapes.mixins.json:vanilla.MixinPlayerEarsModel->@Injec
+    realgame_test.go:57: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException: Invalid descriptor on minecraftcapes.mixins.json:vanilla.MixinPlayerEarsModel->@Inject::minecraftcapes$createEars(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/client/model/geom/builders/MeshDefinition;Lnet/mi
+    realgame_test.go:57: 	at SECURE-BOOTSTRAP/org.spongepowered.mixin/org.spongepowered.asm.mixin.injection.struct.InjectionInfo.inject(InjectionInfo.java:508) ~[mixin-0.8.7.jar:0.8.7+Jenkins-b321.git-4053421aa10aaac6127d969028a29c94fe3054f6]
+    realgame_test.go:57: 	at SECURE-BOOTSTRAP/org.spongepowered.mixin/org.spongepowered.asm.mixin.transformer.MixinTargetContext.applyInjections(MixinTargetContext.java:1457) ~[mixin-0.8.7.jar:0.8.7+Jenkins-b321.git-4053421aa10aaac6127d969028a29c94fe3054f6]
+    realgame_test.go:57: 	at SECURE-BOOTSTRAP/org.spongepowered.mixin/org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.applyInjections(MixinApplicatorStandard.java:749) ~[mixin-0.8.7.jar:0.8.7+Jenkins-b321.git-4053421aa10aaac6127d969028a29c94fe3054f6]
+    realgame_test.go:57: net.minecraft.ReportedException: Rendering overlay
+    realgame_test.go:57: Caused by: org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+    realgame_test.go:57: Caused by: org.spongepowered.asm.mixin.throwables.MixinApplyError: Mixin [minecraftcapes.mixins.json:vanilla.MixinPlayerEarsModel] from phase [DEFAULT] in config [minecraftcapes.mixins.json] FAILED during APPLY
+    realgame_test.go:57: Caused by: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException: Invalid descriptor on minecraftcapes.mixins.json:vanilla.MixinPlayerEarsModel->@Inject::minecraftcapes$createEars(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/client/model/geom/builders/MeshDefinit
+    realgame_test.go:57: 	at SECURE-BOOTSTRAP/org.spongepowered.mixin/org.spongepowered.asm.mixin.injection.struct.InjectionInfo.inject(InjectionInfo.java:508) ~[mixin-0.8.7.jar:0.8.7+Jenkins-b321.git-4053421aa10aaac6127d969028a29c94fe3054f6]
+    realgame_test.go:57: 	at SECURE-BOOTSTRAP/org.spongepowered.mixin/org.spongepowered.asm.mixin.transformer.MixinTargetContext.applyInjections(MixinTargetContext.java:1457) ~[mixin-0.8.7.jar:0.8.7+Jenkins-b321.git-4053421aa10aaac6127d969028a29c94fe3054f6]
+    realgame_test.go:57: 	at SECURE-BOOTSTRAP/org.spongepowered.mixin/org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.applyInjections(MixinApplicatorStandard.java:749) ~[mixin-0.8.7.jar:0.8.7+Jenkins-b321.git-4053421aa10aaac6127d969028a29c94fe3054f6]
+    realgame_test.go:57: [20:17:25] [Render thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID f384800c-dfa3-4070-afc0-6b552690955f
+    realgame_test.go:57: Caused by: org.spongepowered.asm.mixin.throwables.MixinApplyError: Mixin [minecraftcapes.mixins.json:vanilla.MixinPlayerEarsModel] from phase [DEFAULT] in config [minecraftcapes.mixins.json] FAILED during APPLY
+    realgame_test.go:57: Caused by: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException: Invalid descriptor on minecraftcapes.mixins.json:vanilla.MixinPlayerEarsModel->@Inject::minecraftcapes$createEars(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/client/model/geom/builders/MeshDefinit
+    realgame_test.go:57: 	at SECURE-BOOTSTRAP/org.spongepowered.mixin/org.spongepowered.asm.mixin.injection.struct.InjectionInfo.inject(InjectionInfo.java:508) ~[mixin-0.8.7.jar:0.8.7+Jenkins-b321.git-4053421aa10aaac6127d969028a29c94fe3054f6]
+    realgame_test.go:57: 	at SECURE-BOOTSTRAP/org.spongepowered.mixin/org.spongepowered.asm.mixin.transformer.MixinTargetContext.applyInjections(MixinTargetContext.java:1457) ~[mixin-0.8.7.jar:0.8.7+Jenkins-b321.git-4053421aa10aaac6127d969028a29c94fe3054f6]
+    realgame_test.go:57: 	at SECURE-BOOTSTRAP/org.spongepowered.mixin/org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.applyInjections(MixinApplicatorStandard.java:749) ~[mixin-0.8.7.jar:0.8.7+Jenkins-b321.git-4053421aa10aaac6127d969028a29c94fe3054f6]
+    realgame_test.go:57: [20:17:25] [Render thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID f091c59a-5b0c-4918-a4a0-5bf21109baef
+    realgame_test.go:61: the game closed with an error. See last-game-log.txt
+    realgame_test.go:63: ft/world/waypoints/WaypointTransmitter$ChunkConnection.class
+    realgame_test.go:76:  in storage for java.io.tmpdir (MiB): available: 84432.55, total: 147718.61
+        [20:17:25] [Render thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID f091c59a-5b0c-4918-a4a0-5bf21109baef
+    realgame_test.go:77: the client did not pass in the real game
+--- FAIL: TestRealGame (43.00s)
+    realgame_test.go:77: the client did not pass in the real game
+--- FAIL: TestRealGame (43.00s)
+FAIL
+FAIL	violet	43.001s
+FAIL

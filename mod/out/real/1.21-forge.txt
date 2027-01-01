@@ -1,0 +1,23 @@
+    realgame_test.go:34: AXOLOTL capes mod skipped: []
+    realgame_test.go:57: com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+    realgame_test.go:57: Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+    realgame_test.go:57: 	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.config/VioletLauncher/libraries/net/minecraftforge/forge/1.21-51.0.33/forge-1.21-51.0.33-universal.jar:/home/runner/.config/VioletLauncher/libraries/net/minecraftforge/forge/1.21-51.0.33/forge-1.21-51.0.33-c
+    realgame_test.go:57: java.lang.IllegalStateException: Failed to open OpenAL device
+    realgame_test.go:57: [20:15:22] [Render thread/WARN] [mixin/]: Error loading class: com/llamalad7/mixinextras/injector/wrapoperation/Operation (java.lang.ClassNotFoundException: com.llamalad7.mixinextras.injector.wrapoperation.Operation)
+    realgame_test.go:57: net.minecraft.ReportedException: Rendering overlay
+    realgame_test.go:57: Caused by: org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+    realgame_test.go:57: Caused by: org.spongepowered.asm.mixin.throwables.ClassMetadataNotFoundException: com.llamalad7.mixinextras.injector.wrapoperation.Operation
+    realgame_test.go:57: [20:15:23] [Render thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID 0065c264-91f9-446b-93ef-d9e895ea1ce8
+    realgame_test.go:57: Caused by: org.spongepowered.asm.mixin.throwables.ClassMetadataNotFoundException: com.llamalad7.mixinextras.injector.wrapoperation.Operation
+    realgame_test.go:57: [20:15:23] [Render thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID e603431b-95be-4d63-9387-204a35a2fa0d
+    realgame_test.go:61: the game closed with an error. See last-game-log.txt
+    realgame_test.go:63: s/ProtoChunkTicks.class
+    realgame_test.go:76: ir (MiB): available: 84094.37, total: 147718.61
+        [20:15:23] [Render thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID e603431b-95be-4d63-9387-204a35a2fa0d
+    realgame_test.go:77: the client did not pass in the real game
+--- FAIL: TestRealGame (32.89s)
+    realgame_test.go:77: the client did not pass in the real game
+--- FAIL: TestRealGame (32.89s)
+FAIL
+FAIL	violet	32.894s
+FAIL

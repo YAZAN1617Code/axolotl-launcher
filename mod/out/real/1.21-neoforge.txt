@@ -1,0 +1,26 @@
+    realgame_test.go:34: AXOLOTL capes mod skipped: []
+    realgame_test.go:57: com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+    realgame_test.go:57: Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+    realgame_test.go:57: java.lang.IllegalArgumentException: Method public static void net.minecraftcapes.neoforge.events.RegisterKeyEvent.registerKeyBinding(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent) has @SubscribeEvent annotation, but takes an argument that is not valid for this busclass net.neoforged.neoforge.client.event.Regi
+    realgame_test.go:57: Caused by: java.lang.IllegalArgumentException: IModBusEvent events are not allowed on the common NeoForge bus! Use a mod bus instead.
+    realgame_test.go:57: [20:15:41] [Render thread/FATAL] [ne.ne.fm.ModLoader/LOADING]: Failed to wait for future Mod Construction, 1 errors found
+    realgame_test.go:57: com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+    realgame_test.go:57: Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+    realgame_test.go:57: 	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.config/VioletLauncher/libraries/org/apache/commons/commons-lang3/3.13.0/commons-lang3-3.13.0.jar:/home/runner/.config/VioletLauncher/libraries/org/ow2/asm/asm-tree/9.5/asm-tree-9.5.jar:/home/runner/.config/V
+    realgame_test.go:57: java.lang.IllegalStateException: Failed to open OpenAL device
+    realgame_test.go:57: [20:15:46] [Render thread/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID a70d09f9-f1da-49a2-ab07-f392feed07f1
+    realgame_test.go:57: [20:15:46] [Render thread/FATAL] [ne.ne.ne.cl.lo.ClientModLoader/]: Crash report saved to /home/runner/.config/VioletLauncher/profiles/check/crash-reports/crash-2027-01-01_20.15.46-fml.txt
+    realgame_test.go:57: [20:15:46] [Render thread/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 54492692-23ae-4af4-9e8b-f4421fbe4692
+    realgame_test.go:57: java.lang.Exception: Mod Loading has failed
+    realgame_test.go:57: 	Caused by 0: java.lang.IllegalArgumentException: Method public static void net.minecraftcapes.neoforge.events.RegisterKeyEvent.registerKeyBinding(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent) has @SubscribeEvent annotation, but takes an argument that is not valid for this busclass net.neoforged.neoforge.cli
+    realgame_test.go:57: 	Exception message: java.lang.IllegalArgumentException: IModBusEvent events are not allowed on the common NeoForge bus! Use a mod bus instead.
+    realgame_test.go:57: 	NeoForge: 21.0.167AXOLOTL SHOT
+    realgame_test.go:57: AXOLOTL SHOT
+    realgame_test.go:57: AXOLOTL SHOT
+    realgame_test.go:57: AXOLOTL CHECK PASSED
+--- PASS: TestRealGame (64.03s)
+    realgame_test.go:57: AXOLOTL SHOT
+    realgame_test.go:57: AXOLOTL CHECK PASSED
+--- PASS: TestRealGame (64.03s)
+PASS
+ok  	violet	64.040s
