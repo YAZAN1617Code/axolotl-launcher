@@ -5,6 +5,8 @@ import java.util.Locale;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.lwjgl.glfw.GLFW;
 
@@ -14,7 +16,7 @@ public final class Hud {
 	public static final String[] COLOR_NAMES = {"White", "Pink", "Purple", "Aqua", "Green", "Yellow", "Red"};
 	private static final ArrayDeque<Long> LEFT = new ArrayDeque<>();
 	private static final ArrayDeque<Long> RIGHT = new ArrayDeque<>();
-	private static boolean leftWas, rightWas, shiftWas, sprinting;
+	private static boolean leftWas, rightWas, shiftWas;
 	private static int leftCps, rightCps;
 
 	private Hud() {
@@ -55,13 +57,7 @@ public final class Hud {
 		}
 		shiftWas = shift;
 
-		if (Module.SPRINT.on() && mc.screen == null && mc.options.keyUp.isDown()) {
-			mc.options.keySprint.setDown(true);
-			sprinting = true;
-		} else if (sprinting) {
-			mc.options.keySprint.setDown(false);
-			sprinting = false;
-		}
+		Toggle.update(mc);
 
 		long now = System.currentTimeMillis();
 		boolean left = mouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
@@ -77,6 +73,7 @@ public final class Hud {
 			return;
 		}
 		draw(g);
+		Effects.draw(g);
 		Extras.food(g);
 		CrosshairAddons.draw(g);
 		Extras.shieldBar(g);
@@ -108,6 +105,26 @@ public final class Hud {
 				continue;
 			}
 			String text = text(mc, m);
+			if (m == Module.SPRINT) {
+				if (text == null) {
+					continue;
+				}
+				if (!(mc.screen instanceof MoveScreen) && Toggle.show() == 2) {
+					// small, just under the crosshair
+					Compat.push(g, g.guiWidth() / 2f, g.guiHeight() / 2f + 10, 0.75f);
+					g.drawCenteredString(mc.font, text, 0, 0, color(m));
+					Compat.pop(g);
+					continue;
+				}
+				if (Toggle.show() == 1) {
+					Item icon = text.startsWith("[Sneak") ? Items.LEATHER_BOOTS : text.startsWith("[Flying") ? Items.ELYTRA : Items.FEATHER;
+					if (Settings.flag(m.id + ".background", true)) {
+						g.fill(x, y, x + 18, y + 18, 0x80000000);
+					}
+					Compat.item(g, new ItemStack(icon), x + 1, y + 1, 1);
+					continue;
+				}
+			}
 			if (m == Module.SHIELD && !(mc.screen instanceof MoveScreen)
 					&& (Shield.state() == null || !Settings.flag("shield.status", true))) {
 				continue;
@@ -129,11 +146,14 @@ public final class Hud {
 	}
 
 	public static int width(Module m) {
-		return m == Module.KEYS ? 64 : m == Module.ARMOR ? Extras.armorWidth() : Minecraft.getInstance().font.width(text(Minecraft.getInstance(), m)) + 6;
+		if (m == Module.SPRINT && Toggle.show() == 1) {
+			return 18;
+		}
+		return m == Module.KEYS ? 64 : m == Module.ARMOR ? Extras.armorWidth() : Minecraft.getInstance().font.width(String.valueOf(text(Minecraft.getInstance(), m))) + 6;
 	}
 
 	public static int height(Module m) {
-		return m == Module.KEYS ? 86 : m == Module.ARMOR ? 22 : 13;
+		return m == Module.KEYS ? 86 : m == Module.ARMOR ? 22 : m == Module.SPRINT && Toggle.show() == 1 ? 18 : 13;
 	}
 
 	// what the server measured for this player, or -1 when not connected
@@ -154,7 +174,7 @@ public final class Hud {
 			return "CPS " + leftCps + " | " + rightCps;
 		}
 		if (m == Module.SPRINT) {
-			return "[Sprinting (Toggled)]";
+			return Toggle.state(mc);
 		}
 		if (m == Module.TOTEM) {
 			return "Totems " + Extras.count(Items.TOTEM_OF_UNDYING);

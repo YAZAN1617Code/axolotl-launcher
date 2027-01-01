@@ -58,6 +58,12 @@ public class MinecraftMixin {
 			mc.setScreen(new MoveScreen());
 		} else if (axolotl$ticks == 285) {
 			Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), message -> System.out.println("AXOLOTL SHOT"));
+		} else if (axolotl$ticks == 290) {
+			// every cape is painted once, so a mistake in one shows here
+			for (int i = 0; i < dev.axolotl.Capes.NAMES.length; i++) {
+				System.out.println("AXOLOTL CAPE " + dev.axolotl.Capes.texture(i));
+			}
+			mc.setScreen(new dev.axolotl.OptionsScreen(dev.axolotl.Module.CAPE));
 		} else if (axolotl$ticks == 300) {
 			System.out.println("AXOLOTL CHECK PASSED");
 			mc.stop();
