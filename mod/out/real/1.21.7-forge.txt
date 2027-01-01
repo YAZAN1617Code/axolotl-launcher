@@ -1,0 +1,26 @@
+    realgame_test.go:55: com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+    realgame_test.go:55: Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+    realgame_test.go:55: 	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.config/VioletLauncher/libraries/net/minecraftforge/forge/1.21.7-57.0.3/forge-1.21.7-57.0.3-universal.jar:/home/runner/.config/VioletLauncher/libraries/net/minecraftforge/forge/1.21.7-57.0.3/forge-1.21.7-57.0
+    realgame_test.go:55: [15:04:41] [Download-1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+    realgame_test.go:55: com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+    realgame_test.go:55: java.lang.IllegalStateException: Failed to open OpenAL device
+    realgame_test.go:55: [15:04:45] [IO-Worker-1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+    realgame_test.go:55: com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+    realgame_test.go:55: AXOLOTL BLUR 0 true
+    realgame_test.go:55: AXOLOTL BLUR 1 true
+    realgame_test.go:55: AXOLOTL BLUR 2 true
+    realgame_test.go:55: AXOLOTL SHOT
+    realgame_test.go:55: AXOLOTL SHOT
+    realgame_test.go:55: AXOLOTL SHOT
+    realgame_test.go:55: AXOLOTL CAPE axolotl:cape_0
+    realgame_test.go:55: AXOLOTL CAPE axolotl:cape_1
+    realgame_test.go:55: AXOLOTL CAPE axolotl:cape_2
+    realgame_test.go:55: AXOLOTL CAPE axolotl:cape_3
+    realgame_test.go:55: AXOLOTL CAPE axolotl:cape_4
+    realgame_test.go:55: AXOLOTL CHECK PASSED
+--- PASS: TestRealGame (85.48s)
+    realgame_test.go:55: AXOLOTL CAPE axolotl:cape_4
+    realgame_test.go:55: AXOLOTL CHECK PASSED
+--- PASS: TestRealGame (85.48s)
+PASS
+ok  	violet	85.483s

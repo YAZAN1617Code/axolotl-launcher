@@ -1,0 +1,23 @@
+    realgame_test.go:55: com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+    realgame_test.go:55: Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+    realgame_test.go:55: com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+    realgame_test.go:55: Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+    realgame_test.go:55: 	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.config/VioletLauncher/libraries/net/neoforged/fancymodloader/earlydisplay/6.0.18/earlydisplay-6.0.18.jar:/home/runner/.config/VioletLauncher/libraries/net/neoforged/fancymodloader/loader/6.0.18/loader-6.0.18
+    realgame_test.go:55: java.lang.IllegalStateException: Failed to open OpenAL device
+    realgame_test.go:55: [15:05:06] [IO-Worker-1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+    realgame_test.go:55: com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+    realgame_test.go:55: AXOLOTL SHOT
+    realgame_test.go:55: AXOLOTL SHOT
+    realgame_test.go:55: AXOLOTL SHOT
+    realgame_test.go:55: AXOLOTL CAPE axolotl:cape_0
+    realgame_test.go:55: AXOLOTL CAPE axolotl:cape_1
+    realgame_test.go:55: AXOLOTL CAPE axolotl:cape_2
+    realgame_test.go:55: AXOLOTL CAPE axolotl:cape_3
+    realgame_test.go:55: AXOLOTL CAPE axolotl:cape_4
+    realgame_test.go:55: AXOLOTL CHECK PASSED
+--- PASS: TestRealGame (55.03s)
+    realgame_test.go:55: AXOLOTL CAPE axolotl:cape_4
+    realgame_test.go:55: AXOLOTL CHECK PASSED
+--- PASS: TestRealGame (55.03s)
+PASS
+ok  	violet	55.033s
