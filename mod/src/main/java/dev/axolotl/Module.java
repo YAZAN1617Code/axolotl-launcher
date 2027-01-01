@@ -42,8 +42,23 @@ public enum Module {
 		this.startY = y;
 	}
 
+	private static final boolean REAL_APPLESKIN = present("squeek.appleskin.AppleSkin");
+
+	private static boolean present(String name) {
+		try {
+			Class.forName(name, false, Module.class.getClassLoader());
+			return true;
+		} catch (ClassNotFoundException | LinkageError e) {
+			return false;
+		}
+	}
+
 	/** Whether this game version has what the module needs. */
 	public boolean here() {
+		// the real AppleSkin mod does this job when it is in
+		if (this == APPLE && REAL_APPLESKIN) {
+			return false;
+		}
 		//#if MC < 12106
 		return this != BLUR;
 		//#else
