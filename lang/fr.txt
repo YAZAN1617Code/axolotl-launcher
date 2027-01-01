@@ -90,3 +90,7 @@ Mon skin actuel
 Fermer le launcher pendant le jeu
 Mise à jour installée. Rouvrez le launcher.
 Ajouter Flashback (télécharge Flashback et Essential)
+Se connecter avec Microsoft
+Connectez-vous pour jouer avec votre compte, vos skins et vos serveurs.
+Continuer sans compte
+Ajouter MinecraftCapes (capes de minecraftcapes.net)

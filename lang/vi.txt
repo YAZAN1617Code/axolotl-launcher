@@ -90,3 +90,7 @@ Skin hiện tại của tôi
 Đóng trình khởi chạy khi đang chơi
 Đã cài bản cập nhật. Hãy mở lại launcher.
 Thêm Flashback (tải Flashback và Essential)
+Đăng nhập bằng Microsoft
+Đăng nhập để chơi với tài khoản, skin và máy chủ của bạn.
+Tiếp tục không cần tài khoản
+Thêm MinecraftCapes (áo choàng từ minecraftcapes.net)

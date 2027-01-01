@@ -90,3 +90,7 @@ Mi aspecto actual
 Cerrar el launcher mientras juegas
 Actualización instalada. Abre el launcher de nuevo.
 Añadir Flashback (descarga Flashback y Essential)
+Iniciar sesión con Microsoft
+Inicia sesión para jugar con tu cuenta, skins y servidores.
+Continuar sin cuenta
+Añadir MinecraftCapes (capas de minecraftcapes.net)

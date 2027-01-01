@@ -90,3 +90,7 @@ Minecraft 运行中
 游戏时关闭启动器
 更新已安装。请重新打开启动器。
 添加 Flashback 回放（下载 Flashback 和 Essential）
+使用 Microsoft 登录
+登录后即可使用你的账号、皮肤和服务器游玩。
+不登录继续
+添加 MinecraftCapes（来自 minecraftcapes.net 的披风）

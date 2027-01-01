@@ -90,3 +90,7 @@ La mia skin attuale
 Chiudi il launcher mentre giochi
 Aggiornamento installato. Riapri il launcher.
 Aggiungi Flashback (scarica Flashback ed Essential)
+Accedi con Microsoft
+Accedi per giocare con il tuo account, le tue skin e i tuoi server.
+Continua senza account
+Aggiungi MinecraftCapes (mantelli da minecraftcapes.net)

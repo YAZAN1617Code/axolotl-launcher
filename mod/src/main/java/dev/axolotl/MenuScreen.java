@@ -32,7 +32,7 @@ public class MenuScreen extends Screen {
 		return switch (m) {
 			case FPS, CPS, COORDS, KEYS, ARMOR, PING, APPLE, EFFECTS -> 1;
 			case SHIELD, TOTEM, HOTBAR, CROSSHAIR, SPRINT, NAMETAG -> 2;
-			case ZOOM, HURTCAM, LOWFIRE, CLEAN, VIEW, NODEATH, BACTRO, BLUR, CAPE -> 3;
+			case ZOOM, HURTCAM, LOWFIRE, CLEAN, VIEW, NODEATH, BACTRO, BLUR -> 3;
 			case BOOST -> 4;
 		};
 	}
@@ -202,7 +202,6 @@ public class MenuScreen extends Screen {
 			case BLUR -> Items.ENDER_PEARL;
 			case PING -> Items.REPEATER;
 			case EFFECTS -> Items.POTION;
-			case CAPE -> Items.ELYTRA;
 		};
 	}
 

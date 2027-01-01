@@ -73,7 +73,7 @@ func managedProfile(client, boost bool) (name string, mods []string) {
 
 // violetClient finds or makes the launcher's own profile for a version and
 // fills it with the client and boost mods.
-func violetClient(version string, client, boost, replay bool) (string, []string, error) {
+func violetClient(version string, client, boost, replay, capes bool) (string, []string, error) {
 	name, mods := managedProfile(client, boost)
 	if replay {
 		name += " + Replay"
@@ -110,6 +110,7 @@ func violetClient(version string, client, boost, replay bool) (string, []string,
 	if replay {
 		skipped = append(skipped, addReplay(p)...)
 	}
+	skipped = append(skipped, fitCapes(p, capes)...)
 	return p.ID, skipped, nil
 }
 
@@ -124,6 +125,23 @@ func addReplay(p Profile) []string {
 		if err := addClientMod(p, name); err != nil {
 			return replayMods[i:]
 		}
+	}
+	return nil
+}
+
+// capesMod is MinecraftCapes, someone else's mod, downloaded from Modrinth. It
+// shows the capes people have put on minecraftcapes.net.
+const capesMod = "minecraftcapes"
+
+// fitCapes puts MinecraftCapes into a profile, or takes out the copy put there
+// here when it is not wanted. It names the mod when that one could not be added.
+func fitCapes(p Profile, want bool) []string {
+	if want {
+		if err := addClientMod(p, capesMod); err != nil {
+			return []string{capesMod}
+		}
+	} else if file := installed(gameDir(p.ID))[capesMod]; file != "" {
+		removeFile("mod", p.ID, file)
 	}
 	return nil
 }

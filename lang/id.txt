@@ -90,3 +90,7 @@ Skin saya saat ini
 Tutup launcher saat bermain
 Pembaruan terpasang. Buka lagi launcher.
 Tambah replay Flashback (mengunduh Flashback dan Essential)
+Masuk dengan Microsoft
+Masuk untuk bermain dengan akun, skin, dan server Anda.
+Lanjut tanpa akun
+Tambahkan MinecraftCapes (jubah dari minecraftcapes.net)

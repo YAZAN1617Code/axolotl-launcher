@@ -49,6 +49,7 @@ type Config struct {
 	Boost             bool
 	// add Flashback and what goes with it
 	Replay     bool
+	NoCapes    bool // MinecraftCapes is added unless the player turns it off
 	RAM        int
 	Fullscreen bool
 }
@@ -284,6 +285,7 @@ func main() {
 			Client                                                                                  bool
 			Boost                                                                                   bool
 			Replay                                                                                  bool
+			Capes                                                                                   bool
 
 			Version, ClientID string
 			RAM               int
@@ -303,7 +305,7 @@ func main() {
 			playBedrock()
 		case "/api/client":
 			mu.Lock()
-			cfg.Client, cfg.Boost, cfg.Replay = in.Client, in.Boost, in.Replay
+			cfg.Client, cfg.Boost, cfg.Replay, cfg.NoCapes = in.Client, in.Boost, in.Replay, !in.Capes
 			mu.Unlock()
 			save()
 		case "/api/server/add":
@@ -412,21 +414,26 @@ func main() {
 			}
 			version, server, id := in.Version, in.Server, p.ID
 			mu.Lock()
-			client, boost, replay := cfg.Client, cfg.Boost, cfg.Replay
+			client, boost, replay, capes := cfg.Client, cfg.Boost, cfg.Replay, !cfg.NoCapes
 			mu.Unlock()
 			job(func() error {
 				var skipped []string
 				// other versions start without our client
 				client = client && hasClient(version)
+				capes = capes && strings.HasPrefix(version, "1.21")
 				// the player's own profiles get the client too, whatever their loader
 				if modded {
 					if err := fitClient(p.ID, p.Kind, version, client); err != nil {
 						return err
 					}
+					skipped = fitCapes(p, capes)
 				}
-				if !modded && (client || boost || replay) {
-					var err error
-					if id, skipped, err = violetClient(version, client, boost, replay); err != nil {
+				if !modded && (client || boost || replay || capes) {
+					made, missed, err := violetClient(version, client, boost, replay, capes)
+					switch {
+					case err == nil:
+						id, skipped = made, missed
+					case client || boost || replay:
 						return err
 					}
 				}
@@ -463,7 +470,7 @@ func main() {
 		if updated && !busy && shown == "Ready" {
 			shown = "Update installed. Open the launcher again."
 		}
-		json.NewEncoder(w).Encode(map[string]any{"build": build, "servers": cfg.Servers, "client": cfg.Client, "boost": cfg.Boost, "replay": cfg.Replay, "prefs": cfg.Prefs, "profiles": cfg.Profiles, "profile": cfg.Profile, "status": shown, "progress": progress, "busy": busy,
+		json.NewEncoder(w).Encode(map[string]any{"build": build, "servers": cfg.Servers, "client": cfg.Client, "boost": cfg.Boost, "replay": cfg.Replay, "capes": !cfg.NoCapes, "prefs": cfg.Prefs, "profiles": cfg.Profiles, "profile": cfg.Profile, "status": shown, "progress": progress, "busy": busy,
 			"needID": builtinClientID == "" && cfg.ClientID == "", "name": name, "accounts": accounts, "account": cfg.Account, "version": cfg.Version, "ram": cfg.RAM, "fullscreen": cfg.Fullscreen})
 	}
 
