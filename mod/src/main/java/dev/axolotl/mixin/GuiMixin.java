@@ -13,6 +13,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class GuiMixin {
 	@Inject(method = "render", at = @At("TAIL"))
 	private void axolotl$hud(GuiGraphics graphics, DeltaTracker delta, CallbackInfo info) {
-		Hud.render(graphics);
+		Hud.render(graphics, delta.getGameTimeDeltaPartialTick(true));
 	}
 }

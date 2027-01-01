@@ -38,6 +38,14 @@ public class OptionsScreen extends Screen {
 				toggle("Break warning", "armor.warn", true);
 			}
 			case NAMETAG -> friends();
+			case HITBOX -> {
+				option(() -> "Color: " + Hud.COLOR_NAMES[Math.floorMod(Settings.number("hitbox.color", 0), Hud.COLORS.length)],
+						() -> Settings.set("hitbox.color", (Settings.number("hitbox.color", 0) + 1) % Hud.COLORS.length));
+				toggle("Change color on aim", "hitbox.aim", true);
+				option(() -> "Aim color: " + Hud.COLOR_NAMES[Math.floorMod(Settings.number("hitbox.aimcolor", 6), Hud.COLORS.length)],
+						() -> Settings.set("hitbox.aimcolor", (Settings.number("hitbox.aimcolor", 6) + 1) % Hud.COLORS.length));
+				toggle("Items and arrows too", "hitbox.all", false);
+			}
 			case SPRINT -> {
 				option(() -> "Show as: " + Toggle.SHOW[Toggle.show()],
 						() -> Settings.set("sprint.show", (Toggle.show() + 1) % Toggle.SHOW.length));

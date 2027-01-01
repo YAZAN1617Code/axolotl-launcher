@@ -58,7 +58,7 @@ html[data-away] :is(#swim,.bubble){animation-play-state:paused}
 body.low :is(#swim,#bubbles,#sparks){display:none}
 body.medium :is(#sparks,#bubbles,#swim),body.low :is(#sparks,#bubbles,#swim),.bit:is(body.medium .bit,body.low .bit){display:none}
 body.medium :is(.title,#play,nav button.on){animation:none!important}
-body.low *{animation:none!important;transition:none!important;text-shadow:none!important;filter:none!important}body.low :not(button){box-shadow:none!important}
+body.low *{animation:none!important;transition:none!important;text-shadow:none!important;filter:none!important}body.low :not(#play,#signgo,#login){box-shadow:none!important}
 body.low{background:#171218}
 .card.wardrobe{flex-direction:row;overflow:hidden}.stage{width:240px;display:flex;flex-direction:column;align-items:center;gap:8px}
 #tag{background:#0006;border-radius:8px;padding:2px 14px}
@@ -71,7 +71,7 @@ body.low{background:#171218}
 .tile canvas{width:64px;height:128px}
 #signin{position:fixed;inset:0;z-index:14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;color:#eee;background:linear-gradient(#262628,#0b0b0c)}
 #signin img{width:96px;height:96px;image-rendering:pixelated}#signin h2{margin:0;font-size:30px}#signin p{margin:0;color:#aaa;max-width:420px}
-#signin .big{font-size:24px}#signmsg{min-height:1.4em}
+#signin .big{font-size:24px}#signin #skip{background:#333336;color:#ddd}#signmsg{min-height:1.4em}
 #welcome{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;background:#000c}
 #welcome .card{flex:0 1 460px;max-height:90vh;text-align:center;gap:16px}#welcome h2{margin:0;font-size:32px}#welcome label{text-align:start}
 body{padding-inline-start:86px;transition:padding .4s cubic-bezier(.22,1,.36,1)}body:has(nav.open){padding-inline-start:240px}body.low{transition:none}
@@ -82,10 +82,10 @@ nav>:not(#burger){opacity:0;visibility:hidden;translate:0 -10px;transition:opaci
 nav.open>:not(#burger){opacity:1;visibility:visible;translate:0 0;transition:opacity .35s .1s,translate .35s .1s,transform .15s,background .2s}
 #burger{padding:0;width:44px;height:44px;background:none;justify-content:center}#burger img{width:44px;height:44px;transition:rotate .4s cubic-bezier(.22,1,.36,1)}
 nav.open #burger img{rotate:360deg}#gear{margin-top:auto}
-/* every button: a flat purple block with a light rim and a darker foot */
-button:not(#burger):not(.tile){background:#b55ec8;border-radius:7px;padding-bottom:13px;text-shadow:0 2px #601f6b;box-shadow:inset 0 2px #cc7ddd,inset 2px 0 #cc7ddd,inset -2px 0 #cc7ddd,inset 0 -7px #a13db7}
-button:not(#burger):not(.tile):hover:enabled{background:#c06bd3}button:not(#burger):not(.tile):active:enabled{transform:translateY(2px);padding-bottom:11px;box-shadow:inset 0 2px #cc7ddd,inset 2px 0 #cc7ddd,inset -2px 0 #cc7ddd,inset 0 -4px #a13db7}
-button.on:not(#burger):not(.tile){background:#d48ae4;outline:2px solid #fff;outline-offset:-2px}
+/* play and the Microsoft sign-in: a flat purple block with a light rim and a darker foot */
+#play,#play:enabled,#signgo,#login{background:#b55ec8;border-radius:7px;padding-bottom:13px;text-shadow:0 2px #601f6b;box-shadow:inset 0 2px #cc7ddd,inset 2px 0 #cc7ddd,inset -2px 0 #cc7ddd,inset 0 -7px #a13db7}
+#play:hover:enabled,#signgo:hover:enabled,#login:hover:enabled{background:#c06bd3}
+#play:active:enabled,#signgo:active:enabled,#login:active:enabled{padding-bottom:11px;box-shadow:inset 0 2px #cc7ddd,inset 2px 0 #cc7ddd,inset -2px 0 #cc7ddd,inset 0 -4px #a13db7}
 body.low nav{transition:none}
 #pano{position:absolute;inset:0;width:100%;height:100%}
 .tile{min-width:0;overflow:hidden;padding:6px}.tile canvas{width:60px;height:120px;flex-shrink:0}.tile span{flex-shrink:0;line-height:1.6;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}

@@ -69,7 +69,8 @@ jobs:
           [ $kind = fabric -o $kind = quilt ] && jar=built/client.jar
           [ $kind = fabric ] && kind=
           [ ${{ matrix.kind }} = fabric ] && export AX_SHOT=$PWD/real/${{ matrix.mc }}.png
-          [ ${{ matrix.kind }} = fabric ] && [ ${{ matrix.mc }} = 1.21.11 -o ${{ matrix.mc }} = 1.21.4 -o ${{ matrix.mc }} = 1.21.1 ] && export AX_REPLAY=1
+          [ ${{ matrix.kind }} = fabric ] && [ ${{ matrix.mc }} = 1.21.4 -o ${{ matrix.mc }} = 1.21.1 ] && export AX_REPLAY=1
+          [ ${{ matrix.kind }} = fabric ] && [ ${{ matrix.mc }} = 1.21.11 ] && export AXOLOTL_WORLD=1
           AX_VERSION=${{ matrix.mc }} AX_KIND=$kind AX_JAVA=$(which java) AX_CLIENT=$PWD/$jar \
             timeout 900 xvfb-run -a go test -run TestRealGame -v -timeout 14m . > real/all.txt 2>&1
           grep -E "AXOLOTL|replay mods|^--- |apply failed|Caused by|Injection|Exception|FATAL|realgame_test|rror" real/all.txt | cut -c1-350 | head -40 > real/${{ matrix.mc }}-${{ matrix.kind }}.txt

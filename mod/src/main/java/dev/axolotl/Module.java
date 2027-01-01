@@ -10,6 +10,7 @@ public enum Module {
 	KEYS("keys", "Keystrokes", "Keys and mouse on screen", true, 4, 56),
 	SHIELD("shield", "Shield", "Fix Shield, height, state", true, 4, 146),
 	ZOOM("zoom", "Zoom", "Hold C to zoom", true, -1, -1),
+	HITBOX("hitbox", "Hitbox", "Boxes around players and mobs", false, -1, -1),
 	SPRINT("sprint", "Toggle", "Toggle sprint and sneak, shown on screen", true, 4, 192),
 	EFFECTS("effects", "Effect Bars", "Time left on your potion effects", true, -1, -1),
 	BOOST("boost", "FPS Booster", "Turns off heavy effects", false, -1, -1),
