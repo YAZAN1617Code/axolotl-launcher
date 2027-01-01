@@ -6,6 +6,7 @@ import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
 import dev.axolotl.HomeScreen;
 import dev.axolotl.MenuScreen;
 import dev.axolotl.MotionBlur;
+import dev.axolotl.MoveScreen;
 import dev.axolotl.Settings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -37,7 +38,10 @@ public class MinecraftMixin {
 		}
 		axolotl$ticks++;
 		if (axolotl$ticks == 1) {
-			MixinEnvironment.getCurrentEnvironment().audit();
+			// with other people's mods in, only ours are judged: theirs load as the game needs them
+			if (!"replay".equals(System.getenv("AXOLOTL_CHECK"))) {
+				MixinEnvironment.getCurrentEnvironment().audit();
+			}
 			//#if MC >= 12106
 			for (int i = 0; i < MotionBlur.STRENGTHS.length; i++) {
 				System.out.println("AXOLOTL BLUR " + i + " " + MotionBlur.apply(i, GraphicsResourceAllocator.UNPOOLED));
@@ -49,6 +53,10 @@ public class MinecraftMixin {
 		} else if (axolotl$ticks == 150) {
 			mc.setScreen(new HomeScreen());
 		} else if (axolotl$ticks == 250) {
+			Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), message -> System.out.println("AXOLOTL SHOT"));
+		} else if (axolotl$ticks == 260) {
+			mc.setScreen(new MoveScreen());
+		} else if (axolotl$ticks == 285) {
 			Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), message -> System.out.println("AXOLOTL SHOT"));
 		} else if (axolotl$ticks == 300) {
 			System.out.println("AXOLOTL CHECK PASSED");

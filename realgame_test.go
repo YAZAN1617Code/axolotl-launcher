@@ -32,6 +32,9 @@ func TestRealGame(t *testing.T) {
 		t.Log("AXOLOTL replay mods skipped:", addReplay(cfg.Profiles[0]))
 	}
 	os.Setenv("AXOLOTL_CHECK", "1")
+	if os.Getenv("AX_REPLAY") != "" {
+		os.Setenv("AXOLOTL_CHECK", "replay")
+	}
 	// a loader that stops at an error window would wait forever: show what it said
 	stuck := time.AfterFunc(6*time.Minute, func() {
 		log, _ := os.ReadFile(filepath.Join(root(), "last-game-log.txt"))
@@ -58,11 +61,13 @@ func TestRealGame(t *testing.T) {
 			t.Log(string(b[max(0, len(b)-1500):]))
 		}
 	}
-	// the last picture the client took is of its main menu
+	// the last two pictures the client took: its main menu, then the HUD being arranged
 	if to := os.Getenv("AX_SHOT"); to != "" {
-		if shots, _ := filepath.Glob(filepath.Join(dir, "screenshots", "*.png")); len(shots) > 0 {
-			b, _ := os.ReadFile(shots[len(shots)-1])
-			os.WriteFile(to, b, 0o644)
+		if shots, _ := filepath.Glob(filepath.Join(dir, "screenshots", "*.png")); len(shots) > 1 {
+			for i, name := range []string{to, strings.TrimSuffix(to, ".png") + "-hud.png"} {
+				b, _ := os.ReadFile(shots[len(shots)-2+i])
+				os.WriteFile(name, b, 0o644)
+			}
 		}
 	}
 	if !strings.Contains(string(log), "AXOLOTL CHECK PASSED") {
