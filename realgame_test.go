@@ -28,6 +28,9 @@ func TestRealGame(t *testing.T) {
 	os.MkdirAll(filepath.Join(dir, "mods"), 0o755)
 	os.WriteFile(filepath.Join(dir, "mods", "axolotl-client.jar"), jar, 0o644)
 	os.WriteFile(filepath.Join(dir, "options.txt"), []byte("onboardAccessibility:false\n"), 0o644)
+	if os.Getenv("AX_REPLAY") != "" {
+		t.Log("AXOLOTL replay mods skipped:", addReplay(cfg.Profiles[0]))
+	}
 	os.Setenv("AXOLOTL_CHECK", "1")
 	// a loader that stops at an error window would wait forever: show what it said
 	stuck := time.AfterFunc(6*time.Minute, func() {

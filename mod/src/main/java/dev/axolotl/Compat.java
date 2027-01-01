@@ -74,6 +74,20 @@ public final class Compat {
 		//#endif
 	}
 
+	/** The part of a picture at (u, v) that is w wide and h high, at its own size. */
+	public static void region(GuiGraphics g, Identifier id, int x, int y, int u, int v, int w, int h, int fullWidth, int fullHeight) {
+		//#if MC >= 12106
+		g.blit(RenderPipelines.GUI_TEXTURED, id, x, y, u, v, w, h, fullWidth, fullHeight);
+		//#else
+		//#if MC >= 12102
+		g.blit(RenderType::guiTextured, id, x, y, u, v, w, h, fullWidth, fullHeight);
+		//#else
+		RenderSystem.enableBlend();
+		g.blit(id, x, y, u, v, w, h, fullWidth, fullHeight);
+		//#endif
+		//#endif
+	}
+
 	public static void picture(GuiGraphics g, Identifier id, int x, int y, int w, int h) {
 		//#if MC >= 12106
 		g.blit(RenderPipelines.GUI_TEXTURED, id, x, y, 0, 0, w, h, w, h);

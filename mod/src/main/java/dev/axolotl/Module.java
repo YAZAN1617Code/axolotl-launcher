@@ -10,7 +10,7 @@ public enum Module {
 	KEYS("keys", "Keystrokes", "Keys and mouse on screen", true, 4, 56),
 	SHIELD("shield", "Shield", "Fix Shield, height, state", true, 4, 146),
 	ZOOM("zoom", "Zoom", "Hold C to zoom", true, -1, -1),
-	SPRINT("sprint", "Toggle Sprint", "Sprint without holding", false, -1, -1),
+	SPRINT("sprint", "Toggle Sprint", "Sprint without holding, with text", false, 4, 192),
 	BOOST("boost", "FPS Booster", "Turns off heavy effects", false, -1, -1),
 	HURTCAM("hurtcam", "No Hurtcam", "No camera shake when hit", true, -1, -1),
 	LOWFIRE("lowfire", "Low Fire", "Smaller flames on screen", true, -1, -1),
@@ -18,7 +18,7 @@ public enum Module {
 	CLEAN("clean", "Clean View", "Fewer particles in your face", true, -1, -1),
 	VIEW("view", "View Model", "Size and place of held items", true, -1, -1),
 	TOTEM("totem", "Totem", "Totem count and smaller pop", true, 4, 162),
-	ARMOR("armor", "Armor HUD", "Your armor and its durability", true, -2, -2),
+	ARMOR("armor", "Armor HUD", "Your armor beside the hotbar", true, -2, -2),
 	NODEATH("nodeath", "No Death Animation", "Dead mobs and players vanish", false, -1, -1),
 	HOTBAR("hotbar", "Hotbar Repeat Fix", "A held number key counts once", true, -1, -1),
 	BACTRO("bactro", "Bactro", "Clear water and lava, fullbright, fog", true, -1, -1),
@@ -67,11 +67,11 @@ public enum Module {
 
 	public int x() {
 		// -2: beside the hotbar, wherever that is on this screen
-		return Settings.number(id + ".x", startX != -2 ? startX : Minecraft.getInstance().getWindow().getGuiScaledWidth() / 2 + 124);
+		return Settings.number(id + ".x", startX != -2 ? startX : Minecraft.getInstance().getWindow().getGuiScaledWidth() / 2 + 98);
 	}
 
 	public int y() {
-		return Settings.number(id + ".y", startY != -2 ? startY : Minecraft.getInstance().getWindow().getGuiScaledHeight() - 74);
+		return Settings.number(id + ".y", startY != -2 ? startY : Minecraft.getInstance().getWindow().getGuiScaledHeight() - 22);
 	}
 
 	public void move(int x, int y) {

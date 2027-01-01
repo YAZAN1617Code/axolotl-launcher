@@ -1,5 +1,7 @@
 package dev.axolotl;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
@@ -7,6 +9,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.fog.FogRenderer;
 //#endif
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -52,18 +55,62 @@ public final class Extras {
 		return n;
 	}
 
+	// drawn as slots of the hotbar, after uku's Armor HUD (see LICENSE-ukus-armor-hud.txt)
+	private static final Identifier HOTBAR = Identifier.fromNamespaceAndPath("minecraft", "textures/gui/sprites/hud/hotbar.png");
+	private static Picture warning;
+
+	// what is worn, head first; while the HUD is being arranged, four samples
+	private static List<ItemStack> worn() {
+		Minecraft mc = Minecraft.getInstance();
+		List<ItemStack> list = new ArrayList<>();
+		for (EquipmentSlot slot : ARMOR) {
+			ItemStack stack = mc.player == null ? ItemStack.EMPTY : mc.player.getItemBySlot(slot);
+			if (!stack.isEmpty()) {
+				list.add(stack);
+			}
+		}
+		if (list.isEmpty() && mc.screen instanceof MoveScreen) {
+			for (Item item : new Item[] {Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS}) {
+				list.add(new ItemStack(item));
+			}
+		}
+		return list;
+	}
+
+	public static int armorWidth() {
+		return Math.max(1, worn().size()) * 20 + 2;
+	}
+
 	public static void armor(GuiGraphics g, int x, int y, int color) {
 		Minecraft mc = Minecraft.getInstance();
-		for (int i = 0; i < ARMOR.length; i++) {
-			ItemStack stack = mc.player == null ? ItemStack.EMPTY : mc.player.getItemBySlot(ARMOR[i]);
-			if (stack.isEmpty()) {
+		List<ItemStack> list = worn();
+		if (list.isEmpty()) {
+			return;
+		}
+		int length = list.size() * 20 + 2;
+		Compat.region(g, HOTBAR, x, y, 0, 0, length - 3, 22, 182, 22);
+		Compat.region(g, HOTBAR, x + length - 3, y, 179, 0, 3, 22, 182, 22);
+		if (warning == null) {
+			warning = Picture.own("warn");
+		}
+		for (int i = 0; i < list.size(); i++) {
+			ItemStack stack = list.get(i);
+			int left = x + i * 20 + 3;
+			g.renderItem(stack, left, y + 3);
+			g.renderItemDecorations(mc.font, stack, left, y + 3);
+			if (!stack.isDamageableItem()) {
 				continue;
 			}
-			g.renderItem(stack, x, y + i * 18);
-			if (stack.isDamageableItem()) {
-				int left = stack.getMaxDamage() - stack.getDamageValue();
-				int shade = left * 5 < stack.getMaxDamage() ? 0xFFFB7185 : color;
-				g.drawString(mc.font, Integer.toString(left), x + 19, y + i * 18 + 4, shade, true);
+			int remains = stack.getMaxDamage() - stack.getDamageValue();
+			if (Settings.flag("armor.numbers", false)) {
+				Compat.push(g, left, y - 7, 0.75f);
+				g.drawString(mc.font, Integer.toString(remains), 0, 0, color, true);
+				Compat.pop(g);
+			}
+			// a sign bobbing over a piece that is about to break
+			if (warning != null && Settings.flag("armor.warn", true) && remains * 10 <= stack.getMaxDamage()) {
+				int bob = (int) (System.currentTimeMillis() / 250 % 2);
+				Compat.picture(g, warning.id(), left + 4, y - (Settings.flag("armor.numbers", false) ? 17 : 10) - bob, 8, 8);
 			}
 		}
 	}

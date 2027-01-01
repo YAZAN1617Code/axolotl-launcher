@@ -3,6 +3,7 @@ package dev.axolotl;
 import java.util.function.Supplier;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -15,6 +16,8 @@ public class OptionsScreen extends Screen {
 		super(Component.literal(module.title));
 		this.module = module;
 	}
+
+	private int friendsAt;
 
 	@Override
 	protected void init() {
@@ -30,6 +33,11 @@ public class OptionsScreen extends Screen {
 		}
 		switch (module) {
 			case SHIELD -> shield();
+			case ARMOR -> {
+				toggle("Durability numbers", "armor.numbers", false);
+				toggle("Break warning", "armor.warn", true);
+			}
+			case NAMETAG -> friends();
 			case ZOOM -> option(() -> "Zoom: " + Settings.number("zoom.power", 4) + "x",
 					() -> Settings.set("zoom.power", Settings.number("zoom.power", 4) >= 8 ? 2 : Settings.number("zoom.power", 4) * 2));
 			case LOWFIRE -> option(() -> "Lower by: " + Settings.number("lowfire.height", 2),
@@ -97,6 +105,19 @@ public class OptionsScreen extends Screen {
 				.bounds(width / 2 - 100, height - 28, 200, 20).build());
 	}
 
+	private void friends() {
+		toggle("Launcher mark by names", "badge.on", true);
+		int x = width / 2 - 154, y = 32 + (row + 1) / 2 * 22 + 16;
+		EditBox name = new EditBox(font, x, y, 152, 20, Component.literal("Friend's name"));
+		name.setMaxLength(16);
+		addRenderableWidget(name);
+		addRenderableWidget(Button.builder(Component.literal("Add / remove friend"), button -> {
+			Badge.flip(name.getValue());
+			rebuildWidgets();
+		}).bounds(x + 156, y, 152, 20).build());
+		friendsAt = y + 26;
+	}
+
 	private void shield() {
 		toggle("Fix Shield", "shield.fix", true);
 		toggle("Raise bar", "shield.bar", true);
@@ -157,6 +178,9 @@ public class OptionsScreen extends Screen {
 	@Override
 	public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
 		super.render(g, mouseX, mouseY, delta);
+		if (module == Module.NAMETAG) {
+			g.drawCenteredString(font, "Type a friend's name. Marked friends: " + Badge.list(), width / 2, friendsAt, 0xFFD1C9D3);
+		}
 		g.drawCenteredString(font, module.title + (row == 0 ? " has no settings" : " settings"), width / 2, 16, 0xFFF0B4DC);
 	}
 

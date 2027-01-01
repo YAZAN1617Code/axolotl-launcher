@@ -73,8 +73,11 @@ func managedProfile(client, boost bool) (name string, mods []string) {
 
 // violetClient finds or makes the launcher's own profile for a version and
 // fills it with the client and boost mods.
-func violetClient(version string, client, boost bool) (string, []string, error) {
+func violetClient(version string, client, boost, replay bool) (string, []string, error) {
 	name, mods := managedProfile(client, boost)
+	if replay {
+		name += " + Replay"
+	}
 	mu.Lock()
 	i := slices.IndexFunc(cfg.Profiles, func(p Profile) bool { return p.Client && p.Version == version && p.Name == name })
 	var p Profile
@@ -104,7 +107,25 @@ func violetClient(version string, client, boost bool) (string, []string, error) 
 			skipped = append(skipped, name)
 		}
 	}
+	if replay {
+		skipped = append(skipped, addReplay(p)...)
+	}
 	return p.ID, skipped, nil
+}
+
+// replayMods are other people's mods, downloaded from Modrinth: Flashback records
+// and replays, and the last one lets it record the cosmetics of Essential.
+var replayMods = []string{"flashback", "fabric-api", "essential", "flashback-essentials-compatibility"}
+
+// addReplay installs them in order. Each needs the ones before it, and a mod
+// whose needs are missing stops the game from starting, so it ends at a failure.
+func addReplay(p Profile) []string {
+	for i, name := range replayMods {
+		if err := addClientMod(p, name); err != nil {
+			return replayMods[i:]
+		}
+	}
+	return nil
 }
 
 // fitClient puts the client into a profile, or takes it out when it is not wanted.

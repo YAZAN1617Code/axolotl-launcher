@@ -129,11 +129,11 @@ public final class Hud {
 	}
 
 	public static int width(Module m) {
-		return m == Module.KEYS ? 64 : m == Module.ARMOR ? 44 : Minecraft.getInstance().font.width(text(Minecraft.getInstance(), m)) + 6;
+		return m == Module.KEYS ? 64 : m == Module.ARMOR ? Extras.armorWidth() : Minecraft.getInstance().font.width(text(Minecraft.getInstance(), m)) + 6;
 	}
 
 	public static int height(Module m) {
-		return m == Module.KEYS ? 86 : m == Module.ARMOR ? 70 : 13;
+		return m == Module.KEYS ? 86 : m == Module.ARMOR ? 22 : 13;
 	}
 
 	// what the server measured for this player, or -1 when not connected
@@ -152,6 +152,9 @@ public final class Hud {
 		}
 		if (m == Module.CPS) {
 			return "CPS " + leftCps + " | " + rightCps;
+		}
+		if (m == Module.SPRINT) {
+			return "[Sprinting (Toggled)]";
 		}
 		if (m == Module.TOTEM) {
 			return "Totems " + Extras.count(Items.TOTEM_OF_UNDYING);

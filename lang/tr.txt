@@ -89,3 +89,4 @@ En iyi oyuncular
 Şu anki görünümüm
 Oynarken başlatıcıyı kapat
 Güncelleme kuruldu. Başlatıcıyı yeniden açın.
+Flashback tekrarını ekle (Flashback ve Essential indirilir)

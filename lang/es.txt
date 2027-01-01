@@ -89,3 +89,4 @@ Mejores jugadores
 Mi aspecto actual
 Cerrar el launcher mientras juegas
 Actualización instalada. Abre el launcher de nuevo.
+Añadir Flashback (descarga Flashback y Essential)

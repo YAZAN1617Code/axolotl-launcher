@@ -139,6 +139,7 @@ h3,p,b,#tag{overflow-wrap:anywhere}#tag{max-width:100%;box-sizing:border-box}#wh
 <div class="line"><button id="login" data-t="Add Microsoft account"></button><button id="logout" data-t="Remove this account"></button></div>
 <div class="line"><span class="grow" data-t="Memory"></span><select id="ram"></select></div>
 <label class="line"><input type="checkbox" id="shut"><span data-t="Close the launcher while playing"></span></label>
+<label class="line"><input type="checkbox" id="replay"><span data-t="Add Flashback replay (downloads Flashback and Essential)"></span></label>
 <label class="line"><input type="checkbox" id="client"><span data-t="Add the Axolotl Client"></span> <small dir="ltr">1.21 – 1.21.11 · Right Shift</small></label>
 <label class="line"><input type="checkbox" id="full"><span data-t="Game full screen"></span></label>
 <div class="line"><button id="win" data-t="Full screen (F11)"></button><button id="folder" data-t="Open game folder"></button></div>
@@ -189,7 +190,7 @@ const AR={'Close the launcher while playing':'سد اللانشر وقت الل�
 'Language':'اللغة','Account':'الحساب','App ID (one-time setup)':'رقم App ID (مرة واحدة)','Add Microsoft account':'إضافة حساب مايكروسوفت','Remove this account':'حذف هذا الحساب','Memory':'الذاكرة','Game full screen':'اللعبة بملء الشاشة',
 'Music':'الموسيقى','Volume':'الصوت','Choose music':'اختر موسيقى','Choose title picture':'اختر صورة العنوان','Choose background':'اختر خلفية','Remove music':'حذف الموسيقى','Default title':'العنوان الأصلي','Default background':'الخلفية الأصلية',
 'Full screen (F11)':'ملء الشاشة (F11)','Open game folder':'فتح مجلد اللعبة','PLAY':'العب','PLAY DEMO':'العب الديمو','Player':'لاعب','No account (free demo)':'بدون حساب (ديمو)',
-'Vanilla folder':'مجلد فانيلا','Choose or create a profile first.':'اختر بروفايل أو أنشئ واحد أولاً','Searching...':'جاري البحث...','Nothing found.':'لا توجد نتائج','Ready':'جاهز','Update installed. Open the launcher again.':'تم التحديث. افتح اللانشر مرة ثانية.','Preparing...':'جاري التجهيز...',
+'Vanilla folder':'مجلد فانيلا','Choose or create a profile first.':'اختر بروفايل أو أنشئ واحد أولاً','Searching...':'جاري البحث...','Nothing found.':'لا توجد نتائج','Ready':'جاهز','Add Flashback replay (downloads Flashback and Essential)':'إضافة Flashback لتسجيل اللعب (ينزّل Flashback و Essential)','Update installed. Open the launcher again.':'تم التحديث. افتح اللانشر مرة ثانية.','Preparing...':'جاري التجهيز...',
 'Minecraft is running':'ماين كرافت يعمل','Installed':'المثبتة','Mod installed':'تم تثبيت المود','Modpack installed':'تم تثبيت المود باك','Problem':'مشكلة','Getting game files':'تحميل ملفات اللعبة','Getting sounds and textures':'تحميل الأصوات والصور',
 'Getting Java':'تحميل جافا','Downloading':'جاري التحميل','Downloading mod':'تحميل المود','Downloading modpack':'تحميل المود باك','Downloading modpack files':'تحميل ملفات المود باك','Looking for the mod...':'البحث عن المود...',
 'Remove this profile? Its folder stays on your computer.':'حذف البروفايل؟ مجلده يبقى على جهازك','File not accepted.':'الملف غير مقبول'};
@@ -225,7 +226,7 @@ wornFor='';if(!steve&&Date.now()-steveAsked>5000){steveAsked=Date.now();const hi
 if(steve&&!state.account)draw(steve)}
 function show(s){unsplash();panorama();state=s;effects();leave();$('status').textContent=$('libstatus').textContent=tStatus(s.status);$('fill').style.width=s.progress*100+'%';$('build').textContent='0.8 BETA';
 $('who').textContent=s.name||t('No account');head();$('play').textContent=t(edition==='bedrock'?'Play Bedrock':s.name?'PLAY':'PLAY DEMO');
-$('client').checked=s.client;$('boost').checked=s.boost;servers(s);
+$('client').checked=s.client;$('boost').checked=s.boost;$('replay').checked=s.replay;servers(s);
 accounts(s);profiles(s);$('play').disabled=edition==='java'&&(s.busy||(!chosen&&!$('ver').value));$('login').disabled=$('account').disabled=s.busy;$('cid').hidden=!s.needID;$('logout').hidden=!s.account;
 if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen;if(s.prefs){try{Object.assign(prefs,JSON.parse(s.prefs))}catch(e){}}
 $('lang').value=prefs.lang;$('quality').value=prefs.quality;$('shut').checked=prefs.close!==false;effects();if(!prefs.setup)welcome();translate()}
@@ -312,7 +313,7 @@ $('wstart').onclick=()=>{prefs.setup=true;savePrefs();$('welcome').hidden=true};
 $('lang').onchange=()=>{prefs.lang=$('lang').value;savePrefs();translate()};
 $('bstore').onclick=()=>api('bedrock/store');
 $('play').onclick=()=>edition==='bedrock'?api('bedrock'):launch('');
-$('client').onchange=$('boost').onchange=()=>api('client',{client:$('client').checked,boost:$('boost').checked});
+$('client').onchange=$('boost').onchange=$('replay').onchange=()=>api('client',{client:$('client').checked,boost:$('boost').checked,replay:$('replay').checked});
 $('shut').onchange=()=>{prefs.close=$('shut').checked;savePrefs()};
 $('quality').onchange=()=>{prefs.quality=$('quality').value;savePrefs();effects()};
 $('sadd').onclick=async()=>{const r=await api('server/add',{name:$('sname').value,address:$('saddr').value});if(!r.ok)alert(await r.text());else $('sname').value=$('saddr').value=''};
