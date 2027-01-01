@@ -1,0 +1,17 @@
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.5/java/dev/axolotl/CavePanorama.java:64: error: incompatible types: possible lossy conversion from float to int
+			Compat.region(g, shown, left + x, top, (float) (Math.min(u, 1 - 2.0 / across) * across),
+			                                       ^
+--
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.5/java/dev/axolotl/CavePanorama.java:64: error: incompatible types: possible lossy conversion from float to int
+  			Compat.region(g, shown, left + x, top, (float) (Math.min(u, 1 - 2.0 / across) * across),
+  			                                       ^
+--
+/home/runner/work/axolotl-launcher/axolotl-launcher/mod/build/gen/1.21.5/java/dev/axolotl/CavePanorama.java:64: error: incompatible types: possible lossy conversion from float to int
+			Compat.region(g, shown, left + x, top, (float) (Math.min(u, 1 - 2.0 / across) * across),
+			                                       ^
+--
+BUILD FAILED in 38s
+1 actionable task: 1 executed

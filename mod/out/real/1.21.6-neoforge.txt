@@ -1,0 +1,7 @@
+    realgame_test.go:25: open /home/runner/work/axolotl-launcher/axolotl-launcher/built/neoforge.jar: no such file or directory
+--- FAIL: TestRealGame (0.00s)
+    realgame_test.go:25: open /home/runner/work/axolotl-launcher/axolotl-launcher/built/neoforge.jar: no such file or directory
+--- FAIL: TestRealGame (0.00s)
+FAIL
+FAIL	violet	0.004s
+FAIL
