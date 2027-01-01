@@ -76,7 +76,7 @@ public final class Compat {
 	}
 
 	/** The part of a picture at (u, v) that is w wide and h high, at its own size. */
-	public static void region(GuiGraphics g, Identifier id, int x, int y, int u, int v, int w, int h, int fullWidth, int fullHeight) {
+	public static void region(GuiGraphics g, Identifier id, int x, int y, float u, float v, int w, int h, int fullWidth, int fullHeight) {
 		//#if MC >= 12106
 		g.blit(RenderPipelines.GUI_TEXTURED, id, x, y, u, v, w, h, fullWidth, fullHeight);
 		//#else
