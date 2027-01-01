@@ -26,6 +26,10 @@ public class HomeScreen extends Screen {
 	private final List<Button> words = new ArrayList<>();
 	private final List<Float> sizes = new ArrayList<>();
 	private final List<Float> grown = new ArrayList<>();
+	private final List<Float> lit = new ArrayList<>();
+	// the two small ones, in the black bars
+	private final List<Button> small = new ArrayList<>();
+	private final float[] smallLit = new float[2];
 	private long last;
 
 	public HomeScreen() {
@@ -63,19 +67,26 @@ public class HomeScreen extends Screen {
 		words.clear();
 		sizes.clear();
 		grown.clear();
+		lit.clear();
+		small.clear();
 		word("Play", 0.29f, 3.2f, () -> minecraft.setScreen(new SelectWorldScreen(this)));
 		word("Multiplayer", 0.46f, 2.2f, () -> minecraft.setScreen(new JoinMultiplayerScreen(this)));
 		word("Settings", 0.61f, 2.2f, () -> minecraft.setScreen(
 				new net.minecraft.client.gui.screens.options.OptionsScreen(this, minecraft.options)));
 		word("Axolotl Mods", 0.74f, 1.7f, () -> minecraft.setScreen(new MenuScreen()));
 		int h = Math.min(20, Math.max(14, bar() - 6));
-		addRenderableWidget(Button.builder(Component.literal("Quit"), button -> minecraft.stop())
-				.bounds(width - 54, height - (bar() + h) / 2, 50, h).build());
-		addRenderableWidget(Button.builder(Component.literal("Original menu"), button -> {
+		small("Quit", width - 54, height - (bar() + h) / 2, 50, h, () -> minecraft.stop());
+		small("Original menu", width - 94, (bar() - h) / 2, 90, h, () -> {
 			Settings.set("menu.custom", false);
 			Settings.save();
 			minecraft.setScreen(new net.minecraft.client.gui.screens.TitleScreen());
-		}).bounds(width - 94, (bar() - h) / 2, 90, h).build());
+		});
+	}
+
+	private void small(String label, int x, int y, int w, int h, Runnable run) {
+		Button button = Button.builder(Component.literal(label), b -> run.run()).bounds(x, y, w, h).build();
+		addWidget(button);
+		small.add(button);
 	}
 
 	private void word(String label, float at, float size, Runnable run) {
@@ -89,6 +100,7 @@ public class HomeScreen extends Screen {
 		words.add(button);
 		sizes.add(scale);
 		grown.add(1f);
+		lit.add(0f);
 	}
 
 	@Override
@@ -149,22 +161,58 @@ public class HomeScreen extends Screen {
 		for (int i = 0; i < words.size(); i++) {
 			Button button = words.get(i);
 			String label = button.getMessage().getString();
-			float scale = Math.min(sizes.get(i) * grown.get(i), (width * 0.34f - 6) / font.width(label));
 			float push = 0;
 			for (int j = 0; j < words.size(); j++) {
 				push += j < i ? extra[j] / 2 : j > i ? -extra[j] / 2 : 0;
 			}
-			float x = middle - font.width(label) * scale / 2;
-			float y = button.getY() + button.getHeight() / 2f - 4 * scale + push;
+			float wide = Math.min(width * 0.29f * grown.get(i), width * 0.33f);
+			float scale = Math.min(sizes.get(i) * grown.get(i), (wide - 12) / font.width(label));
+			float high = 9 * scale + 8;
+			float centre = button.getY() + button.getHeight() / 2f + push;
 			boolean over = button.isMouseOver(mouseX, mouseY) || button.isFocused();
-			Compat.push(g, x, y, scale);
-			g.drawString(font, label, 0, 0, over ? 0xFFF0B4DC : 0xFFFFFFFF, true);
-			Compat.pop(g);
-			if (over) {
-				int bottom = (int) (y + 9 * scale) + 1;
-				g.fill((int) x, bottom, (int) (x + font.width(label) * scale), bottom + 1, PURPLE);
-			}
+			lit.set(i, lit.get(i) + ((over ? 1 : 0) - lit.get(i)) * step);
+			shade(g, middle - wide / 2, centre - high / 2, wide, high, lit.get(i));
+			label(g, label, middle, centre, scale, lit.get(i));
 		}
+		for (int i = 0; i < small.size(); i++) {
+			Button button = small.get(i);
+			boolean over = button.isMouseOver(mouseX, mouseY) || button.isFocused();
+			smallLit[i] += ((over ? 1 : 0) - smallLit[i]) * step;
+			shade(g, button.getX(), button.getY(), button.getWidth(), button.getHeight(), smallLit[i]);
+			label(g, button.getMessage().getString(), button.getX() + button.getWidth() / 2f,
+					button.getY() + button.getHeight() / 2f, 1, smallLit[i]);
+		}
+	}
+
+	// a shadow with soft corners that turns white as the mouse comes onto it
+	private static void shade(GuiGraphics g, float x, float y, float w, float h, float white) {
+		int left = Math.round(x), top = Math.round(y), right = Math.round(x + w), bottom = Math.round(y + h);
+		rounded(g, left + 2, top + 3, right + 2, bottom + 3, 0x50000000);
+		rounded(g, left, top, right, bottom, mix(0x90000000, 0xF5FFFFFF, white));
+	}
+
+	private static void rounded(GuiGraphics g, int left, int top, int right, int bottom, int color) {
+		g.fill(left + 2, top, right - 2, top + 1, color);
+		g.fill(left + 1, top + 1, right - 1, top + 2, color);
+		g.fill(left, top + 2, right, bottom - 2, color);
+		g.fill(left + 1, bottom - 2, right - 1, bottom - 1, color);
+		g.fill(left + 2, bottom - 1, right - 2, bottom, color);
+	}
+
+	// white words on the shadow, dark ones once it is white
+	private void label(GuiGraphics g, String text, float x, float y, float scale, float white) {
+		Compat.push(g, x - font.width(text) * scale / 2, y - 4 * scale, scale);
+		g.drawString(font, text, 0, 0, mix(0xFFFFFFFF, 0xFF3A1845, white), white < 0.5f);
+		Compat.pop(g);
+	}
+
+	private static int mix(int from, int to, float share) {
+		int out = 0;
+		for (int shift = 0; shift < 32; shift += 8) {
+			int a = from >>> shift & 255, b = to >>> shift & 255;
+			out |= Math.round(a + (b - a) * share) << shift;
+		}
+		return out;
 	}
 
 	@Override
