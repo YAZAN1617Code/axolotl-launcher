@@ -69,6 +69,9 @@ body.low{background:#171218}
 .tile{position:relative;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px solid #ffffff14;background:#ffffff0a}
 .tile.on{border-color:#da9be5;background:#ba5ccb33}.tile.on::after{content:'\2713';position:absolute;top:4px;right:8px;background:#fff;color:#73347e;border-radius:50%;width:22px;height:22px}
 .tile canvas{width:64px;height:128px}
+#signin{position:fixed;inset:0;z-index:14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;color:#eee;background:linear-gradient(#262628,#0b0b0c)}
+#signin img{width:96px;height:96px;image-rendering:pixelated}#signin h2{margin:0;font-size:30px}#signin p{margin:0;color:#aaa;max-width:420px}
+#signin .big{background:#2f8f46;color:#fff;font-size:24px}#signin #skip{background:#333336;color:#ddd}#signmsg{min-height:1.4em}
 #welcome{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;background:#000c}
 #welcome .card{flex:0 1 460px;max-height:90vh;text-align:center;gap:16px}#welcome h2{margin:0;font-size:32px}#welcome label{text-align:start}
 body{padding-inline-start:86px;transition:padding .4s cubic-bezier(.22,1,.36,1)}body:has(nav.open){padding-inline-start:240px}body.low{transition:none}
@@ -145,6 +148,9 @@ h3,p,b,#tag{overflow-wrap:anywhere}#tag{max-width:100%;box-sizing:border-box}#wh
 <div class="line"><button id="win" data-t="Full screen (F11)"></button><button id="folder" data-t="Open game folder"></button></div>
 </div></section>
 </main>
+<div id="signin" hidden><img src="/icon.png?k=__KEY__" alt=""><h2 data-t="Sign in with Microsoft"></h2>
+<p data-t="Sign in to play your own account, skins and servers."></p>
+<button id="signgo" class="big" data-t="Add Microsoft account"></button><button id="skip" data-t="Continue without account"></button><p id="signmsg"></p></div>
 <div id="welcome" hidden><div class="card"><h2 data-t="Welcome!"></h2>
 <label class="line"><span class="grow" data-t="Language"></span><select id="wlang"></select></label>
 <label class="line"><span class="grow" data-t="Launcher style"></span><select id="wquality"></select></label>
@@ -185,7 +191,7 @@ let drawn=0;function frame(t){if(!drawn||(document.body.className!=='low'&&!away
 const f=$('face').getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,10,10);f.fillStyle='#808080';f.fillRect(3,1,4,4);f.fillRect(2,2,6,2);f.fillRect(2,6,6,4);f.fillRect(1,7,8,3);
 const k=$('cog').getContext('2d');k.fillStyle='#808080';for(const[x,y,w,h]of[[4,0,3,11],[0,4,11,3],[2,2,7,7],[1,1,2,2],[8,1,2,2],[1,8,2,2],[8,8,2,2]])k.fillRect(x,y,w,h);k.clearRect(4,4,3,3);
 
-const AR={'Close the launcher while playing':'سد اللانشر وقت اللعب','My current skin':'سكني الحالي','Player name':'اسم اللاعب','Top players':'أفضل اللاعبين','No account':'بدون حساب','Welcome!':'أهلاً وسهلاً!','Start':'ابدأ','Sound effects':'المؤثرات الصوتية','Effects volume':'صوت المؤثرات','Play the game once to get Steve, Alex and the other skins.':'العب اللعبة مرة وحدة حتى يطلع ستيف وأليكس وباقي السكنات.','Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
+const AR={'Sign in with Microsoft':'سجل دخول بمايكروسوفت','Sign in to play your own account, skins and servers.':'سجل دخول حتى تلعب بحسابك وسكنك وسيرفراتك.','Continue without account':'كمل بدون حساب','Close the launcher while playing':'سد اللانشر وقت اللعب','My current skin':'سكني الحالي','Player name':'اسم اللاعب','Top players':'أفضل اللاعبين','No account':'بدون حساب','Welcome!':'أهلاً وسهلاً!','Start':'ابدأ','Sound effects':'المؤثرات الصوتية','Effects volume':'صوت المؤثرات','Play the game once to get Steve, Alex and the other skins.':'العب اللعبة مرة وحدة حتى يطلع ستيف وأليكس وباقي السكنات.','Drag to rotate':'اسحب للتدوير','Search skins':'ابحث في السكنات','Add skin':'أضف سكن','Saved skins':'السكنات المحفوظة','Default skins':'السكنات الأساسية','Launcher style':'نوع اللانشر','High: all effects':'عالي: كل المؤثرات','Medium: less movement':'متوسط: حركة أقل','Low: no effects':'ضعيف: بدون مؤثرات','Boost game FPS and network (adds mods)':'رفع الفريمات وتحسين النت (يضيف مودات)','Skins & capes':'السكنات والكيبات','Choose a skin file':'اختر ملف سكن','Use this skin':'استخدم هذا السكن','Find skins on NameMC':'ابحث عن سكنات في NameMC','Your capes':'الكيبات مالتك','No cape':'بدون كيب','More servers on NameMC':'سيرفرات أكثر في NameMC','Sign in to change your skin or cape.':'سجل دخول حتى تغير السكن أو الكيب','A skin must be a 64x64 PNG.':'السكن لازم يكون PNG بحجم 64×64','Skin changed.':'تم تغيير السكن','Add the Axolotl Client':'إضافة كلاينت اللانشر','Servers':'السيرفرات','Server name':'اسم السيرفر','Server address':'عنوان السيرفر','Add':'إضافة','Join':'دخول','New profile':'بروفايل جديد','Play Bedrock':'العب بيدروك','Get it from the Store':'تنزيل من المتجر','Bedrock is installed from the Microsoft Store. You need to own it.':'بيدروك يتثبت من متجر مايكروسوفت، ولازم تكون مالكه.','Home':'الرئيسية','Library':'المكتبة','Settings':'الإعدادات','Profile':'البروفايل','Version':'الإصدار','Mods':'المودات','Resource packs':'ريسورس باك','Shaders':'الشيدرات','Modpacks':'مود باك',
 'New profile name':'اسم البروفايل الجديد','Create profile':'إنشاء بروفايل','Remove profile':'حذف البروفايل','Search Modrinth':'ابحث في Modrinth','Search':'بحث','Installed':'المثبتة','Install':'تثبيت','Remove':'حذف',
 'Language':'اللغة','Account':'الحساب','App ID (one-time setup)':'رقم App ID (مرة واحدة)','Add Microsoft account':'إضافة حساب مايكروسوفت','Remove this account':'حذف هذا الحساب','Memory':'الذاكرة','Game full screen':'اللعبة بملء الشاشة',
 'Music':'الموسيقى','Volume':'الصوت','Choose music':'اختر موسيقى','Choose title picture':'اختر صورة العنوان','Choose background':'اختر خلفية','Remove music':'حذف الموسيقى','Default title':'العنوان الأصلي','Default background':'الخلفية الأصلية',
@@ -230,7 +236,11 @@ $('client').checked=s.client;$('boost').checked=s.boost;$('replay').checked=s.re
 accounts(s);profiles(s);$('play').disabled=edition==='java'&&(s.busy||(!chosen&&!$('ver').value));$('login').disabled=$('account').disabled=s.busy;$('cid').hidden=!s.needID;$('logout').hidden=!s.account;
 if(first){first=false;$('ram').value=s.ram;$('full').checked=s.fullscreen;if(s.prefs){try{Object.assign(prefs,JSON.parse(s.prefs))}catch(e){}}
 $('lang').value=prefs.lang;$('quality').value=prefs.quality;$('shut').checked=prefs.close!==false;effects();if(!prefs.setup)welcome();translate()}
-if(wasBusy&&!s.busy)installed();wasBusy=s.busy}
+if(wasBusy&&!s.busy)installed();wasBusy=s.busy;signin(s)}
+let offered=false,signing=false;
+function signin(s){if(!offered){offered=true;$('signin').hidden=!!s.account}if(s.account){$('signin').hidden=true;signing=false}
+$('signgo').disabled=s.busy;$('signmsg').textContent=signing?tStatus(s.status):''}
+$('signgo').onclick=()=>{signing=true;api('login',{clientID:$('cid').value})};$('skip').onclick=()=>{$('signin').hidden=true};
 let listed='';
 function servers(s){const sig=JSON.stringify(s.servers);if(sig===listed)return;listed=sig;
 const mine=s.servers||[],have=new Set(mine.map(v=>v.Address));
@@ -278,7 +288,7 @@ const menu=open=>{document.querySelector('nav').classList.toggle('open',open);$(
 $('burger').onclick=()=>menu(!document.querySelector('nav').classList.contains('open'));
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 addEventListener('click',e=>{if(e.target.closest('nav [data-page]'))menu(false)});
-all('nav [data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.dataset.page==='library'){installed();find()}if(b.dataset.page==='skins')wardrobe();if(b.dataset.page==='tiers'&&!$('ttop').childElementCount)top25()});$('profile').onclick=()=>page('settings');
+all('nav [data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.dataset.page==='library'){installed();find()}if(b.dataset.page==='skins')wardrobe();if(b.dataset.page==='tiers'&&!$('ttop').childElementCount)top25()});$('profile').onclick=()=>{if(state.account)page('settings');else $('signin').hidden=false};
 all('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;$('servers').hidden=kind!=='servers';$('content').hidden=kind==='servers';all('[data-kind]').forEach(x=>x.classList.toggle('on',x===b));$('results').replaceChildren();$('have').replaceChildren();$('q').value='';installed();find()});
 for(const g of [1,2,3,4,6,8])$('ram').add(new Option(g+' GB',g));$('ram').value=2;
 function picture(name,show){const i=new Image();i.onload=()=>show(i.src);i.onerror=()=>show('');i.src='/asset/'+name+'?k='+K+'&t='+Date.now()}

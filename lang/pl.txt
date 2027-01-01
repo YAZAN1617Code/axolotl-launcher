@@ -90,3 +90,6 @@ Moja obecna skórka
 Zamknij launcher podczas gry
 Zainstalowano aktualizację. Otwórz launcher ponownie.
 Dodaj powtórki Flashback (pobiera Flashback i Essential)
+Zaloguj się przez Microsoft
+Zaloguj się, aby grać na swoim koncie ze swoimi skinami i serwerami.
+Kontynuuj bez konta

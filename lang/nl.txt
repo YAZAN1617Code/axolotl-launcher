@@ -90,3 +90,6 @@ Mijn huidige skin
 Launcher sluiten tijdens het spelen
 Update geïnstalleerd. Open de launcher opnieuw.
 Flashback-replay toevoegen (downloadt Flashback en Essential)
+Inloggen met Microsoft
+Log in om met je eigen account, skins en servers te spelen.
+Doorgaan zonder account
