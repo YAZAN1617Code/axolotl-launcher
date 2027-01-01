@@ -1,0 +1,12 @@
+    realgame_test.go:34: AXOLOTL capes mod skipped: []
+    realgame_test.go:35: AXOLOTL extra mods skipped: [appleskin betterf3 shulkerboxtooltip]
+    realgame_test.go:42: AXOLOTL boost mods skipped: [sodium lithium ferrite-core entityculling krypton]
+    realgame_test.go:69: forge does not support Minecraft 1.21.2
+    realgame_test.go:89: 
+    realgame_test.go:90: the client did not pass in the real game
+--- FAIL: TestRealGame (1.22s)
+    realgame_test.go:90: the client did not pass in the real game
+--- FAIL: TestRealGame (1.22s)
+FAIL
+FAIL	violet	1.229s
+FAIL

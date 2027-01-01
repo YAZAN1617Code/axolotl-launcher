@@ -1,0 +1,24 @@
+    realgame_test.go:32: AXOLOTL replay mods skipped: []
+    realgame_test.go:34: AXOLOTL capes mod skipped: []
+    realgame_test.go:35: AXOLOTL extra mods skipped: []
+    realgame_test.go:42: AXOLOTL boost mods skipped: []
+    realgame_test.go:65: [20:51:00] [main/WARN]: Error loading class: mezz/jei/fabric/platform/RenderHelper (java.lang.ClassNotFoundException: mezz/jei/fabric/platform/RenderHelper)
+    realgame_test.go:65: [20:51:00] [main/WARN]: Error loading class: me/jellysquid/mods/sodium/client/render/SodiumWorldRenderer (java.lang.ClassNotFoundException: me/jellysquid/mods/sodium/client/render/SodiumWorldRenderer)
+    realgame_test.go:65: com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+    realgame_test.go:65: Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+    realgame_test.go:65: com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+    realgame_test.go:65: Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+    realgame_test.go:65: 	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.config/VioletLauncher/libraries/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar:/home/runner/.config/VioletLauncher/libraries/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar:/home/runner/.config/VioletLauncher
+    realgame_test.go:65: java.lang.IllegalStateException: Failed to open OpenAL device
+    realgame_test.go:65: [20:51:12] [IO-Worker-1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+    realgame_test.go:65: net.minecraft.class_4355: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+    realgame_test.go:65: [20:51:19] [IO-Worker-1/INFO]: [STDOUT]: AXOLOTL SHOT
+    realgame_test.go:65: [20:51:26] [IO-Worker-1/INFO]: [STDOUT]: AXOLOTL SHOT
+    realgame_test.go:65: [20:51:28] [IO-Worker-1/INFO]: [STDOUT]: AXOLOTL SHOT
+    realgame_test.go:65: [20:51:28] [Render thread/INFO]: [STDOUT]: AXOLOTL CHECK PASSED
+--- PASS: TestRealGame (45.25s)
+    realgame_test.go:65: [20:51:28] [IO-Worker-1/INFO]: [STDOUT]: AXOLOTL SHOT
+    realgame_test.go:65: [20:51:28] [Render thread/INFO]: [STDOUT]: AXOLOTL CHECK PASSED
+--- PASS: TestRealGame (45.25s)
+PASS
+ok  	violet	45.258s

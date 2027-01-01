@@ -1,0 +1,19 @@
+    realgame_test.go:34: AXOLOTL capes mod skipped: []
+    realgame_test.go:35: AXOLOTL extra mods skipped: [appleskin betterf3]
+    realgame_test.go:42: AXOLOTL boost mods skipped: [sodium lithium ferrite-core krypton]
+    realgame_test.go:65: com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+    realgame_test.go:65: Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+    realgame_test.go:65: 	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.config/VioletLauncher/libraries/net/minecraftforge/forge/1.21-51.0.33/forge-1.21-51.0.33-universal.jar:/home/runner/.config/VioletLauncher/libraries/net/minecraftforge/forge/1.21-51.0.33/forge-1.21-51.0.33-c
+    realgame_test.go:65: java.lang.IllegalStateException: Failed to open OpenAL device
+    realgame_test.go:65: [20:51:21] [IO-Worker-1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+    realgame_test.go:65: com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+    realgame_test.go:65: AXOLOTL SHOT
+    realgame_test.go:65: AXOLOTL SHOT
+    realgame_test.go:65: AXOLOTL SHOT
+    realgame_test.go:65: AXOLOTL CHECK PASSED
+--- PASS: TestRealGame (49.95s)
+    realgame_test.go:65: AXOLOTL SHOT
+    realgame_test.go:65: AXOLOTL CHECK PASSED
+--- PASS: TestRealGame (49.95s)
+PASS
+ok  	violet	49.959s
