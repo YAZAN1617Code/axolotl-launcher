@@ -48,7 +48,7 @@ public final class Hud {
 		return zoom;
 	}
 
-	public static void render(GuiGraphics g) {
+	public static void render(GuiGraphics g, float partial) {
 		Minecraft mc = Minecraft.getInstance();
 
 		boolean shift = held(GLFW.GLFW_KEY_RIGHT_SHIFT);
@@ -72,6 +72,7 @@ public final class Hud {
 		if (mc.options.hideGui || mc.player == null || mc.getDebugOverlay().showDebugScreen() || mc.screen instanceof MoveScreen) {
 			return;
 		}
+		Hitbox.draw(g, partial);
 		draw(g);
 		Effects.draw(g);
 		Extras.food(g);

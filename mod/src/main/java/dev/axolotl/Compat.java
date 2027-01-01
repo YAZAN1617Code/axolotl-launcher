@@ -51,6 +51,26 @@ public final class Compat {
 		//#endif
 	}
 
+	/** A straight line of any slant. */
+	public static void line(GuiGraphics g, float x1, float y1, float x2, float y2, float thick, int color) {
+		float length = (float) Math.hypot(x2 - x1, y2 - y1), angle = (float) Math.atan2(y2 - y1, x2 - x1);
+		//#if MC >= 12106
+		g.pose().pushMatrix();
+		g.pose().translate(x1, y1);
+		g.pose().rotate(angle);
+		g.pose().scale(length, thick);
+		g.fill(0, 0, 1, 1, color);
+		g.pose().popMatrix();
+		//#else
+		g.pose().pushPose();
+		g.pose().translate(x1, y1, 0);
+		g.pose().mulPose(com.mojang.math.Axis.ZP.rotation(angle));
+		g.pose().scale(length, thick, 1);
+		g.fill(0, 0, 1, 1, color);
+		g.pose().popPose();
+		//#endif
+	}
+
 	public static void item(GuiGraphics g, ItemStack stack, float x, float y, float scale) {
 		push(g, x, y, scale);
 		g.renderItem(stack, 0, 0);

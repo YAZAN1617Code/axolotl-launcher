@@ -66,8 +66,13 @@ func TestRealGame(t *testing.T) {
 	// the last two pictures the client took: its main menu, then the HUD being arranged
 	if to := os.Getenv("AX_SHOT"); to != "" {
 		if shots, _ := filepath.Glob(filepath.Join(dir, "screenshots", "*.png")); len(shots) > 1 {
-			for i, name := range []string{to, strings.TrimSuffix(to, ".png") + "-hud.png"} {
-				b, _ := os.ReadFile(shots[len(shots)-2+i])
+			names := []string{to, strings.TrimSuffix(to, ".png") + "-hud.png"}
+			// with a world to look at, the last picture is of that
+			if os.Getenv("AXOLOTL_WORLD") != "" && len(shots) > 2 {
+				names = append(names, strings.TrimSuffix(to, ".png")+"-world.png")
+			}
+			for i, name := range names {
+				b, _ := os.ReadFile(shots[len(shots)-len(names)+i])
 				os.WriteFile(name, b, 0o644)
 			}
 		}

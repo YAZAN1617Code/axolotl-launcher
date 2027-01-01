@@ -1,6 +1,8 @@
 package dev.axolotl.mixin;
 
+import dev.axolotl.Hitbox;
 import dev.axolotl.Hud;
+import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -11,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class ZoomMixin {
 	@Inject(method = "getFov", at = @At("RETURN"), cancellable = true)
 	//#if MC >= 12102
-	private void axolotl$zoom(CallbackInfoReturnable<Float> info) {
+	private void axolotl$zoom(Camera camera, float partial, boolean setting, CallbackInfoReturnable<Float> info) {
 	//#else
-	private void axolotl$zoom(CallbackInfoReturnable<Double> info) {
+	private void axolotl$zoom(Camera camera, float partial, boolean setting, CallbackInfoReturnable<Double> info) {
 	//#endif
 		float power = Hud.zoom();
 		if (power > 1) {
@@ -23,5 +25,10 @@ public class ZoomMixin {
 			info.setReturnValue(info.getReturnValueD() / power);
 			//#endif
 		}
+		//#if MC >= 12102
+		Hitbox.view(info.getReturnValue(), setting);
+		//#else
+		Hitbox.view(info.getReturnValue().floatValue(), setting);
+		//#endif
 	}
 }
