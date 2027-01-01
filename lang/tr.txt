@@ -93,3 +93,4 @@ Flashback tekrarını ekle (Flashback ve Essential indirilir)
 Microsoft ile giriş yap
 Kendi hesabın, görünümlerin ve sunucularınla oynamak için giriş yap.
 Hesapsız devam et
+MinecraftCapes ekle (minecraftcapes.net pelerinleri)

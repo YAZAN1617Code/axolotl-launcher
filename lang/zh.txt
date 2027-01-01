@@ -93,3 +93,4 @@ Minecraft 运行中
 使用 Microsoft 登录
 登录后即可使用你的账号、皮肤和服务器游玩。
 不登录继续
+添加 MinecraftCapes（来自 minecraftcapes.net 的披风）

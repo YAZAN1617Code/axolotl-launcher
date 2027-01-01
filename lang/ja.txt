@@ -93,3 +93,4 @@ Flashbackリプレイを追加（FlashbackとEssentialをダウンロード）
 Microsoftでサインイン
 自分のアカウント、スキン、サーバーで遊ぶにはサインインしてください。
 アカウントなしで続ける
+MinecraftCapesを追加 (minecraftcapes.netのマント)

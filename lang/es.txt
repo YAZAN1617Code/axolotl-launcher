@@ -93,3 +93,4 @@ Añadir Flashback (descarga Flashback y Essential)
 Iniciar sesión con Microsoft
 Inicia sesión para jugar con tu cuenta, skins y servidores.
 Continuar sin cuenta
+Añadir MinecraftCapes (capas de minecraftcapes.net)

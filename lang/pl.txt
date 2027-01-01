@@ -93,3 +93,4 @@ Dodaj powtórki Flashback (pobiera Flashback i Essential)
 Zaloguj się przez Microsoft
 Zaloguj się, aby grać na swoim koncie ze swoimi skinami i serwerami.
 Kontynuuj bez konta
+Dodaj MinecraftCapes (peleryny z minecraftcapes.net)

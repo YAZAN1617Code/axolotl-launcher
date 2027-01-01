@@ -12,7 +12,6 @@ public enum Module {
 	ZOOM("zoom", "Zoom", "Hold C to zoom", true, -1, -1),
 	SPRINT("sprint", "Toggle", "Toggle sprint and sneak, shown on screen", true, 4, 192),
 	EFFECTS("effects", "Effect Bars", "Time left on your potion effects", true, -1, -1),
-	CAPE("cape", "Cape", "Our own capes, only you see them", false, -1, -1),
 	BOOST("boost", "FPS Booster", "Turns off heavy effects", false, -1, -1),
 	HURTCAM("hurtcam", "No Hurtcam", "No camera shake when hit", true, -1, -1),
 	LOWFIRE("lowfire", "Low Fire", "Smaller flames on screen", true, -1, -1),

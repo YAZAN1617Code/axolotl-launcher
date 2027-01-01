@@ -93,3 +93,4 @@ Flashback 리플레이 추가 (Flashback과 Essential 다운로드)
 Microsoft로 로그인
 내 계정, 스킨, 서버로 플레이하려면 로그인하세요.
 계정 없이 계속
+MinecraftCapes 추가 (minecraftcapes.net의 망토)

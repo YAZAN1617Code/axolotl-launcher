@@ -93,3 +93,4 @@ Flashback-replay toevoegen (downloadt Flashback en Essential)
 Inloggen met Microsoft
 Log in om met je eigen account, skins en servers te spelen.
 Doorgaan zonder account
+MinecraftCapes toevoegen (capes van minecraftcapes.net)

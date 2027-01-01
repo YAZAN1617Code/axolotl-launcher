@@ -93,3 +93,4 @@ Flashback-Replay hinzufügen (lädt Flashback und Essential)
 Mit Microsoft anmelden
 Melde dich an, um mit deinem Konto, Skin und deinen Servern zu spielen.
 Ohne Konto fortfahren
+MinecraftCapes hinzufügen (Umhänge von minecraftcapes.net)
